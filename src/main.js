@@ -19,6 +19,10 @@ import FoodMenuScene from './scenes/FoodMenuScene.js';
 import PlaylistScene from './scenes/PlaylistScene.js';
 import SongPlayerScene from './scenes/SongPlayerScene.js';
 import BeachNightScene from './scenes/BeachNightScene.js';
+import TripScene from './scenes/TripScene.js';
+import TaxiScene from './scenes/TaxiScene.js';
+import ScrapbookScene from './scenes/ScrapbookScene.js';
+import { TRIP_ORDER } from './data/trips.js';
 import LocationScene from './scenes/LocationScene.js';
 import MinigameScene from './minigames/MinigameScene.js';
 import { LOCATIONS } from './data/locations.js';
@@ -62,6 +66,9 @@ const config = {
     PlaylistScene,
     SongPlayerScene,
     BeachNightScene,
+    ...TRIP_ORDER.map((id) => new TripScene(id)),
+    TaxiScene,
+    ScrapbookScene,
   ],
 };
 

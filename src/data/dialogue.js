@@ -275,6 +275,39 @@ export const DIALOGUE = {
     { speaker: 'girlfriend', mood: 'happy', text: 'Now carry me home. My legs are asleep. All of me is asleep.' },
   ],
 
+  // ---------------- MISSION 007: THE GREAT GETAWAY ----------------
+  m007_intro: [
+    { speaker: 'girlfriend', mood: 'neutral', text: 'Babe. Do you know where all our trip stuff is?' },
+    { speaker: 'girlfriend', mood: 'sad', text: 'The photos. The souvenirs. The wristband. I looked EVERYWHERE.' },
+    { speaker: 'jash', mood: 'smug', text: 'Then we go back. To every single place. And we make a scrapbook.' },
+    {
+      speaker: 'girlfriend',
+      mood: 'love',
+      text: 'All of them? Lucknow, Ahmedabad, Rishikesh, Sikkim... THAILAND?',
+      choices: [
+        { text: 'All of them. Pack a bag.', next: 'm007_intro_yes', happy: 5 },
+        { text: 'Okay but I sit by the window.', next: 'm007_intro_window', happy: 2 },
+      ],
+    },
+  ],
+  m007_intro_yes: [{ speaker: 'girlfriend', mood: 'love', text: 'Best. Boyfriend. Ever. The taxi is by the beach. GO GO GO.' }],
+  m007_intro_window: [
+    { speaker: 'girlfriend', mood: 'smug', text: 'You can have the window. I get the snacks. ALL the snacks.' },
+    { speaker: 'thought', text: 'The taxi stand is by the beach. (Press B any time to look at the scrapbook.)' },
+  ],
+  m007_nag: [
+    [{ speaker: 'girlfriend', mood: 'happy', text: 'Is the scrapbook full yet? I want to see EVERYTHING.' }],
+    [{ speaker: 'girlfriend', mood: 'smug', text: 'Did you find the matching shoes yet? I know they are out there.' }],
+  ],
+  m007_show: [
+    { speaker: 'jash', mood: 'smug', text: 'Five places. Every souvenir. Every photo. One scrapbook.' },
+    { speaker: 'girlfriend', mood: 'love', text: 'Give it. GIVE IT. Okay. Okay okay okay.' },
+  ],
+  m007_after: [
+    { speaker: 'girlfriend', mood: 'sad', text: 'I am not crying. The puppy page just... got me.' },
+    { speaker: 'girlfriend', mood: 'love', text: 'Same person. Every trip. Every photo. Lucky me.', happy: 12 },
+  ],
+
   // ---------------- SHOPKEEPER ----------------
   shop_greet: [
     { speaker: 'shopkeeper', mood: 'happy', text: 'Welcome to Petal Pushers! Let me guess...' },

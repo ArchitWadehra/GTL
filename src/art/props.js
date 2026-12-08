@@ -4,6 +4,7 @@ import { drawPixelText, drawNeonText, textWidth } from './pixelFont.js';
 import { makeBouquetTexture, refreshCustomBouquet } from './bouquet.js';
 import { generateFood } from './food.js';
 import { generateNight } from './night.js';
+import { generateTrips } from './trips.js';
 
 const O = '#1a1020';
 
@@ -946,6 +947,7 @@ export function generateProps(scene) {
   signs(scene);
   generateFood(scene);
   generateNight(scene);
+  generateTrips(scene);
 }
 
 export { seeded };

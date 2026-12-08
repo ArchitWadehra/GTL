@@ -195,6 +195,59 @@ const PAINTERS = {
     rect(ctx, x, y + 9, T, 1, '#d9b45a');
     rect(ctx, x, y + 15, T, 1, '#111428');
   },
+  // ----- trip places (Mission 007) -----
+  // snow
+  n(ctx, x, y, r) {
+    rect(ctx, x, y, T, T, '#eef2fb');
+    for (let i = 0; i < 7; i++) px(ctx, x + Math.floor(r() * T), y + Math.floor(r() * T), r() < 0.5 ? '#d6deef' : '#ffffff');
+    if (r() < 0.1) rect(ctx, x + 4, y + 9, 3, 1, '#c8d2e6');
+  },
+  // dirt path / river bank
+  d(ctx, x, y, r) {
+    rect(ctx, x, y, T, T, '#c9a57a');
+    for (let i = 0; i < 8; i++) px(ctx, x + Math.floor(r() * T), y + Math.floor(r() * T), r() < 0.5 ? '#b08c62' : '#dcbf96');
+    if (r() < 0.2) rect(ctx, x + 6, y + 6, 2, 2, '#9c8a7e');
+  },
+  // wedding carpet (maroon with gold dots)
+  v(ctx, x, y) {
+    rect(ctx, x, y, T, T, '#8a1f3a');
+    rect(ctx, x, y, T, 1, '#a8304e');
+    px(ctx, x + 4, y + 4, '#ffc94a');
+    px(ctx, x + 12, y + 12, '#ffc94a');
+    px(ctx, x + 12, y + 4, '#d9465f');
+    px(ctx, x + 4, y + 12, '#d9465f');
+  },
+  // ferry deck (painted steel planks)
+  f(ctx, x, y, r) {
+    rect(ctx, x, y, T, T, '#dfe6ee');
+    rect(ctx, x, y + 7, T, 1, '#b8c4d2');
+    rect(ctx, x, y + 15, T, 1, '#b8c4d2');
+    px(ctx, x + 1, y + 2, '#9aa8b8');
+    px(ctx, x + 14, y + 10, '#9aa8b8');
+    if (r() < 0.1) px(ctx, x + 8, y + 4, '#f2b84a');
+  },
+  // concert floor (dark, confetti)
+  h(ctx, x, y, r) {
+    rect(ctx, x, y, T, T, '#2a1838');
+    const cols = ['#ff3d8b', '#5ce1e6', '#ffe07a', '#7cf2a5'];
+    for (let i = 0; i < 3; i++) if (r() < 0.6) px(ctx, x + Math.floor(r() * T), y + Math.floor(r() * T), cols[Math.floor(r() * 4)]);
+  },
+  // darker mountain grass
+  g(ctx, x, y, r) {
+    rect(ctx, x, y, T, T, '#4f9a5c');
+    for (let i = 0; i < 9; i++) px(ctx, x + Math.floor(r() * T), y + Math.floor(r() * T), r() < 0.5 ? '#5fae6b' : '#3f7e4a');
+  },
+  // mountain lake
+  L(ctx, x, y, r) {
+    rect(ctx, x, y, T, T, '#3a7ea8');
+    if (r() < 0.5) rect(ctx, x + Math.floor(r() * 10), y + Math.floor(r() * T), 5, 1, '#6aa8cc');
+  },
+  // emerald sea
+  e(ctx, x, y, r) {
+    rect(ctx, x, y, T, T, '#1fb3a0');
+    if (r() < 0.6) rect(ctx, x + Math.floor(r() * 10), y + Math.floor(r() * T), 4, 1, '#7fe6d0');
+    if (r() < 0.3) px(ctx, x + Math.floor(r() * T), y + Math.floor(r() * T), '#2a8fd0');
+  },
   // dark void
   '.'(ctx, x, y) {
     rect(ctx, x, y, T, T, '#120b1c');

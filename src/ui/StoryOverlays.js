@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import AudioManager from '../systems/AudioManager.js';
 import GameState from '../systems/GameState.js';
 import { ACTS } from '../data/story.js';
-import { MEMORIES, memoryById } from '../data/memories.js';
+import { MEMORIES, TRIP_PHOTOS, memoryById } from '../data/memories.js';
 import { LETTERS } from '../data/finale.js';
 import { createPolaroid } from './Polaroid.js';
 import { text, fillNames } from './widgets.js';
@@ -108,8 +108,8 @@ export default class StoryOverlays {
   // ids: array of memory ids, 'unlocked' (what the player found) or 'all'
   montage(ids, done) {
     let list;
-    if (ids === 'all') list = MEMORIES;
-    else if (ids === 'unlocked') list = MEMORIES.filter((m) => GameState.hasMemory(m.id));
+    if (ids === 'all') list = [...MEMORIES, ...TRIP_PHOTOS];
+    else if (ids === 'unlocked') list = [...MEMORIES, ...TRIP_PHOTOS].filter((m) => GameState.hasMemory(m.id));
     else list = ids.map(memoryById).filter(Boolean);
     if (!list.length) return done();
     const s = this.scene;

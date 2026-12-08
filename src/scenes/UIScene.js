@@ -214,7 +214,7 @@ export default class UIScene extends Phaser.Scene {
   }
 
   buildHints() {
-    this.hints = text(this, 270, GAME_HEIGHT - 22, 'WASD MOVE  E INTERACT  I ITEMS  M MAP  ESC PAUSE', 8, '#c8b4f0');
+    this.hints = text(this, 262, GAME_HEIGHT - 22, 'WASD MOVE  E INTERACT  I ITEMS  M MAP  B BOOK  ESC PAUSE', 8, '#c8b4f0');
     this.hints.setDepth(20).setShadow(1, 1, '#1a1020', 0, false, true);
   }
 

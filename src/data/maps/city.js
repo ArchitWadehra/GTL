@@ -64,6 +64,7 @@ function cityTile(x, y) {
 export const MAP_SPOTS = [
   { x: 3.4, y: 14.6, label: 'POST BOX' },
   { x: 38, y: 26, label: 'BEACH' },
+  { x: 50, y: 22.4, label: 'TAXI' },
 ];
 
 export const CITY_SPAWNS = {
@@ -73,6 +74,7 @@ export const CITY_SPAWNS = {
   from_tower: { x: 58, y: 13.0, facing: 'down' },
   from_restaurant: { x: 37, y: 13.0, facing: 'down' },
   from_beach: { x: 38, y: 25, facing: 'down' },
+  from_taxi: { x: 50, y: 21.2, facing: 'down' },
 };
 
 // Walking into this zone completes "Find the flower shop"
