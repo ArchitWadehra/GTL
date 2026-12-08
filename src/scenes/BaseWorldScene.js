@@ -8,6 +8,7 @@ import AudioManager from '../systems/AudioManager.js';
 import StoryDirector from '../systems/StoryDirector.js';
 import { setupMissionScripts } from '../missions/index.js';
 import { ITEMS } from '../data/items.js';
+import { refreshCustomBouquet } from '../art/bouquet.js';
 import { WORLD_ZOOM, INTERACT_RANGE, TILE, DEV_MENU } from '../config.js';
 import { fillNames } from '../ui/widgets.js';
 
@@ -31,9 +32,15 @@ export default class BaseWorldScene extends Phaser.Scene {
     this.zones = [];
     this.exits = [];
     this.dropZones = [];
+    this.talkHooks = {};
+    // a scene object is reused every visit: forget last visit's mission setup
+    Object.keys(this).filter((k) => /^__m\d/.test(k)).forEach((k) => delete this[k]);
+    this.moodOverride = null;
+    this.people = {};
     this.transitioning = false;
     this.blockers = this.physics.add.staticGroup();
 
+    if (GameState.getFlag('customBouquet')) refreshCustomBouquet(this, GameState.getFlag('customBouquet'));
     this.buildWorld(); // implemented by each location
     this.createPlayer();
     setupMissionScripts(this); // per-mission extras (src/missions/)
@@ -74,7 +81,8 @@ export default class BaseWorldScene extends Phaser.Scene {
         this.openOverlay('Dev');
       });
     }
-    kb.on('keydown-M', () => {
+    kb.on('keydown-M', () => this.openOverlay('Map'));
+    kb.on('keydown-N', () => {
       const muted = AudioManager.toggleMute();
       if (this.ui && this.ui.ready) EventBus.emit('ui:toast', muted ? 'SOUND OFF' : 'SOUND ON');
     });
@@ -188,9 +196,11 @@ export default class BaseWorldScene extends Phaser.Scene {
   // ---------------------------------------------------------------- carrying
   // Something Jash can pick up and carry (one at a time), e.g. laundry.
   // opts: { id, item, x, y, label, texture } (item = id in data/items.js)
+  // when: optional function, the item can only be picked up while it returns true
   addCarryable(opts) {
     const id = opts.id;
     if (GameState.getFlag(`delivered_${id}`)) return null;
+    const when = opts.when || (() => true);
     const item = ITEMS[opts.item] || {};
     const tex = opts.texture || item.icon || 'sparkle';
     const img = this.add.image(opts.x, opts.y, tex).setOrigin(0.5, 1).setDepth(opts.y);
@@ -201,10 +211,12 @@ export default class BaseWorldScene extends Phaser.Scene {
       x: opts.x,
       y: opts.y,
       label: opts.label || `Pick up ${item.name || id}`,
-      enabled: () => img.visible && !GameState.state.carrying,
+      priority: 1,
+      enabled: () => img.active && img.visible && !GameState.state.carrying && when(),
       action: () => {
         GameState.state.carrying = { id, item: opts.item, texture: tex };
         img.setVisible(false);
+        if (opts.onPickup) opts.onPickup();
         AudioManager.sfx('pickup');
         this.refreshCarry();
         EventBus.emit('item:pickup', opts.item, { id });
@@ -226,6 +238,8 @@ export default class BaseWorldScene extends Phaser.Scene {
       x: opts.x,
       y: opts.y,
       label: opts.label || 'Put it here',
+      priority: 2,
+      range: opts.range || 26,
       enabled: () => accepts(GameState.state.carrying),
       action: () => {
         const carry = GameState.state.carrying;
@@ -244,6 +258,25 @@ export default class BaseWorldScene extends Phaser.Scene {
   refreshCarry() {
     const carry = GameState.state.carrying;
     this.player.setCarry(carry ? carry.texture : null);
+  }
+
+  // Mission scripts can take over a conversation: return true if handled.
+  onTalk(npcId, fn) {
+    (this.talkHooks[npcId] = this.talkHooks[npcId] || []).push(fn);
+  }
+
+  // Opens a pop-up scene (a menu, a builder...) on top. The world pauses
+  // until the pop-up calls scene.resume(world).
+  openPopup(key, data = {}) {
+    this.player.setVelocity(0, 0);
+    this.ui.hidePrompt();
+    this.scene.pause();
+    this.scene.launch(key, { world: this.scene.key, ...data });
+    this.scene.bringToTop(key);
+  }
+
+  runTalkHook(npcId) {
+    return (this.talkHooks[npcId] || []).some((fn) => fn());
   }
 
   // ---------------------------------------------------------------- mini-games
@@ -394,9 +427,10 @@ export default class BaseWorldScene extends Phaser.Scene {
       const ix = typeof it.x === 'function' ? it.x() : it.x;
       const iy = typeof it.y === 'function' ? it.y() : it.y;
       const d = Phaser.Math.Distance.Between(lp.x, lp.y, ix, iy);
-      if (d < it.range && d < bestD) {
+      const score = d - (it.priority || 0) * 12; // mission things win over decoration
+      if (d < it.range && score < bestD) {
         best = it;
-        bestD = d;
+        bestD = score;
       }
     }
     if (best) {
@@ -417,7 +451,7 @@ export default class BaseWorldScene extends Phaser.Scene {
   updateMarker() {
     const obj = MissionManager.currentObjective;
     const m = obj && obj.marker;
-    if (!m || m.scene !== this.scene.key || (m.when && !m.when())) {
+    if (!m || m.scene !== this.scene.key || (m.when && !m.when()) || (this.ui && this.ui.cutscene > 0)) {
       this.marker.setVisible(false);
       this.ui.setEdgeMarker(null);
       return;

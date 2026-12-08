@@ -13,9 +13,18 @@ import InventoryScene from './scenes/InventoryScene.js';
 import MissionCompleteScene from './scenes/MissionCompleteScene.js';
 import JournalScene from './scenes/JournalScene.js';
 import DevScene from './scenes/DevScene.js';
+import MapScene from './scenes/MapScene.js';
+import BouquetScene from './scenes/BouquetScene.js';
+import FoodMenuScene from './scenes/FoodMenuScene.js';
+import PlaylistScene from './scenes/PlaylistScene.js';
+import SongPlayerScene from './scenes/SongPlayerScene.js';
+import BeachNightScene from './scenes/BeachNightScene.js';
 import LocationScene from './scenes/LocationScene.js';
 import MinigameScene from './minigames/MinigameScene.js';
 import { LOCATIONS } from './data/locations.js';
+import GameState from './systems/GameState.js';
+import MissionManager from './systems/MissionManager.js';
+import EventBus from './systems/EventBus.js';
 
 const config = {
   type: Phaser.AUTO,
@@ -47,6 +56,12 @@ const config = {
     JournalScene,
     MinigameScene,
     DevScene,
+    MapScene,
+    BouquetScene,
+    FoodMenuScene,
+    PlaylistScene,
+    SongPlayerScene,
+    BeachNightScene,
   ],
 };
 
@@ -66,6 +81,7 @@ async function start() {
   }
   document.getElementById('loading')?.remove();
   const game = new Phaser.Game(config);
-  window.__GTL = { game }; // handy for debugging in the browser console
+  // handy for debugging in the browser console (and for automated tests)
+  window.__GTL = { game, GameState, MissionManager, EventBus };
 }
 start();

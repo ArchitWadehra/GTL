@@ -12,10 +12,21 @@ const PATTERN_DOWN = [[5, 14], [9, 13], [7, 16], [10, 16], [6, 13]];
 const PATTERN_SIDE = [[6, 14], [9, 15], [7, 13]];
 
 function sleeveColor(L) {
+  if (L.sleeveless) return L.skin;
   return L.dress || L.shirt || '#ffffff';
 }
+// hair that hangs down past the head (behind the body)
+const longish = (L) => L.hairStyle === 'long' || L.hairStyle === 'shoulder';
 
 // ---------------------------------------------------------- front (down)
+// tall white chef hat on top of the head (sprite frames)
+function chefHat(R, b) {
+  R(4, 0 + b, 8, 3, '#ffffff');
+  R(3, 0 + b, 1, 2, '#ffffff');
+  R(12, 0 + b, 1, 2, '#ffffff');
+  R(4, 3 + b, 8, 1, '#d6d0e0');
+}
+
 function drawFront(ctx, ox, oy, L, frame, back = false) {
   const R = (x, y, w, h, c) => rect(ctx, ox + x, oy + y, w, h, c);
   const P = (x, y, c) => px(ctx, ox + x, oy + y, c);
@@ -25,7 +36,12 @@ function drawFront(ctx, ox, oy, L, frame, back = false) {
   const skinD = shade(L.skin, -0.2);
 
   // legs + shoes
-  if (L.dress) {
+  if (L.longDress) {
+    R(4, 19, 8, 3, L.dress);
+    R(4, 21, 8, 1, shade(L.dress, -0.25));
+    R(5, 22 - liftL, 2, 1, L.shoes);
+    R(9, 22 - liftR, 2, 1, L.shoes);
+  } else if (L.dress) {
     R(5, 19, 2, 3 - liftL, L.skin);
     R(9, 19, 2, 3 - liftR, L.skin);
     R(5, 22 - liftL, 2, 1, L.shoes);
@@ -40,6 +56,7 @@ function drawFront(ctx, ox, oy, L, frame, back = false) {
 
   // long hair behind the body (back view)
   if (back && L.hairStyle === 'long') R(4, 6 + b, 8, 10, L.hair);
+  if (back && L.hairStyle === 'shoulder') R(4, 6 + b, 8, 7, L.hair);
 
   // torso
   const sl = sleeveColor(L);
@@ -49,12 +66,22 @@ function drawFront(ctx, ox, oy, L, frame, back = false) {
     R(3, 18 + b, 10, 1, shade(L.dress, -0.22));
     R(11, 13 + b, 1, 3, shade(L.dress, -0.15));
     if (L.shirtPattern) PATTERN_DOWN.forEach(([x, y]) => P(x, y + b + 1, L.shirtPattern));
+    if (L.sleeveless && !back) {
+      R(4, 13 + b, 8, 1, L.skin); // bare shoulders + thin straps
+      P(5, 13 + b, L.dress);
+      P(10, 13 + b, L.dress);
+    }
     if (back && L.hairStyle === 'long') R(4, 13 + b, 8, 2, L.hair);
   } else {
     R(4, 13 + b, 8, 5, L.shirt);
     R(4, 17 + b, 8, 1, shade(L.shirt, -0.22));
     R(11, 13 + b, 1, 4, shade(L.shirt, -0.12));
     if (L.shirtPattern) PATTERN_DOWN.forEach(([x, y]) => P(x, y + b, L.shirtPattern));
+    if (L.collar && !back) {
+      P(6, 13 + b, L.collar);
+      P(9, 13 + b, L.collar);
+      R(8, 14 + b, 1, 3, shade(L.shirt, -0.18)); // button line
+    }
     if (L.apron && !back) {
       R(5, 14 + b, 6, 5, L.apron);
       R(5, 13 + b, 1, 1, L.apron);
@@ -70,6 +97,7 @@ function drawFront(ctx, ox, oy, L, frame, back = false) {
   R(3, 16 + b + aL, 1, 1, L.skin);
   R(12, 13 + b + aR, 1, 3, shade(sl, -0.12));
   R(12, 16 + b + aR, 1, 1, L.skin);
+  if (L.watch) P(3, 16 + b + aL, L.watch);
 
   // neck + head
   R(7, 12 + b, 2, 1, skinD);
@@ -94,10 +122,21 @@ function drawFront(ctx, ox, oy, L, frame, back = false) {
       P(6, 4 + b, hl);
       P(7, 4 + b, hl);
       if (L.hairStyle === 'long') R(3, 5 + b, 10, 10, hair);
+      if (L.hairStyle === 'shoulder') {
+        R(3, 5 + b, 10, 7, hair);
+        P(2, 11 + b, hair);
+        P(13, 11 + b, hair);
+      }
+      if (L.hairStyle === 'wavy') {
+        P(4, 2 + b, hair);
+        P(7, 2 + b, hair);
+        P(10, 2 + b, hair);
+      }
       if (L.hairStyle === 'bun') R(6, 1 + b, 4, 2, hair);
     }
     P(4, 8 + b, L.skin);
     P(11, 8 + b, skinD);
+    if (L.chefHat) chefHat(R, b);
     return;
   }
 
@@ -110,9 +149,40 @@ function drawFront(ctx, ox, oy, L, frame, back = false) {
   }
   P(7, 10 + b, shade(L.skin, -0.35));
   P(8, 10 + b, shade(L.skin, -0.35));
+  if (L.beard) {
+    // short trimmed beard along the jaw
+    R(5, 11 + b, 6, 1, shade(hair, 0.15));
+    P(4, 10 + b, shade(hair, 0.15));
+    P(11, 10 + b, shade(hair, 0.15));
+  }
   if (L.mustache) R(6, 10 + b, 4, 1, hair);
 
   switch (L.hairStyle) {
+    case 'shoulder':
+      R(4, 3 + b, 8, 3, hair);
+      R(3, 5 + b, 2, 8, hair);
+      R(11, 5 + b, 2, 8, hair);
+      P(2, 12 + b, hair);
+      P(13, 12 + b, hair);
+      P(2, 8 + b, hair);
+      P(13, 9 + b, hair);
+      P(5, 6 + b, hair);
+      P(10, 6 + b, hair);
+      P(6, 4 + b, hl);
+      P(9, 4 + b, hl);
+      break;
+    case 'wavy':
+      R(4, 3 + b, 8, 3, hair);
+      P(4, 2 + b, hair);
+      P(7, 2 + b, hair);
+      P(10, 2 + b, hair);
+      R(4, 6 + b, 1, 2, hair);
+      R(11, 6 + b, 1, 2, hair);
+      P(6, 6 + b, hair);
+      P(9, 6 + b, hair);
+      P(5, 4 + b, hl);
+      P(8, 3 + b, hl);
+      break;
     case 'long':
       R(4, 3 + b, 8, 3, hair);
       R(3, 5 + b, 2, 10, hair);
@@ -154,6 +224,7 @@ function drawFront(ctx, ox, oy, L, frame, back = false) {
       P(7, 4 + b, hl);
       break;
   }
+  if (L.chefHat) chefHat(R, b);
 }
 
 // ---------------------------------------------------------- side (right)
@@ -166,7 +237,11 @@ function drawSide(ctx, ox, oy, L, frame) {
   const legD = shade(legC, -0.25);
 
   // legs
-  if (frame === 0) {
+  if (L.longDress) {
+    R(4, 18, 8, 4, L.dress);
+    R(4, 21, 8, 1, shade(L.dress, -0.25));
+    R(frame === 1 ? 5 : 7, 22, 4, 1, L.shoes);
+  } else if (frame === 0) {
     R(6, 18, 4, 4, legC);
     R(6, 22, 5, 1, L.shoes);
   } else {
@@ -179,10 +254,12 @@ function drawSide(ctx, ox, oy, L, frame) {
   }
   // long hair behind
   if (L.hairStyle === 'long') R(3, 6 + b, 4, 10, L.hair);
+  if (L.hairStyle === 'shoulder') R(3, 6 + b, 4, 7, L.hair);
 
   // torso
   if (L.dress) {
     R(5, 13 + b, 6, 3, L.dress);
+    if (L.sleeveless) R(5, 13 + b, 6, 1, L.skin);
     R(4, 16 + b, 8, 3, L.dress);
     R(4, 18 + b, 8, 1, shade(L.dress, -0.22));
     if (L.shirtPattern) PATTERN_SIDE.forEach(([x, y]) => P(x, y + b + 1, L.shirtPattern));
@@ -197,6 +274,7 @@ function drawSide(ctx, ox, oy, L, frame) {
   const sl = sleeveColor(L);
   R(7 + dx, 13 + b, 2, 3, shade(sl, -0.1));
   R(7 + dx, 16 + b, 2, 1, L.skin);
+  if (L.watch) P(7 + dx, 16 + b, L.watch);
 
   // head
   R(7, 12 + b, 2, 1, skinD);
@@ -207,11 +285,31 @@ function drawSide(ctx, ox, oy, L, frame) {
   R(10, 8 + b, 1, 2, EYE);
   if (L.blush) P(10, 10 + b, '#ff8fa3');
   P(11, 10 + b, shade(L.skin, -0.35));
+  if (L.beard) {
+    R(7, 9 + b, 1, 3, L.hair);
+    R(8, 11 + b, 4, 1, L.hair);
+    P(11, 10 + b, L.hair);
+  }
   if (L.mustache) R(9, 10 + b, 3, 1, L.hair);
 
   const hair = L.hair;
   const hl = shade(hair, 0.3);
   switch (L.hairStyle) {
+    case 'shoulder':
+      R(4, 3 + b, 8, 3, hair);
+      R(4, 6 + b, 3, 6, hair);
+      P(3, 12 + b, hair);
+      P(11, 6 + b, hair);
+      P(7, 4 + b, hl);
+      break;
+    case 'wavy':
+      R(4, 3 + b, 8, 3, hair);
+      P(5, 2 + b, hair);
+      P(8, 2 + b, hair);
+      R(4, 6 + b, 3, 3, hair);
+      P(11, 6 + b, hair);
+      P(7, 4 + b, hl);
+      break;
     case 'balding':
       R(4, 6 + b, 2, 4, hair);
       P(7, 5 + b, shade(L.skin, 0.35));
@@ -242,6 +340,7 @@ function drawSide(ctx, ox, oy, L, frame) {
   }
   // ear
   P(7, 8 + b, skinD);
+  if (L.chefHat) chefHat(R, b);
 }
 
 export function makeCharacterSheet(scene, key, L) {
@@ -296,6 +395,7 @@ function drawPortrait(ctx, ox, L, mood) {
 
   // long hair behind shoulders
   if (L.hairStyle === 'long') E(24, 30, 16, 15, hair);
+  if (L.hairStyle === 'shoulder') E(24, 28, 15, 11, hair);
 
   // shoulders / clothes
   E(24, 47, 19, 9, cloth);
@@ -314,8 +414,18 @@ function drawPortrait(ctx, ox, L, mood) {
   // neck + collar
   R(20, 32, 8, 7, skinD);
   if (L.shirt && !L.dress) {
-    R(17, 37, 5, 3, shade(L.shirt, 0.25));
-    R(26, 37, 5, 3, shade(L.shirt, 0.25));
+    R(17, 37, 5, 3, L.collar || shade(L.shirt, 0.25));
+    R(26, 37, 5, 3, L.collar || shade(L.shirt, 0.25));
+    if (L.collar) R(23, 40, 2, 8, shade(L.shirt, -0.18));
+  } else if (L.sleeveless) {
+    R(14, 38, 20, 5, skin); // bare shoulders
+    R(17, 40, 14, 3, skin);
+    R(15, 38, 1, 6, cloth); // straps
+    R(32, 38, 1, 6, cloth);
+    if (L.necklace) {
+      R(19, 39, 10, 1, L.necklace);
+      R(23, 40, 2, 2, L.necklace);
+    }
   } else {
     R(19, 38, 10, 2, skin); // neckline
   }
@@ -327,6 +437,16 @@ function drawPortrait(ctx, ox, L, mood) {
   P(35, 23, skinD);
   E(24, 22, 11, 13, skin);
   R(14, 33, 20, 1, skinD);
+  if (L.beard) {
+    // trimmed beard: thin sideburns + jawline + chin
+    const bc = shade(hair, 0.12);
+    R(13, 23, 2, 6, bc);
+    R(33, 23, 2, 6, bc);
+    R(14, 29, 3, 3, bc);
+    R(31, 29, 3, 3, bc);
+    E(24, 33, 8, 3, bc);
+    R(17, 32, 14, 2, bc);
+  }
 
   // hair
   const hl = shade(hair, 0.3);
@@ -357,6 +477,20 @@ function drawPortrait(ctx, ox, L, mood) {
       if (L.hairStyle === 'long') {
         R(11, 16, 4, 24, hair);
         R(33, 16, 4, 24, hair);
+      }
+      if (L.hairStyle === 'shoulder') {
+        R(10, 16, 5, 20, hair);
+        R(33, 16, 5, 20, hair);
+        // waves
+        [[9, 20], [9, 28], [38, 24], [38, 32], [9, 34], [38, 36]].forEach(([x, y]) => R(x, y, 2, 3, hair));
+        R(12, 25, 1, 3, hl);
+        R(35, 21, 1, 3, hl);
+      }
+      if (L.hairStyle === 'wavy') {
+        E(16, 10, 4, 3, hair);
+        E(24, 8, 5, 3, hair);
+        E(32, 10, 4, 3, hair);
+        R(21, 8, 3, 1, hl);
       }
       if (L.hairStyle === 'bun') E(24, 6, 5, 4, hair);
     }
@@ -448,7 +582,14 @@ function drawPortrait(ctx, ox, L, mood) {
     R(14, 28, 3, 1, blushC);
     R(31, 28, 3, 1, blushC);
   }
-  if (L.mustache) R(19, 29, 10, 2, hair);
+  if (L.mustache) R(L.beard ? 20 : 19, 29, L.beard ? 8 : 10, 1, L.beard ? shade(hair, 0.12) : hair);
+  if (L.chefHat) {
+    E(17, 5, 6, 5, '#ffffff');
+    E(24, 3, 7, 5, '#ffffff');
+    E(31, 5, 6, 5, '#ffffff');
+    R(13, 6, 22, 8, '#ffffff');
+    R(13, 12, 22, 2, '#d6d0e0');
+  }
 }
 
 export function makePortraits(scene, key, L) {

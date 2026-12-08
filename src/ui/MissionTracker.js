@@ -55,7 +55,7 @@ export default class MissionTracker {
         this.add(text(this.scene, 16, y, next.title, next.title.length > 24 ? 8 : 16, '#ffe07a'));
         y += next.title.length > 24 ? 20 : 28;
         if (next.status === 'ready') {
-          this.add(text(this.scene, 16, y, 'Starting soon...', 8, '#c8b4f0'));
+          this.add(text(this.scene, 16, y, next.introHint ? `> ${fillNames(next.introHint)}` : 'Starting soon...', 8, next.introHint ? '#fff4ea' : '#c8b4f0'));
         } else {
           this.add(text(this.scene, 16, y, 'Coming soon...', 8, '#c8b4f0'));
           y += 16;

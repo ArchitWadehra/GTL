@@ -7,6 +7,7 @@ import AudioManager from '../systems/AudioManager.js';
 import { DIALOGUE } from '../data/dialogue.js';
 import { ITEMS } from '../data/items.js';
 import { APARTMENT } from '../data/maps/apartment.js';
+import { describeMix } from '../art/bouquet.js';
 
 export default class ApartmentScene extends InteriorScene {
   constructor() {
@@ -38,7 +39,8 @@ export default class ApartmentScene extends InteriorScene {
     if (this.giftSprite) this.giftSprite.destroy();
     const done = MissionManager.isCompleted('m001');
     if (!done) return;
-    const type = GameState.getFlag('bouquet') || 'roses';
+    const type = GameState.getFlag('bouquet') || 'peonies';
+    if (!ITEMS[`bouquet_${type}`]) return;
     if (type === 'cactus') {
       this.giftSprite = this.add.image(245, 32, 'kevin').setOrigin(0.5, 1).setDepth(61);
       this.addInteractable({ x: 245, y: 70, label: 'Look at Kevin', action: () => this.say('apt_kevin') });
@@ -47,7 +49,24 @@ export default class ApartmentScene extends InteriorScene {
     }
   }
 
+  // Ishi reacts to exactly what went into the custom bouquet
+  customBouquetLines() {
+    const mix = GameState.getFlag('customBouquet') || {};
+    const n = Object.values(mix).reduce((a, b) => a + b, 0);
+    const lines = [
+      { speaker: 'girlfriend', mood: 'neutral', text: "Wait. This isn't one of the shop ones..." },
+      { speaker: 'jash', mood: 'smug', text: 'I built it. Flower by flower.' },
+      { speaker: 'girlfriend', mood: 'happy', text: `${describeMix(mix)}... You picked every single one?` },
+    ];
+    if (mix.babysbreath) lines.push({ speaker: 'girlfriend', mood: 'love', text: "Baby's breath. Of course you remembered the tiny ones." });
+    if (n === 10) lines.push({ speaker: 'jash', mood: 'nervous', text: 'The limit was ten. I would have picked more.' });
+    else if (n <= 2) lines.push({ speaker: 'jash', mood: 'nervous', text: 'Minimalist. It is a whole aesthetic.' });
+    lines.push({ speaker: 'girlfriend', mood: 'love', text: "Okay. I officially can't be mad at you anymore.", happy: 100 });
+    return lines;
+  }
+
   updateMood() {
+    if (this.moodOverride) return this.gf.setEmote(this.moodOverride);
     if (MissionManager.isCompleted('m001')) this.gf.setEmote('emote_heart');
     else if (GameState.hasItemTag('bouquet')) this.gf.setEmote('emote_exclaim');
     else this.gf.setEmote('emote_angry');
@@ -55,10 +74,12 @@ export default class ApartmentScene extends InteriorScene {
 
   talkGirlfriend() {
     const gf = this.gf;
+    if (this.runTalkHook('girlfriend')) return; // a mission script handled it
     if (MissionManager.isObjective('give_bouquet') && GameState.hasItemTag('bouquet')) {
-      const type = GameState.getFlag('bouquet') || 'roses';
+      const type = GameState.getFlag('bouquet') || 'peonies';
       gf.setEmote(null);
-      this.talkTo(gf, ['gf_has_bouquet_intro', `gf_give_${type}`, 'gf_why_upset'], {
+      const give = type === 'custom' ? this.customBouquetLines() : [`gf_give_${type}`];
+      this.talkTo(gf, ['gf_has_bouquet_intro', ...give, 'gf_why_upset'], {
         onEvent: (ev) => {
           if (ev === 'reward:coupon') {
             GameState.addItem('kiss_coupon');

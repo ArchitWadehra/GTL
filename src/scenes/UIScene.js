@@ -7,6 +7,8 @@ import DialogueBox from '../ui/DialogueBox.js';
 import Phone from '../ui/Phone.js';
 import MissionTracker from '../ui/MissionTracker.js';
 import StoryOverlays from '../ui/StoryOverlays.js';
+import Minimap from '../ui/Minimap.js';
+import MissionManager from '../systems/MissionManager.js';
 import { drawPanel, text } from '../ui/widgets.js';
 import { GAME_WIDTH, GAME_HEIGHT } from '../config.js';
 
@@ -24,6 +26,8 @@ export default class UIScene extends Phaser.Scene {
 
     this.tracker = new MissionTracker(this);
     this.buildXP();
+    this.buildHappiness();
+    this.minimap = new Minimap(this);
     this.buildPrompt();
     this.buildHints();
     this.edgeArrow = this.add.image(0, 0, 'marker').setScale(3).setDepth(40).setVisible(false);
@@ -51,6 +55,7 @@ export default class UIScene extends Phaser.Scene {
       this.time.delayedCall(450, () => this.launchComplete());
     });
     on('ui:toast', (msg, icon) => this.toast(msg, icon));
+    on('happiness:change', (v, d) => this.refreshHappiness(d));
 
     this.ready = true;
     this.events.emit('ready');
@@ -77,6 +82,10 @@ export default class UIScene extends Phaser.Scene {
     const busy = this.dialogue.active || this.phone.active || this.cutscene > 0 || this.story.active;
     this.hints.setAlpha(busy ? 0 : 0.75);
     this.tracker.c.setAlpha(this.story.active ? 0 : 1);
+    const world = this.worldKey ? this.scene.get(this.worldKey) : null;
+    this.minimap.update(world, MissionManager.currentObjective);
+    this.minimap.c.setAlpha(this.story.active || this.dialogue.active ? 0 : 1);
+    this.happyC.setAlpha(this.story.active ? 0 : 1);
   }
 
   // ------------------------------------------------ dialogue / phone
@@ -166,8 +175,46 @@ export default class UIScene extends Phaser.Scene {
     this.rankText.setText(rankFor(xp).title.toUpperCase());
   }
 
+  // Ishi's happiness: a heart bar under the XP panel
+  buildHappiness() {
+    this.happyC = this.add.container(GAME_WIDTH - 16, 76).setDepth(50);
+    const g = this.add.graphics();
+    drawPanel(g, -290, 0, 290, 40, { alpha: 0.85, border: 0xff7eb6 });
+    this.happyIcon = this.add.image(-268, 20, 'portrait_girlfriend', 1).setScale(0.6);
+    this.happyLabel = text(this, -246, 8, 'ISHI', 8, '#ff7eb6');
+    this.happyMood = text(this, -16, 8, '', 8, '#fff4ea').setOrigin(1, 0);
+    this.happyBarBg = this.add.rectangle(-246, 24, 230, 8, 0x2a1840).setOrigin(0, 0.5);
+    this.happyBar = this.add.rectangle(-246, 24, 0, 8, 0xff3d8b).setOrigin(0, 0.5);
+    this.happyC.add([g, this.happyIcon, this.happyLabel, this.happyMood, this.happyBarBg, this.happyBar]);
+    this.refreshHappiness(0, true);
+  }
+
+  refreshHappiness(delta = 0, instant = false) {
+    const v = GameState.state.happiness;
+    const moods = [
+      [85, 'IN LOVE', 0xff3d8b, 4],
+      [65, 'HAPPY', 0xff7eb6, 1],
+      [40, 'OKAY', 0xffb36b, 0],
+      [20, 'HMM...', 0xff8a5c, 5],
+      [0, 'UPSET', 0xe8434b, 6],
+    ];
+    const [, label, color, face] = moods.find(([min]) => v >= min);
+    this.happyMood.setText(label);
+    this.happyIcon.setFrame(face);
+    this.happyBar.setFillStyle(color);
+    const w = (230 * v) / 100;
+    if (instant) this.happyBar.width = w;
+    else this.tweens.add({ targets: this.happyBar, width: w, duration: 500, ease: 'Quad.out' });
+    if (!delta) return;
+    AudioManager.sfx(delta > 0 ? 'heart' : 'locked');
+    const t = text(this, GAME_WIDTH - 60, 124, `${delta > 0 ? '+' : ''}${delta} HAPPINESS`, 8, delta > 0 ? '#ff7eb6' : '#ff8a5c').setOrigin(1, 0);
+    t.setStroke('#1a1020', 4).setDepth(60);
+    this.tweens.add({ targets: t, y: 104, alpha: 0, delay: 700, duration: 700, onComplete: () => t.destroy() });
+    this.tweens.add({ targets: this.happyIcon, scale: 0.8, duration: 150, yoyo: true });
+  }
+
   buildHints() {
-    this.hints = text(this, 16, GAME_HEIGHT - 22, 'WASD MOVE   E INTERACT   I ITEMS   ESC PAUSE   M MUTE', 8, '#c8b4f0');
+    this.hints = text(this, 270, GAME_HEIGHT - 22, 'WASD MOVE  E INTERACT  I ITEMS  M MAP  ESC PAUSE', 8, '#c8b4f0');
     this.hints.setDepth(20).setShadow(1, 1, '#1a1020', 0, false, true);
   }
 

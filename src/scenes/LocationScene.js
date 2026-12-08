@@ -15,6 +15,7 @@ export default class LocationScene extends InteriorScene {
     (def.npcs || []).forEach((n) => {
       const npc = this.addNPC({ id: n.id, x: n.x, y: n.y, facing: n.facing || 'down', wander: n.wander || null, speed: n.speed });
       if (n.behindCounter) npc.body.enable = false;
+      this.people[n.id] = npc;
       const tp = n.talkPoint || null;
       if (n.talk) {
         this.addInteractable({
@@ -22,7 +23,8 @@ export default class LocationScene extends InteriorScene {
           y: tp ? tp.y : () => npc.y - 4,
           promptY: () => npc.y - 32,
           label: `Talk to ${npc.name}`,
-          action: () => this.talkTo(npc, n.talk),
+          // a mission script can take over the conversation (scene.onTalk)
+          action: () => this.runTalkHook(n.id) || this.talkTo(npc, n.talk),
         });
       }
     });

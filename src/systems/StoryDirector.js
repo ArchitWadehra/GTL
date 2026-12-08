@@ -3,6 +3,7 @@ import GameState from './GameState.js';
 import MissionManager from './MissionManager.js';
 import { runCutscene } from './Cutscene.js';
 import { actOf } from '../data/story.js';
+import { setupMissionScripts } from '../missions/index.js';
 
 // Decides what happens BETWEEN missions:
 //  - plays the act card + intro of the next mission, then starts it
@@ -40,6 +41,10 @@ class StoryDirectorClass {
         return;
       }
       const steps = [];
+      // let the next mission put its things in place (behind a fade if asked)
+      if (mission.introFade) {
+        steps.push({ fadeOut: 500 }, { call: (sc, done) => { setupMissionScripts(sc); done(); } }, { fadeIn: 500 });
+      } else setupMissionScripts(scene);
       const act = actOf(mission.id);
       if (act && act.missions[0] === mission.id) steps.push({ actCard: act.id });
       steps.push(...(mission.intro || []));

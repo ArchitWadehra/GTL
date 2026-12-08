@@ -1,6 +1,9 @@
 // Procedural pixel-art props, furniture, items and effects.
 import { makeCanvas, rect, px, ellipse, shade, outlineRegion, addTexture, seeded } from './canvas.js';
 import { drawPixelText, drawNeonText, textWidth } from './pixelFont.js';
+import { makeBouquetTexture, refreshCustomBouquet } from './bouquet.js';
+import { generateFood } from './food.js';
+import { generateNight } from './night.js';
 
 const O = '#1a1020';
 
@@ -653,6 +656,8 @@ function items(scene) {
       P(14, 9, '#4fae62');
     });
   bouquet('item_bouquet_roses', '#ff3d55', '#a3162b');
+  makeBouquetTexture(scene, 'item_bouquet_peonies', { peony: 7, babysbreath: 2 });
+  refreshCustomBouquet(scene);
   bouquet('item_bouquet_sunflowers', '#ffd23f', '#7a4c2e');
   sprite(scene, 'item_bouquet_cactus', 16, 18, ({ R, P }) => {
     R(4, 11, 8, 6, '#e07a4f');
@@ -686,6 +691,85 @@ function items(scene) {
     R(2, 8, 4, 2, '#3aa6c4');
     P(10, 5, '#ffffff');
   });
+  // ---- Mission 002: the mess ----
+  sprite(scene, 'item_sock', 10, 10, ({ R, P }) => {
+    R(3, 0, 4, 6, '#ffffff');
+    R(3, 5, 6, 3, '#ffffff');
+    R(3, 1, 4, 1, '#ff7eb6');
+    P(8, 7, '#d6d0e0');
+  });
+  sprite(scene, 'item_tshirt', 14, 12, ({ R }) => {
+    R(3, 2, 8, 9, '#ffd23f');
+    R(0, 2, 3, 4, '#ffd23f');
+    R(11, 2, 3, 4, '#ffd23f');
+    R(5, 2, 4, 1, '#e0b020');
+    R(5, 5, 4, 3, '#ff7eb6');
+  });
+  sprite(scene, 'item_jeans', 12, 14, ({ R }) => {
+    R(2, 1, 8, 4, '#3e6fb0');
+    R(2, 5, 3, 8, '#3e6fb0');
+    R(7, 5, 3, 8, '#3e6fb0');
+    R(2, 1, 8, 1, '#2a4f88');
+    R(5, 5, 2, 2, '#2a4f88');
+  });
+  sprite(scene, 'item_hoodie', 14, 12, ({ R }) => {
+    R(3, 2, 8, 9, '#9b5de5');
+    R(0, 3, 3, 6, '#9b5de5');
+    R(11, 3, 3, 6, '#9b5de5');
+    R(5, 0, 4, 3, '#7a3fc4');
+    R(5, 7, 4, 2, '#7a3fc4');
+  });
+  sprite(scene, 'item_towel', 14, 8, ({ R }) => {
+    R(0, 1, 14, 6, '#5ce1e6');
+    R(0, 3, 14, 1, '#ffffff');
+    R(0, 5, 14, 1, '#ffffff');
+  });
+  sprite(scene, 'item_wrapper', 10, 8, ({ R, P }) => {
+    R(1, 2, 8, 4, '#ff5a5a');
+    R(0, 3, 1, 2, '#ff8a8a');
+    R(9, 3, 1, 2, '#ff8a8a');
+    P(4, 3, '#ffe07a');
+    P(5, 4, '#ffe07a');
+  });
+  sprite(scene, 'item_pizzabox', 14, 8, ({ R }) => {
+    R(0, 2, 14, 6, '#e8c08a');
+    R(0, 2, 14, 1, '#f4d6a8');
+    R(4, 4, 6, 2, '#e8434b');
+  });
+  sprite(scene, 'item_can', 6, 10, ({ R }) => {
+    R(1, 1, 4, 8, '#5ce1e6');
+    R(1, 0, 4, 1, '#c8c8d8');
+    R(1, 4, 4, 2, '#ffffff');
+  });
+  sprite(scene, 'item_chips', 10, 12, ({ R }) => {
+    R(1, 1, 8, 10, '#ffa94d');
+    R(1, 1, 8, 2, '#e8803a');
+    R(3, 5, 4, 3, '#ffe07a');
+  });
+  sprite(scene, 'item_duster', 8, 16, ({ R, P }) => {
+    R(3, 7, 2, 9, '#8a5c3c');
+    R(1, 1, 6, 7, '#ff9ec4');
+    R(0, 2, 8, 4, '#ff9ec4');
+    P(2, 2, '#ffd1e6');
+    P(5, 4, '#ffd1e6');
+  });
+  sprite(scene, 'trash_bin', 14, 16, ({ R }) => {
+    R(2, 4, 10, 12, '#7a8a9a');
+    R(1, 2, 12, 3, '#9aaaba');
+    R(5, 0, 4, 2, '#9aaaba');
+    R(4, 6, 1, 8, '#6a7a8a');
+    R(7, 6, 1, 8, '#6a7a8a');
+    R(10, 6, 1, 8, '#6a7a8a');
+  });
+  sprite(scene, 'dust', 24, 14, ({ R, P }) => {
+    R(3, 5, 18, 6, '#b8aec4');
+    R(6, 2, 12, 10, '#b8aec4');
+    R(8, 4, 3, 2, '#d0c8dc');
+    R(15, 6, 3, 2, '#d0c8dc');
+    P(2, 3, '#9a90a8');
+    P(21, 2, '#9a90a8');
+    P(12, 0, '#9a90a8');
+  }, { outline: false });
   sprite(scene, 'hamper', 16, 18, ({ R }) => {
     R(2, 3, 12, 14, '#c9a46a');
     R(1, 2, 14, 3, '#e0c08a');
@@ -860,6 +944,8 @@ export function generateProps(scene) {
   furniture(scene);
   items(scene);
   signs(scene);
+  generateFood(scene);
+  generateNight(scene);
 }
 
 export { seeded };

@@ -121,8 +121,12 @@ export function menuNavigation(scene, buttons, { onMove } = {}) {
   };
 }
 
-// Replace {gf} / {player} placeholders with names from characters.js
+// Replace {gf} / {player} / {romcom} placeholders with names from the data files
 import { CHARACTERS } from '../data/characters.js';
+import { ROMCOM } from '../data/food.js';
 export function fillNames(str) {
-  return str.replace(/\{gf\}/g, CHARACTERS.girlfriend.name).replace(/\{player\}/g, CHARACTERS.jash.name);
+  return str
+    .replace(/\{gf\}/g, CHARACTERS.girlfriend.name)
+    .replace(/\{player\}/g, CHARACTERS.jash.name)
+    .replace(/\{romcom\}/g, ROMCOM.title);
 }

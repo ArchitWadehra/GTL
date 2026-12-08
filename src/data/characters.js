@@ -9,25 +9,45 @@ export const CHARACTERS = {
     name: 'Jash',
     blip: 'blipLow',
     look: {
-      skin: '#c68a5e',
-      hair: '#1f1726',
-      hairStyle: 'short',
-      shirt: '#2ec4b6',        // Hawaiian shirt
-      shirtPattern: '#ff7eb6', // little pink flowers on the shirt
-      pants: '#efe3c8',
-      shoes: '#f7f7f7',
+      skin: '#a8714a',       // light chocolate brown
+      hair: '#1c1418',
+      hairStyle: 'wavy',     // slightly wavy
+      beard: true,
+      mustache: true,
+      shirt: '#5f8fc9',      // casual shirt
+      collar: '#e8eef8',
+      pants: '#e3d3b4',      // casual pants
+      shoes: '#5a3a28',
+      watch: '#e8c35a',      // wrist watch
     },
   },
   girlfriend: {
     name: 'Ishi',
     blip: 'blipGirl',
     look: {
-      skin: '#d9a07a',
-      hair: '#2b1a1f',
-      hairStyle: 'long',
-      dress: '#ff6f91',
-      shirtPattern: '#ffd1dc',
-      shoes: '#ffffff',
+      skin: '#f3cfae',       // light skin
+      hair: '#3a2220',
+      hairStyle: 'shoulder', // shoulder-length, wavy
+      dress: '#9b5de5',      // casual purple sundress
+      shirtPattern: '#c9a6f5',
+      sleeveless: true,
+      shoes: '#fff4ea',
+      blush: true,
+    },
+  },
+  // Ishi at the rooftop bar (the finale): long black cocktail slip dress
+  ishi_rooftop: {
+    name: 'Ishi',
+    blip: 'blipGirl',
+    look: {
+      skin: '#f3cfae',
+      hair: '#3a2220',
+      hairStyle: 'shoulder',
+      dress: '#17121d',
+      longDress: true,
+      sleeveless: true,
+      necklace: '#ff5fa2',
+      shoes: '#17121d',
       blush: true,
     },
   },
@@ -43,6 +63,15 @@ export const CHARACTERS = {
       pants: '#4a4458',
       shoes: '#3a2a22',
       mustache: true,
+    },
+  },
+  chilly: {
+    name: 'Chilly',
+    blip: 'blip',
+    look: {
+      skin: '#c88a5e', hair: '#2a1a1a', hairStyle: 'short',
+      shirt: '#ffffff', apron: '#e0483a', pants: '#3a3448', shoes: '#2a2230',
+      mustache: true, chefHat: true,
     },
   },
   receptionist: {

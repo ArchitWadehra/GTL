@@ -14,6 +14,8 @@ function freshState() {
     memories: [], // unlocked memory ids (the scrapbook)
     flags: {},
     xp: 0,
+    happiness: 20, // Ishi's mood (starts low: she's upset!), 0-100 (the heart bar under the XP)
+    stickers: [], // souvenirs found on trips (the scrapbook)
     carrying: null, // { id, item } while carrying something
     location: { scene: 'City', spawn: 'start', x: null, y: null, facing: 'down' },
     playTime: 0,
@@ -25,6 +27,8 @@ function migrate(data) {
   const base = freshState();
   const s = { ...base, ...data, mission: { ...base.mission, ...(data.mission || {}) } };
   if (!Array.isArray(s.memories)) s.memories = [];
+  if (!Array.isArray(s.stickers)) s.stickers = [];
+  if (typeof s.happiness !== 'number') s.happiness = 50;
   if (!s.mission.progress) s.mission.progress = {};
   if ((data.version || 1) < 2) {
     // v1 kept "next mission" in mission.next and m001 stayed as id after completing
@@ -141,6 +145,24 @@ class GameStateManager {
     if (this.state.memories.includes(id)) return false;
     this.state.memories.push(id);
     EventBus.emit('memory:unlock', id);
+    return true;
+  }
+
+  // ---- Ishi's happiness ----
+  addHappiness(delta) {
+    const before = this.state.happiness;
+    this.state.happiness = Math.max(0, Math.min(100, before + delta));
+    EventBus.emit('happiness:change', this.state.happiness, delta);
+  }
+
+  // ---- stickers (souvenirs) ----
+  hasSticker(id) {
+    return this.state.stickers.includes(id);
+  }
+  addSticker(id) {
+    if (this.state.stickers.includes(id)) return false;
+    this.state.stickers.push(id);
+    EventBus.emit('sticker:unlock', id);
     return true;
   }
 

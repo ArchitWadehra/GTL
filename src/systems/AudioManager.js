@@ -185,6 +185,27 @@ class AudioManagerClass {
     this.timer = setInterval(() => this.schedule(), 40);
   }
 
+  // Plays your own audio file (e.g. public/songs/song1.mp3) on a loop.
+  // If the file is missing, plays the built-in track `fallback` instead.
+  playFile(src, fallback) {
+    if (!this.ctx) return;
+    if (this.trackId === `file:${src}`) return;
+    this.stopMusic();
+    const el = new Audio(src);
+    el.loop = true;
+    const node = this.ctx.createMediaElementSource(el);
+    node.connect(this.musicBus);
+    this.file = { el, node };
+    this.trackId = `file:${src}`;
+    const fail = () => {
+      if (!this.file || this.file.el !== el) return;
+      this.stopMusic();
+      if (fallback) this.playMusic(fallback);
+    };
+    el.addEventListener('error', fail);
+    el.play().catch(fail);
+  }
+
   // Seconds since the current track's first beat (used by rhythm games).
   // Returns null when audio isn't running, so callers can use their own clock.
   songTime() {
@@ -193,6 +214,11 @@ class AudioManagerClass {
   }
 
   stopMusic() {
+    if (this.file) {
+      this.file.el.pause();
+      this.file.node.disconnect();
+      this.file = null;
+    }
     if (this.timer) clearInterval(this.timer);
     this.timer = null;
     if (this.trackGain && this.ctx) {

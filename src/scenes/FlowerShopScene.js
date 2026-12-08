@@ -6,6 +6,7 @@ import EventBus from '../systems/EventBus.js';
 import { ITEMS } from '../data/items.js';
 import { DIALOGUE } from '../data/dialogue.js';
 import { FLOWERSHOP } from '../data/maps/flowershop.js';
+import { refreshCustomBouquet } from '../art/bouquet.js';
 
 export default class FlowerShopScene extends InteriorScene {
   constructor() {
@@ -48,7 +49,7 @@ export default class FlowerShopScene extends InteriorScene {
   }
 
   bouquetItemId() {
-    return `bouquet_${GameState.getFlag('bouquet') || 'roses'}`;
+    return `bouquet_${GameState.getFlag('bouquet') || 'peonies'}`;
   }
 
   refreshBouquet() {
@@ -64,11 +65,24 @@ export default class FlowerShopScene extends InteriorScene {
   talkShopkeeper() {
     const k = this.shopkeeper;
     if (MissionManager.isObjective('talk_shopkeeper')) {
+      let build = false;
+      const ready = () => {
+        EventBus.emit('npc:talk', 'shopkeeper');
+        this.refreshBouquet();
+        this.sparkle(this.bouquet.x, this.bouquet.y - 8);
+      };
       this.talkTo(k, 'shop_greet', {
+        onEvent: (ev) => {
+          if (ev === 'shop:buildBouquet') build = true;
+        },
         onEnd: () => {
-          EventBus.emit('npc:talk', 'shopkeeper');
-          this.refreshBouquet();
-          this.sparkle(this.bouquet.x, this.bouquet.y - 8);
+          if (!build) return ready();
+          // custom bouquet: open the flower picker, then finish the chat
+          this.openBouquetBuilder((mix) => {
+            GameState.setFlag('customBouquet', mix);
+            refreshCustomBouquet(this, mix);
+            this.talkTo(k, 'shop_custom_done', { onEnd: ready });
+          });
         },
       });
     } else if (MissionManager.isObjective('collect_bouquet')) {
@@ -79,6 +93,10 @@ export default class FlowerShopScene extends InteriorScene {
     } else {
       this.talkTo(k, 'shop_go');
     }
+  }
+
+  openBouquetBuilder(onDone) {
+    this.openPopup('Bouquet', { onDone });
   }
 
   collectBouquet() {

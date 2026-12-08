@@ -97,7 +97,7 @@ export default class DialogueBox {
       const w = name.length * 16 + 28;
       drawPanel(this.nameBg, BOX.x + 14, BOX.y - 26, w, 34, { fill: 0x2a1840, border: 0x5ce1e6, inner: null });
       this.nameText.setText(name).setPosition(BOX.x + 28, BOX.y - 17).setVisible(true);
-      this.nameText.setColor(sp === 'girlfriend' ? '#ff7eb6' : sp === 'jash' ? '#5ce1e6' : '#ffe07a');
+      this.nameText.setColor(sp === 'girlfriend' || sp === 'ishi_rooftop' ? '#ff7eb6' : sp === 'jash' ? '#5ce1e6' : '#ffe07a');
     } else {
       this.nameText.setVisible(false);
     }
@@ -113,6 +113,7 @@ export default class DialogueBox {
     this.clearChoices();
     this.choiceIndex = 0;
 
+    if (line.happy) GameState.addHappiness(line.happy);
     if (line.event) {
       EventBus.emit(line.event);
       this.onEvent && this.onEvent(line.event);
@@ -189,6 +190,11 @@ export default class DialogueBox {
     const choice = this.line.choices[this.choiceIndex];
     AudioManager.sfx('confirm');
     if (choice.flag) Object.entries(choice.flag).forEach(([k, v]) => GameState.setFlag(k, v));
+    if (choice.happy) GameState.addHappiness(choice.happy);
+    if (choice.event) {
+      EventBus.emit(choice.event);
+      this.onEvent && this.onEvent(choice.event);
+    }
     if (choice.next) {
       this.lines = DIALOGUE[choice.next] || [];
       this.index = 0;
