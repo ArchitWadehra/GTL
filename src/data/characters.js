@@ -74,6 +74,11 @@ export const CHARACTERS = {
       mustache: true, chefHat: true,
     },
   },
+  barista: {
+    name: 'Mira',
+    blip: 'blipGirl',
+    look: { skin: '#d8a07a', hair: '#5a2a1a', hairStyle: 'bun', shirt: '#2a2440', apron: '#7cf2a5', pants: '#3a3448', shoes: '#1a1a2a' },
+  },
   receptionist: {
     name: 'Ms. Vega',
     blip: 'blipGirl',

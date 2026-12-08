@@ -21,9 +21,9 @@ export const MEMORIES = [
   { id: 'mem_m005', title: 'Two Player Mode', caption: '(caption coming soon)', date: '', image: null, hue: 140 },
   { id: 'mem_m006', title: 'Nobody Was Watching', caption: '(caption coming soon)', date: '', image: null, hue: 310 },
   { id: 'mem_m007', title: 'The Great Getaway', caption: 'Five places. One scrapbook. Same person every time.', date: '', image: null, hue: 200 },
-  { id: 'mem_m008', title: 'Panda Thaani', caption: '(caption coming soon)', date: '', image: null, hue: 170 },
+  { id: 'mem_m008', title: 'Panda Thaani', caption: 'Fluent in Ishi. Certified. Moteri in hand.', date: '', image: null, hue: 170 },
   { id: 'mem_m009', title: 'One Shared Brain Cell', caption: '(caption coming soon)', date: '', image: null, hue: 50 },
-  { id: 'mem_m010', title: 'The Reason Behind It All', caption: '(caption coming soon)', date: '', image: null, hue: 350 },
+  { id: 'mem_m010', title: 'The Reason Behind It All', caption: 'Back where it started. Higher up this time.', date: '', image: null, hue: 350 },
 ];
 
 // Polaroids from the trips in Mission 007 (one per place).

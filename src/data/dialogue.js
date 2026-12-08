@@ -308,6 +308,63 @@ export const DIALOGUE = {
     { speaker: 'girlfriend', mood: 'love', text: 'Same person. Every trip. Every photo. Lucky me.', happy: 12 },
   ],
 
+  // ---------------- MISSION 008: THE GREAT REVERSAL ----------------
+  m008_intro: [
+    { speaker: 'girlfriend', mood: 'neutral', text: 'Babe. Can you pass me the moteri?' },
+    { speaker: 'jash', mood: 'nervous', text: 'The... what?' },
+    { speaker: 'girlfriend', mood: 'smug', text: 'The MOTERI. And get me some panda thaani while you are up.' },
+    { speaker: 'jash', mood: 'nervous', text: 'Is that... a new kind of panda?' },
+    { speaker: 'girlfriend', mood: 'angry', text: 'After ALL this time you still do not speak my language?!' },
+    { speaker: 'girlfriend', mood: 'happy', text: 'Okay. Lesson time. Come here.' },
+  ],
+  m008_lesson: [
+    { speaker: 'girlfriend', mood: 'smug', text: 'I say a word. You tell me how I would REALLY say it.' },
+    { speaker: 'girlfriend', mood: 'happy', text: 'Three wrong answers and you have to start again. Ready?' },
+  ],
+  m008_passed: [
+    { speaker: 'girlfriend', mood: 'love', text: 'You passed! You are now fluent in Ishi. Very rare skill.', happy: 8 },
+    { speaker: 'girlfriend', mood: 'smug', text: 'Now. Panda thaani. Chop chop.' },
+  ],
+  m008_waiting: [{ speaker: 'girlfriend', mood: 'sad', text: 'Panda... thaani... I am drying up like a raisin...' }],
+  m008_fridge: [
+    { speaker: 'thought', text: 'One bottle of panda thaani. Ice cold. As requested.' },
+  ],
+  m008_give: [
+    { speaker: 'jash', mood: 'smug', text: 'One panda thaani, madam. And here is your moteri.' },
+    { speaker: 'girlfriend', mood: 'love', text: 'He speaks my language! Finally! My work here is done.', happy: 10 },
+    { speaker: 'girlfriend', mood: 'happy', text: 'Toodbye gwo. I mean. Goodbye two. I mean... never mind. Come sit.' },
+  ],
+
+  // ---------------- MISSION 010: THE REASON BEHIND IT ALL ----------------
+  m010_key: [
+    { speaker: 'thought', text: 'An envelope from the Department of Telepathy. Inside: one small brass key.' },
+    { speaker: 'thought', text: 'A tag on it says: POST BOX. Ocean Drive. West end.' },
+  ],
+  m010_postbox_locked: [{ speaker: 'thought', text: 'The post box is locked. I need a key.' }],
+  m010_postbox: [
+    { speaker: 'thought', text: 'The key fits. Inside: a tiny heart-shaped pen drive. And a note in her handwriting.' },
+    { speaker: 'thought', text: '"Social Cafe. The rooftop. Tonight. Bring this. Wear something nice. -I"' },
+    { speaker: 'jash', mood: 'nervous', text: 'Social Cafe. Where it all started.' },
+  ],
+  m010_meet: [
+    { speaker: 'thought', text: 'She is standing by the railing. Long black dress. The whole city lit up behind her.' },
+    { speaker: 'ishi_rooftop', mood: 'love', text: 'You found the note.' },
+    { speaker: 'jash', mood: 'nervous', text: 'You look... I forgot every word I know. Again. Same as the first date.' },
+    { speaker: 'ishi_rooftop', mood: 'happy', text: 'Downstairs. Table 4. You knocked over the sugar.' },
+    { speaker: 'ishi_rooftop', mood: 'love', text: 'The flowers, the food, the songs, the trips... Every place in this city was us.' },
+    { speaker: 'ishi_rooftop', mood: 'smug', text: 'Look.' },
+  ],
+  m010_watch: [
+    { speaker: 'ishi_rooftop', mood: 'nervous', text: 'And... I made you something. The pen drive. Watch it with me?' },
+    { speaker: 'jash', mood: 'love', text: 'Always.' },
+  ],
+  m010_end: [
+    { speaker: 'ishi_rooftop', mood: 'love', text: 'Happy anniversary, Jash.', happy: 100 },
+    { speaker: 'jash', mood: 'love', text: 'Happy anniversary, Ishi.' },
+    { speaker: 'thought', text: 'The city glows. Somewhere below, table 4 is empty. Up here, it is just us.' },
+  ],
+  rooftop_after: [{ speaker: 'ishi_rooftop', mood: 'love', text: 'Stay a little longer? The view is better with you in it.' }],
+
   // ---------------- SHOPKEEPER ----------------
   shop_greet: [
     { speaker: 'shopkeeper', mood: 'happy', text: 'Welcome to Petal Pushers! Let me guess...' },
@@ -379,7 +436,7 @@ export const DIALOGUE = {
 
   locked_cafe: [
     { speaker: 'sign', text: "SOCIAL CAFE - CLOSED FOR A PRIVATE EVENT." },
-    { speaker: 'thought', text: 'This place feels... familiar. (Coming in a future mission.)' },
+    { speaker: 'thought', text: 'Social Cafe. Our first date was right here. Table 4. (It opens in the final mission.)' },
   ],
   locked_restaurant: [
     { speaker: 'sign', text: "CHILLY'S - Sushi! Pizza! Biryani! Everything! Opening for dinner soon." },

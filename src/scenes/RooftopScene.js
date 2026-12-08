@@ -1,0 +1,175 @@
+import Phaser from 'phaser';
+import InteriorScene from './InteriorScene.js';
+import GameState from '../systems/GameState.js';
+import MissionManager from '../systems/MissionManager.js';
+import EventBus from '../systems/EventBus.js';
+import AudioManager from '../systems/AudioManager.js';
+import { runCutscene } from '../systems/Cutscene.js';
+import { paintGround } from '../art/tiles.js';
+import { FINALE_VIDEO, FINALE_WATCH, THE_END } from '../data/finale.js';
+import { text } from '../ui/widgets.js';
+import { GAME_WIDTH as W, GAME_HEIGHT as H } from '../config.js';
+
+// The Skyline Bar: the rooftop of Social Cafe. Where the game ends.
+const MAP = {
+  width: 320,
+  height: 208,
+  grid: [
+    '....................',
+    '....................',
+    '....................',
+    '....................',
+    'wwwwwwwwwwwwwwwwwwww',
+    'wwwwwwwwwwwwwwwwwwww',
+    'wwwwwwwwwwwwwwwwwwww',
+    'wwwwwwwwwwwwwwwwwwww',
+    'wwwwwwwwwwwwwwwwwwww',
+    'wwwwwwwwwwwwwwwwwwww',
+    'wwwwwwwwwwwwwwwwwwww',
+    'wwwwwwwwwwwwwwwwwwww',
+    'wwwwwwwwwwwwwwwwwwww',
+  ],
+  wallBottom: 78,
+  spawns: { stairs: { x: 290, y: 184, facing: 'up' } },
+  exit: { x: 270, y: 200, w: 40, h: 8, target: 'SocialCafe', spawn: 'from_roof' },
+  props: [
+    { type: 'rail', x: 32, y: 82, collide: [64, 4] },
+    { type: 'rail', x: 96, y: 82, collide: [64, 4] },
+    { type: 'rail', x: 160, y: 82, collide: [64, 4] },
+    { type: 'rail', x: 224, y: 82, collide: [64, 4] },
+    { type: 'rail', x: 288, y: 82, collide: [64, 4] },
+    { type: 'skyline_bar', x: 56, y: 150, collide: [80, 12] },
+    { type: 'sign_skyline', x: 56, y: 116 },
+    { type: 'table_for_two', x: 160, y: 150, collide: [26, 8] },
+    { type: 'lounge_sofa', x: 240, y: 152, collide: [52, 10] },
+    { type: 'light_pole', x: 12, y: 112 },
+    { type: 'light_pole', x: 308, y: 112 },
+    { type: 'light_pole', x: 120, y: 200 },
+    { type: 'potted_palm', x: 110, y: 112, collide: [10, 6] },
+    { type: 'potted_palm', x: 300, y: 152, collide: [10, 6] },
+    { type: 'plant_big', x: 20, y: 200, collide: [12, 8] },
+  ],
+  inspect: [],
+};
+
+export default class RooftopScene extends InteriorScene {
+  constructor() {
+    super('Rooftop', { music: 'title', locationName: 'The Skyline Bar' });
+    this.ambienceAlpha = 0;
+  }
+
+  buildWorld() {
+    if (!this.textures.exists('ground_rooftop')) paintGround(this, 'ground_rooftop', MAP.grid, { seed: 12 });
+    this.buildInterior(MAP, 'ground_rooftop');
+    this.add.image(0, 0, 'bg_skyline').setOrigin(0).setDepth(-80);
+    this.add.rectangle(0, 64, 320, 144, 0x0c0a2a, 0.3).setOrigin(0).setDepth(3000);
+    // fairy lights + candle + neon
+    [12, 308, 120].forEach((x, i) => this.addGlow(x, i === 2 ? 172 : 84, 0xffe07a, 0.7, 0.6, true));
+    this.addGlow(160, 128, 0xffb347, 0.7, 0.6, true);
+    this.addGlow(56, 108, 0xff3d8b, 1.4, 0.35);
+    // string lights across the rooftop
+    for (let x = 16; x < 308; x += 12) {
+      const y = 92 + Math.round(Math.sin(((x - 12) / 296) * Math.PI) * 10);
+      const b = this.add.circle(x, y, 1.2, x % 24 ? 0xffe07a : 0xff7eb6).setDepth(2900);
+      this.tweens.add({ targets: b, alpha: 0.5, duration: 600 + (x % 5) * 140, yoyo: true, repeat: -1 });
+    }
+
+    // Ishi, in the black dress, looking at the city
+    this.gf = this.addNPC({ id: 'ishi_rooftop', x: 200, y: 100, facing: 'up' });
+    this.addInteractable({
+      x: () => this.gf.x,
+      y: () => this.gf.y - 4,
+      promptY: () => this.gf.y - 46,
+      label: () => `Talk to ${this.gf.name}`,
+      action: () => this.talkIshi(),
+    });
+  }
+
+  talkIshi() {
+    if (MissionManager.isObjective('meet')) return this.finale();
+    this.talkTo(this.gf, 'rooftop_after');
+  }
+
+  finale() {
+    const gf = this.gf;
+    const p = this.player;
+    const watch = FINALE_WATCH.flatMap((w) => (w === 'video' ? [{ video: FINALE_VIDEO }] : w === 'letter' ? [{ letter: 'anniversary' }] : []));
+    const standTogether = (sc, done) => {
+      p.body.enable = false;
+      p.setPosition(gf.x - 18, gf.y);
+      p.face('right');
+      gf.face('left');
+      sc.cameras.main.stopFollow();
+      sc.cameras.main.pan(gf.x - 9, 110, 900, 'Sine.easeInOut');
+      sc.time.delayedCall(950, done);
+    };
+    const lookAtCity = (sc, done) => {
+      p.face('up');
+      gf.face('up');
+      done();
+    };
+    const theEnd = (sc, done) => this.theEnd(done);
+    const steps = [
+      { fadeOut: 500 },
+      { call: standTogether },
+      { fadeIn: 500 },
+      { say: 'm010_meet' },
+      { call: lookAtCity },
+      { montage: 'unlocked' },
+      { call: (sc, done) => { p.face('right'); gf.face('left'); done(); } },
+      { say: 'm010_watch' },
+      ...watch,
+      { say: 'm010_end' },
+      { call: (sc, done) => { this.hearts(); sc.time.delayedCall(1400, done); } },
+      { call: theEnd },
+      { call: (sc, done) => { p.body.enable = true; sc.cameras.main.startFollow(p, true, 0.12, 0.12); done(); } },
+    ];
+    runCutscene(this, steps, () => {
+      GameState.setFlag('finale_seen', true);
+      EventBus.emit('npc:talk', 'ishi_finale');
+    });
+  }
+
+  hearts() {
+    AudioManager.sfx('heart');
+    for (let i = 0; i < 24; i++) {
+      const h = this.add.image(this.gf.x - 9, this.gf.y - 24, 'heart').setDepth(7000);
+      this.tweens.add({
+        targets: h,
+        x: this.gf.x - 9 + Phaser.Math.Between(-60, 60),
+        y: this.gf.y - Phaser.Math.Between(40, 90),
+        alpha: 0,
+        duration: Phaser.Math.Between(900, 1600),
+        delay: i * 50,
+        onComplete: () => h.destroy(),
+      });
+    }
+  }
+
+  // the last screen
+  theEnd(done) {
+    const ui = this.ui;
+    const layer = ui.add.container(0, 0).setDepth(200);
+    const bg = ui.add.rectangle(0, 0, W, H, 0x120b1c, 0).setOrigin(0);
+    const t1 = text(ui, W / 2, H / 2 - 30, THE_END.title, 32, '#ffe07a').setOrigin(0.5).setStroke('#ff3d8b', 8).setAlpha(0);
+    const t2 = text(ui, W / 2, H / 2 + 30, THE_END.subtitle, 12, '#c8b4f0').setOrigin(0.5).setAlpha(0);
+    const t3 = text(ui, W / 2, H - 40, '[E] continue', 8, '#9c86b8').setOrigin(0.5).setAlpha(0);
+    layer.add([bg, t1, t2, t3]);
+    ui.tweens.add({ targets: bg, fillAlpha: 0.9, duration: 1200 });
+    ui.tweens.add({ targets: t1, alpha: 1, duration: 1200, delay: 800 });
+    ui.tweens.add({ targets: t2, alpha: 1, duration: 1200, delay: 1800 });
+    ui.tweens.add({ targets: t3, alpha: 1, duration: 600, delay: 3200 });
+    const kb = ui.input.keyboard;
+    ui.time.delayedCall(3200, () => {
+      const close = () => {
+        kb.off('keydown-E', close);
+        kb.off('keydown-ENTER', close);
+        kb.off('keydown-SPACE', close);
+        ui.tweens.add({ targets: layer, alpha: 0, duration: 600, onComplete: () => { layer.destroy(); done(); } });
+      };
+      kb.on('keydown-E', close);
+      kb.on('keydown-ENTER', close);
+      kb.on('keydown-SPACE', close);
+    });
+  }
+}

@@ -5,6 +5,7 @@ import { makeBouquetTexture, refreshCustomBouquet } from './bouquet.js';
 import { generateFood } from './food.js';
 import { generateNight } from './night.js';
 import { generateTrips } from './trips.js';
+import { generateFinale } from './finale.js';
 
 const O = '#1a1020';
 
@@ -948,6 +949,7 @@ export function generateProps(scene) {
   generateFood(scene);
   generateNight(scene);
   generateTrips(scene);
+  generateFinale(scene);
 }
 
 export { seeded };

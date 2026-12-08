@@ -7,6 +7,21 @@ export const ITEMS = {
     icon: 'item_takeout',
     description: 'Warm, heavy, smells amazing. Do NOT open it in the car.',
   },
+  cold_water: {
+    name: 'Panda Thaani',
+    icon: 'item_water',
+    description: 'Thanda paani. Cold water. Ishi calls it panda thaani, so now we all do.',
+  },
+  postbox_key: {
+    name: 'Little Brass Key',
+    icon: 'item_key',
+    description: 'From the Department of Telepathy. It says: POST BOX.',
+  },
+  pendrive: {
+    name: 'Pen Drive + Note',
+    icon: 'item_pendrive',
+    description: "A heart-shaped pen drive. The note says: 'Social Cafe. Rooftop. Tonight. -I'",
+  },
   phone: {
     name: 'Phone',
     icon: 'icon_phone',

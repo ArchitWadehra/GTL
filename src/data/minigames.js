@@ -64,4 +64,66 @@ export const MINIGAMES = {
       },
     ],
   },
+
+  // ---- Mission 008: THE GREAT REVERSAL ----
+  // Ishi says things backwards. Pick the "Ishi version" of each word.
+  // The first two are real. The rest are SAMPLES: replace them with
+  // your own reversed words (prompt = normal word, answer = index of
+  // the right choice, counting from 0).
+  great_reversal: {
+    type: 'quiz',
+    title: 'THE GREAT REVERSAL',
+    subtitle: 'How would Ishi say it?',
+    lives: 3,
+    questions: [
+      {
+        prompt: 'THANDA PAANI',
+        ask: 'She is thirsty. How does she ask for it?',
+        type: 'choice',
+        choices: ['Paani thanda', 'Panda thaani', 'Thandi paana', 'Pandu thaanu'],
+        answer: 1,
+        hint: 'Swap the first letters of the two words.',
+      },
+      {
+        prompt: 'REMOTE',
+        ask: 'She wants the TV thing. She says...',
+        type: 'choice',
+        choices: ['Eromet', 'Motere', 'Moteri', 'Teremo'],
+        answer: 2,
+        hint: 'Start from the middle. Mo...',
+      },
+      {
+        prompt: 'GOOD NIGHT',
+        ask: '(sample) Bedtime. She says...',
+        type: 'choice',
+        choices: ['Nood gight', 'Doog thgin', 'Night good', 'Good nite'],
+        answer: 0,
+        hint: 'Swap the first letters again.',
+      },
+      {
+        prompt: 'HOT CHOCOLATE',
+        ask: '(sample) Winter drink. She says...',
+        type: 'choice',
+        choices: ['Chocolate hot', 'Hot chocolat', 'Chot hocolate', 'Tho cholocate'],
+        answer: 2,
+        hint: 'H and Ch trade places.',
+      },
+      {
+        prompt: 'MOVIE TIME',
+        ask: '(sample) Couch o\'clock. She says...',
+        type: 'choice',
+        choices: ['Tovie mime', 'Time movie', 'Eivom emit', 'Moovie tiime'],
+        answer: 0,
+        hint: 'M and T swap.',
+      },
+      {
+        prompt: 'BED SHEET',
+        ask: '(sample) Laundry day. She says...',
+        type: 'choice',
+        choices: ['Sheet bed', 'Shed beet', 'Deb teehs', 'Bet sheed'],
+        answer: 1,
+        hint: 'B and Sh swap.',
+      },
+    ],
+  },
 };

@@ -1,4 +1,5 @@
 import InteriorScene from './InteriorScene.js';
+import MissionManager from '../systems/MissionManager.js';
 
 // A location made entirely from an entry in data/locations.js.
 // main.js creates one of these for every entry.
@@ -27,6 +28,18 @@ export default class LocationScene extends InteriorScene {
           action: () => this.runTalkHook(n.id) || this.talkTo(npc, n.talk),
         });
       }
+    });
+    // doors to other places: { x, y, label, target, spawn, opensWith, locked }
+    (def.doors || []).forEach((d) => {
+      this.addInteractable({
+        x: d.x,
+        y: d.y,
+        label: d.label,
+        action: () => {
+          if (d.opensWith && !MissionManager.isReached(d.opensWith)) this.say(d.locked || [{ speaker: 'thought', text: 'Locked.' }]);
+          else this.goTo(d.target, d.spawn);
+        },
+      });
     });
     (def.glows || []).forEach(([x, y, color, scale, alpha]) => this.addGlow(x, y, color, scale, alpha));
   }

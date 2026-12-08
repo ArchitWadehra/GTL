@@ -256,14 +256,17 @@ export default class StoryOverlays {
       done();
     };
     video.addEventListener('ended', close);
+    let isMissing = false;
     video.addEventListener('error', () => {
+      isMissing = true;
       video.style.display = 'none';
       missing.style.display = 'block';
+      btn.textContent = 'CONTINUE  [E]';
     });
     btn.addEventListener('click', close);
     this.active = true;
     this.openedAt = s.time.now;
-    this.handler = (k) => k === 'skip' && close();
+    this.handler = (k) => (k === 'skip' || (isMissing && k === 'next' && this.ready(700))) && close();
     video.play().catch(() => {});
   }
 }

@@ -23,8 +23,10 @@ art/             Pixel art drawn by code (no image files needed).
 4. Gameplay sends small **events** (entered a place, talked to someone, picked
    something up, won a mini-game). Matching events tick objectives off.
 5. Last objective done → MISSION COMPLETE screen → XP → new **memory** polaroid.
-6. StoryDirector looks at the next mission. If it's `'planned'`, the tracker
-   says "NEXT: MISSION 00X, Coming soon...", and you free-roam.
+6. StoryDirector moves on to the next mission that is `'ready'`, skipping
+   `'planned'` ones. When none are left you free-roam.
+   A mission's `reward.item` goes into the backpack when it completes
+   (Mission 009 will give the post box key this way).
 
 ## Add a mission (step by step)
 
@@ -63,7 +65,30 @@ art/             Pixel art drawn by code (no image files needed).
 `{ say }`, `{ phone }`, `{ wait }`, `{ actCard }`, `{ memory }`, `{ montage }`,
 `{ letter }`, `{ video }`, `{ fadeOut }`, `{ fadeIn }`, `{ pan }`, `{ follow }`,
 `{ move }`, `{ face }`, `{ emote }`, `{ music }`, `{ sfx }`, `{ flag }`,
-`{ emit }`, `{ call }`. Full list with examples at the top of `src/systems/Cutscene.js`.
+`{ emit }`, `{ give }` (put an item in the backpack), `{ call }`. Full list with examples at the top of `src/systems/Cutscene.js`.
+
+## Handy tools for mission scripts
+
+| Tool | What it does |
+| --- | --- |
+| `scene.onTalk('girlfriend', fn)` | runs `fn` instead of the normal chat when you talk to someone; return `false` to fall back |
+| `scene.addInteractable({ x, y, label, action, enabled, priority })` | an "E" spot (fridge, post box, taxi) |
+| `scene.openPopup('FoodMenu', data)` | opens a menu over the world and pauses it (FoodMenu, Playlist, SongPlayer, Taxi, Scrapbook) |
+| `scene.say('dialogue_id', { onEnd })` | plays a conversation from `dialogue.js` |
+| `EventBus.emit('story:event', 'id', { tag })` | ticks off an `event` objective |
+
+A script runs every time its place loads, so guard it with `scene.__m00X`
+(cleared automatically each time) and `live('m00X')`.
+
+## Mission data files
+
+| File | Mission |
+| --- | --- |
+| `data/food.js` | 003: the menu, Chilly's comments, the rom-com title |
+| `data/playlist.js` | 004: the 7 songs, where they hide, Ishi's comments |
+| `data/trips.js` + `data/maps/trips.js` | 007: the 5 places, souvenirs, layouts |
+| `data/minigames.js` (`great_reversal`) | 008: the reversed-words quiz |
+| `data/finale.js` | 010: video, letter, what's shown, the last screen |
 
 ## Add a place
 
@@ -72,7 +97,11 @@ it a new key, then on Ocean Drive (`src/data/maps/city.js`) set the building's
 `target` to that key and add a `from_<name>` spawn. Add `opensWith: 'm00X'` to
 keep the door locked until that mission.
 
-**Place with special behaviour:** copy `FlowerShopScene.js` and add it to `main.js`.
+Data places can also have `doors` (like the stairs in Social Cafe:
+`{ x, y, target, spawn, label, opensWith }`).
+
+**Place with special behaviour:** copy `FlowerShopScene.js` (or `RooftopScene.js`)
+and add it to `main.js`.
 
 ## Add a mini-game
 
@@ -84,7 +113,8 @@ option is explained at the top of that file). Start it with
 
 | What | Where |
 | --- | --- |
-| Photos | put files in `public/memories/`, then set `image:` in `src/data/memories.js` |
+| Photos | put files in `public/memories/`, then set `image:` in `src/data/memories.js` (`MEMORIES` and `TRIP_PHOTOS`) |
+| Songs | put files in `public/songs/`, then set `file:` in `src/data/playlist.js` |
 | Video message | `public/finale/message.mp4` (name set in `src/data/finale.js`) |
 | Anniversary letter | `src/data/finale.js` |
 

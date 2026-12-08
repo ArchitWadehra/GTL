@@ -40,7 +40,9 @@ You only need to do steps 1 to 3 once.
 | **Arrow keys + E** | Pick a dialogue choice (or click it) |
 | **I** or **Tab** | Backpack (items + memories) |
 | **ESC** or **P** | Pause menu (Items, Story, Sound, Save & Quit) |
-| **M** | Mute / unmute |
+| **M** | Map of Ocean Drive (shows where your objective is) |
+| **B** | Travel scrapbook (after Mission 007 starts) |
+| **N** | Mute / unmute |
 | **Mouse** | Menus and dialogue choices |
 | **F2** | Developer menu (only while running `npm run dev`, or with `#dev` in the address) |
 
@@ -56,18 +58,26 @@ reloads on its own.
 
 | I want to change... | Edit this file |
 | --- | --- |
-| **Her name** (Ishi), Jash's name, everyone's colours | `src/data/characters.js` |
+| **Names** (Ishi, Jash), looks and colours | `src/data/characters.js` |
 | The storyline: acts and their title cards | `src/data/story.js` (full plan in `docs/STORY.md`) |
 | **Memories**: polaroid titles, captions, **your own photos** | `src/data/memories.js` + photos in `public/memories/` |
-| The anniversary **letter** and **video message** | `src/data/finale.js` + video in `public/finale/` |
-| Mini-games (rhythm, quiz questions) | `src/data/minigames.js` |
+| **Trip photos** (Lucknow, Ahmedabad, Rishikesh, Sikkim, Thailand) | `TRIP_PHOTOS` in `src/data/memories.js` + photos in `public/memories/` |
+| The **letter** from Ishi and the **video message** | `src/data/finale.js` + video in `public/finale/message.mp4` |
+| The **7 songs** (names, Ishi's comments, optional real audio) | `src/data/playlist.js` + audio in `public/songs/` |
+| The trips: souvenirs, what you both say | `src/data/trips.js` |
+| The restaurant menu and **the rom-com's title** | `src/data/food.js` |
+| Mini-games (rhythm, **reversed-words quiz**) | `src/data/minigames.js` |
 | Simple new places (like the Skyline Tower lobby) | `src/data/locations.js` |
 | **Any line of dialogue**, jokes, the shopkeeper, passers-by | `src/data/dialogue.js` |
 | Mission objectives and hints | `src/data/missions.js` |
 | Items and their descriptions | `src/data/items.js` |
 | Where buildings, palms, benches and people are | `src/data/maps/city.js` |
 | Apartment and flower shop furniture | `src/data/maps/apartment.js`, `src/data/maps/flowershop.js` |
-| The music | `src/data/music.js` |
+| The built-in music | `src/data/music.js` |
+
+Real photos, songs and video stay in **your** copy of the game: put the files in
+the `public/` folders, write their names in the data files, then run
+`npm run build` again before sharing.
 
 Tips:
 - In dialogue, `{gf}` becomes her name and `{player}` becomes Jash's name.
@@ -119,7 +129,21 @@ public/               your own photos (memories/) and video (finale/)
 ```
 
 ### Mission status
-Mission 001 is playable. Missions 002-010 are in the story as `'planned'`: after
-Mission 001 the tracker shows "NEXT: MISSION 002, Coming soon..." and you can
-free-roam. Each one is switched on by filling in its objectives in
+
+| Mission | Status |
+| --- | --- |
+| 001 The First Delivery | ✅ playable |
+| 002 Operation: Clean Sweep | ✅ playable |
+| 003 The Great Food Heist | ✅ playable |
+| 004 Till 7 AM | ✅ playable |
+| 005 Two Player Mode (arcade) | planned: waiting for ideas |
+| 006 Dance Like Nobody's Watching | planned: waiting for ideas |
+| 007 The Great Getaway | ✅ playable |
+| 008 The Great Reversal | ✅ playable |
+| 009 The Department of Telepathy | planned: waiting for ideas |
+| 010 The Reason Behind It All (finale) | ✅ playable |
+
+Planned missions are skipped for now: after 004 the game goes to 007, and after
+008 to the finale (Mission 010 hands you the post box key that 009 will give
+later). A mission is switched on by filling in its objectives in
 `src/data/missions.js` and setting `status: 'ready'`.

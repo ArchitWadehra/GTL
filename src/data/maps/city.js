@@ -12,7 +12,7 @@ const STREET_ROW = 12; // first sidewalk row; buildings sit right above it
 // style -> look from src/art/buildings.js, x = left tile column
 export const CITY_BUILDINGS = [
   { id: 'apartment', style: 'apartment', x: 2, w: 11, h: 9, name: 'Flamingo Apartments', target: 'Apartment' },
-  { id: 'cafe', style: 'cafe', x: 15, w: 9, h: 7, name: 'Social Cafe', locked: 'locked_cafe' },
+  { id: 'cafe', style: 'cafe', x: 15, w: 9, h: 7, name: 'Social Cafe', locked: 'locked_cafe', target: 'SocialCafe', opensWith: 'm010' },
   { id: 'restaurant', style: 'restaurant', x: 32, w: 10, h: 7, name: "Chilly's", locked: 'locked_restaurant', target: 'Restaurant', opensWith: 'm003' },
   { id: 'karaoke', style: 'karaoke', x: 44, w: 8, h: 8, name: 'Mic Drop Karaoke', locked: 'locked_karaoke' },
   { id: 'tower', style: 'tower', x: 54, w: 8, h: 12, name: 'Skyline Tower', locked: 'locked_tower', target: 'TowerLobby', opensWith: 'm009' },
@@ -75,6 +75,7 @@ export const CITY_SPAWNS = {
   from_restaurant: { x: 37, y: 13.0, facing: 'down' },
   from_beach: { x: 38, y: 25, facing: 'down' },
   from_taxi: { x: 50, y: 21.2, facing: 'down' },
+  from_cafe: { x: 19.5, y: 13.0, facing: 'down' },
 };
 
 // Walking into this zone completes "Find the flower shop"

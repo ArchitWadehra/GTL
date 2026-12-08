@@ -1,35 +1,28 @@
-# Questions before building Missions 002-010
+# Still needed from you
 
-Answer whatever you can; "skip" or "you decide" is fine for any of them.
+Everything below has a placeholder in the game already, so it plays fine
+without it. Send whatever you have, whenever.
 
-## The big ones
-1. **Who plays it?** Is this a gift for Ishi to play, or for Jash? Is the letter
-   and video message *from* Ishi *to* Jash, or the other way round?
-2. **Real photos and video?** Do you have photos for the memories and a video for
-   the finale? (They stay on your computer / in your copy of the game.)
-3. **Anniversary date**, and anything special about it?
-4. **What do they look like?** Hair, glasses, favourite clothes or colours, so the
-   pixel characters look like you both.
+## Files (they stay in your copy of the game)
+1. **Photos for the memories**: one per mission (`MEMORIES` in `src/data/memories.js`).
+2. **Trip photos**: Lucknow, Ahmedabad, Rishikesh, Sikkim, Thailand (`TRIP_PHOTOS`, same file).
+3. **The letter** from Ishi to Jash (`src/data/finale.js`).
+4. **The video message** (`public/finale/message.mp4`).
+5. **Video, letter, or both** on the rooftop? Right now: video first, then letter
+   (`FINALE_WATCH` in `src/data/finale.js`).
 
-## Per mission
-- **002 Clean Sweep:** what's the classic mess? (clothes chair, dishes, shoes...)
-  Any running joke or promise about cleaning?
-- **003 Food Heist:** favourite spot for each dish? Any food story (the time you
-  ordered too much...)? Desserts in particular?
-- **004 Till 7 AM:** which songs or artists? The playlist's name? Who sings what?
-  (Real lyrics can't go in the game, but song names, your own lines or parodies can.)
-- **005 Two Player Mode:** what did you love in those co-op games? Puzzles or action?
-- **006 Dance:** what style did he teach her? Any funny moment from learning?
-- **007 Getaway:** which trips (places, years) and one memory from each?
-- **008 Reversal:** more reversed words besides *panda thaani* and *moteri*?
-- **009 Telepathy:** examples of finishing each other's sentences? What do
-  👉😎👈 and the missing screws 🔩🪛 mean, and where does *Kuchupuchu* come from?
-- **010 Finale:** anything you want said on the rooftop?
+## Words
+6. **The 7 songs** for Till 7 AM: name, artist, and what Ishi says when each one
+   comes on (`src/data/playlist.js`). Optional: the audio files for your copy.
+7. **The rom-com's title** (`ROMCOM` in `src/data/food.js`; now "Two Hearts, One Umbrella").
+8. **More reversed words** for The Great Reversal (4 of the 6 questions are
+   samples, in `src/data/minigames.js`).
+9. **Memory captions** marked "(caption coming soon)" in `src/data/memories.js`.
 
-## Places and style
-- **Social Cafe:** where should the first date appear in the story?
-- **New areas:** OK to open the "ROAD CLOSED" street for new places (arcade, club,
-  travel hub) in Act 2?
-- **Difficulty:** should mini-games be failable (with unlimited retries), or
-  always passable?
-- **Order:** strictly one mission after another, or can some be played in any order?
+## Missions still to design
+10. **005 Two Player Mode** (arcade): what did you love in those co-op games?
+    Puzzles or action?
+11. **006 Dance**: what style did he teach her? A funny moment from learning?
+12. **009 Department of Telepathy**: examples of finishing each other's
+    sentences? What do 👉😎👈 and the missing screws 🔩🪛 mean? Where does
+    *Kuchupuchu* come from? (It ends by giving Jash the post box key.)

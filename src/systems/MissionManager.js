@@ -36,7 +36,19 @@ class MissionManagerClass {
   get upcoming() {
     const m = GameState.state.mission;
     if (m.active) return null;
-    return MISSIONS[m.id] || null;
+    const mission = MISSIONS[m.id] || null;
+    // a mission that isn't built yet ('planned') is skipped if a later one is ready
+    if (mission && mission.status === 'planned') {
+      const later = this.nextPlayable(MISSION_ORDER.indexOf(mission.id));
+      if (later) return later;
+    }
+    return mission;
+  }
+
+  // The first mission after position `idx` that is built ('ready') and not done yet
+  nextPlayable(idx) {
+    const id = MISSION_ORDER.slice(idx + 1).find((k) => MISSIONS[k].status === 'ready' && !this.isCompleted(k));
+    return id ? MISSIONS[id] : null;
   }
 
   get currentObjective() {
@@ -141,10 +153,14 @@ class MissionManagerClass {
     m.active = false;
     if (!m.completed.includes(mission.id)) m.completed.push(mission.id);
     GameState.state.xp += mission.reward.xp || 0;
+    if (mission.reward.item) GameState.addItem(mission.reward.item);
     // scrapbook memories earned by this mission (revealed after the celebration)
     this.newMemories = (mission.reward.memories || []).filter((id) => GameState.unlockMemory(id));
     // point at the next mission in the story
-    const nextId = MISSION_ORDER[MISSION_ORDER.indexOf(mission.id) + 1] || null;
+    // (missions still 'planned' are skipped; see data/missions.js)
+    const idx = MISSION_ORDER.indexOf(mission.id);
+    const playable = this.nextPlayable(idx);
+    const nextId = playable ? playable.id : MISSION_ORDER[idx + 1] || null;
     m.id = nextId || mission.id;
     m.step = 0;
     m.progress = {};

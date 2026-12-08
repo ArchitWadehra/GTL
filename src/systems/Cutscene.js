@@ -1,6 +1,7 @@
 import EventBus from './EventBus.js';
 import GameState from './GameState.js';
 import AudioManager from './AudioManager.js';
+import { ITEMS } from '../data/items.js';
 
 // ============================================================
 //  CUTSCENES: a list of steps played one after another.
@@ -22,6 +23,7 @@ import AudioManager from './AudioManager.js';
 //  { emote: { npc: 'girlfriend', key: 'emote_heart' } }
 //  { music: 'home' }  { sfx: 'heart' }
 //  { flag: { name: value } }  { emit: 'story:event', id: 'x' }
+//  { give: 'postbox_key' }             put an item in the backpack
 //  { call: (scene, done) => {...} }    custom code; call done() when finished
 // ============================================================
 
@@ -125,6 +127,15 @@ function runStep(scene, s, done) {
   if (s.emit) {
     EventBus.emit(s.emit, s.id, s.meta);
     return done();
+  }
+  if (s.give) {
+    // hand Jash an item (only if he doesn't have it yet)
+    if (!GameState.hasItem(s.give)) {
+      GameState.addItem(s.give);
+      const it = ITEMS[s.give];
+      if (it) EventBus.emit('ui:toast', `GOT: ${it.name.toUpperCase()}`, it.icon);
+    }
+    return scene.time.delayedCall(600, done);
   }
   if (s.call) return s.call(scene, done);
   done();

@@ -171,4 +171,94 @@ export const LOCATIONS = {
       [250, 40, 0xffe07a, 1.2, 0.15],
     ],
   },
+
+  // ---------------------------------------------------------- Mission 010
+  // Social Cafe: where the first date happened. Upstairs: the Skyline Bar.
+  SocialCafe: {
+    key: 'SocialCafe',
+    name: 'Social Cafe',
+    music: 'home',
+    ambience: 0.12,
+    map: {
+      width: 320,
+      height: 192,
+      grid: [
+        '11111111111111111111',
+        '22222222222222222222',
+        '33333333333333333333',
+        'wwwwwwwwwwwwwwwwwwww',
+        'wwwwwwwwwwwwwwwwwwww',
+        'wwwwwwwwwwwwwwwwwwww',
+        'wwwwwwwwwwwwwwwwwwww',
+        'wwwwwwwwwwwwwwwwwwww',
+        'wwwwwwwwwwwwwwwwwwww',
+        'wwwwwwwwwwwwwwwwwwww',
+        'wwwwwwwwwwwwwwwwwwww',
+        'wwwwwwwwwwwwwwwwwwww',
+      ],
+      wallBottom: 50,
+      spawns: {
+        door: { x: 160, y: 174, facing: 'up' },
+        from_roof: { x: 284, y: 82, facing: 'down' },
+      },
+      exit: { x: 140, y: 184, w: 40, h: 8, target: 'City', spawn: 'from_cafe' },
+      props: [
+        { type: 'sign_cafe', x: 120, y: 22, wall: true },
+        { type: 'window_sunset', x: 40, y: 42, wall: true },
+        { type: 'photo_frames', x: 200, y: 34, wall: true },
+        { type: 'stairs', x: 284, y: 66, wall: true },
+        { type: 'cafe_counter', x: 120, y: 88, collide: [96, 14] },
+        { type: 'table_for_two', x: 60, y: 140, collide: [26, 8] },
+        { type: 'table_for_two', x: 160, y: 136, collide: [26, 8] },
+        { type: 'table_for_two', x: 250, y: 150, collide: [26, 8] },
+        { type: 'bookshelf', x: 212, y: 64, collide: [32, 12] },
+        { type: 'plant_big', x: 14, y: 186, collide: [12, 8] },
+        { type: 'plant_big', x: 306, y: 186, collide: [12, 8] },
+        { type: 'doormat', x: 160, y: 192, floor: true },
+      ],
+      inspect: [
+        {
+          x: 160,
+          y: 144,
+          label: 'Look at table 4',
+          talk: [
+            { speaker: 'thought', text: 'Table 4. The first date. She ordered first. I forgot my own name.' },
+            { speaker: 'thought', text: 'Somebody carved a tiny heart into the corner. ...It was me. Do not tell the cafe.' },
+          ],
+        },
+      ],
+    },
+    doors: [
+      {
+        x: 284,
+        y: 74,
+        label: 'Go up to the rooftop',
+        target: 'Rooftop',
+        spawn: 'stairs',
+        opensWith: 'm010',
+        locked: [{ speaker: 'sign', text: 'SKYLINE BAR - rooftop. Closed for a private event.' }],
+      },
+    ],
+    npcs: [
+      {
+        id: 'barista',
+        x: 100,
+        y: 70,
+        facing: 'down',
+        behindCounter: true,
+        talkPoint: { x: 100, y: 96 },
+        talk: [
+          { speaker: 'barista', mood: 'happy', text: 'Hey, I remember you two! Table 4, right? Two hot chocolates?' },
+          { speaker: 'barista', mood: 'smug', text: 'Someone is waiting upstairs. Dressed up. Very nervous. Go!' },
+        ],
+      },
+    ],
+    glows: [
+      [120, 26, 0x7cf2a5, 1.4, 0.3],
+      [60, 120, 0xffd98a, 0.8, 0.3],
+      [160, 116, 0xffd98a, 0.8, 0.3],
+      [250, 130, 0xffd98a, 0.8, 0.3],
+      [284, 40, 0xff7eb6, 1.0, 0.25],
+    ],
+  },
 };

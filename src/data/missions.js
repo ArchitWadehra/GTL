@@ -282,11 +282,33 @@ export const MISSIONS = {
     id: 'm008',
     number: '008',
     title: 'THE GREAT REVERSAL',
-    status: 'planned',
-    summary: 'Decode a mysterious reversed language. Panda thaani, anyone?',
-    location: 'The city goes reversed: signs, NPC lines',
-    mechanics: ['decoder quiz mini-game (type the answer)', 'reversed signs around the city'],
-    objectives: [],
+    status: 'ready',
+    summary: 'Learn the language only Ishi speaks. Panda thaani, anyone?',
+    location: 'Home',
+    introScene: 'Apartment',
+    intro: [{ wait: 600 }, { say: 'm008_intro' }],
+    objectives: [
+      {
+        id: 'decode',
+        text: "Learn {gf}'s secret language",
+        hint: 'Talk to her',
+        trigger: { type: 'minigame', id: 'great_reversal' },
+        marker: { scene: 'Apartment', x: 13, y: 5.9 },
+      },
+      {
+        id: 'water',
+        text: 'Get her some panda thaani',
+        hint: 'The fridge, obviously',
+        trigger: { type: 'collect', id: 'cold_water' },
+        marker: { scene: 'Apartment', x: 19.3, y: 4.1 },
+      },
+      {
+        id: 'give',
+        text: 'Give {gf} the panda thaani',
+        trigger: { type: 'talk', id: 'girlfriend_water' },
+        marker: { scene: 'Apartment', x: 13, y: 5.9 },
+      },
+    ],
     reward: { xp: 350, memories: ['mem_m008'] },
   },
 
@@ -299,7 +321,9 @@ export const MISSIONS = {
     location: 'Skyline Tower lobby -> Department of Telepathy',
     mechanics: ['finish-her-sentence quiz', 'telepathy gesture puzzle', 'find the missing screws', 'Kuchupuchu'],
     objectives: [],
-    reward: { xp: 400, memories: ['mem_m009'] },
+    // the key opens the post box in the final mission (m010 hands it out
+    // itself while this mission isn't built yet)
+    reward: { xp: 400, item: 'postbox_key', memories: ['mem_m009'] },
   },
 
   // ------------------------------------------------------------------ FINALE
@@ -307,11 +331,47 @@ export const MISSIONS = {
     id: 'm010',
     number: '010',
     title: 'THE REASON BEHIND IT ALL',
-    status: 'planned',
-    summary: 'The rooftop. The city was never just a city.',
-    location: 'Skyline Tower rooftop',
-    mechanics: ['cutscene: photo montage', 'video message', 'anniversary letter', 'final scene together'],
-    objectives: [],
+    status: 'ready',
+    summary: 'A key, a post box, a note. The Social Cafe rooftop, where it all started.',
+    location: 'Post box -> Social Cafe -> the Skyline Bar on its rooftop',
+    intro: [
+      {
+        phone: [
+          { from: 'DEPT. OF TELEPATHY', text: 'Your file is complete. One (1) shared brain cell: confirmed.', urgent: true },
+          { from: 'DEPT. OF TELEPATHY', text: 'Enclosed: a key. You will know what it opens.' },
+        ],
+      },
+      { give: 'postbox_key' },
+      { say: 'm010_key' },
+    ],
+    objectives: [
+      {
+        id: 'postbox',
+        text: 'Open the post box',
+        hint: 'West end of Ocean Drive',
+        trigger: { type: 'event', id: 'postbox_open' },
+        marker: { scene: 'City', x: 1.4, y: 12.4 },
+      },
+      {
+        id: 'cafe',
+        text: 'Go to Social Cafe',
+        trigger: { type: 'scene', id: 'SocialCafe' },
+        marker: { scene: 'City', x: 19.5, y: 12.2 },
+      },
+      {
+        id: 'roof',
+        text: 'Go up to the rooftop',
+        hint: 'The stairs at the back',
+        trigger: { type: 'scene', id: 'Rooftop' },
+        marker: { scene: 'SocialCafe', x: 17.75, y: 4.4 },
+      },
+      {
+        id: 'meet',
+        text: 'Meet {gf}',
+        trigger: { type: 'talk', id: 'ishi_finale' },
+        marker: { scene: 'Rooftop', x: 12.5, y: 5.6 },
+      },
+    ],
     reward: { xp: 1000, memories: ['mem_m010'] },
   },
 };
