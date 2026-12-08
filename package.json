@@ -1,0 +1,19 @@
+{
+  "name": "grand-theft-love",
+  "private": true,
+  "version": "0.1.0",
+  "description": "GRAND THEFT LOVE: The Girlfriend Missions - a 2D pixel-art boyfriend simulator",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource/press-start-2p": "^5.3.1",
+    "phaser": "^3.90.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.2"
+  }
+}

@@ -1,0 +1,60 @@
+import Phaser from 'phaser';
+import '@fontsource/press-start-2p';
+import { GAME_WIDTH, GAME_HEIGHT } from './config.js';
+import BootScene from './scenes/BootScene.js';
+import TitleScene from './scenes/TitleScene.js';
+import CityScene from './scenes/CityScene.js';
+import ApartmentScene from './scenes/ApartmentScene.js';
+import FlowerShopScene from './scenes/FlowerShopScene.js';
+import UIScene from './scenes/UIScene.js';
+import PauseScene from './scenes/PauseScene.js';
+import InventoryScene from './scenes/InventoryScene.js';
+import MissionCompleteScene from './scenes/MissionCompleteScene.js';
+
+const config = {
+  type: Phaser.AUTO,
+  parent: 'game',
+  width: GAME_WIDTH,
+  height: GAME_HEIGHT,
+  backgroundColor: '#120b1c',
+  pixelArt: true,
+  roundPixels: true,
+  scale: {
+    mode: Phaser.Scale.FIT,
+    autoCenter: Phaser.Scale.CENTER_BOTH,
+  },
+  physics: {
+    default: 'arcade',
+    arcade: { gravity: { x: 0, y: 0 }, debug: false },
+  },
+  scene: [
+    BootScene,
+    TitleScene,
+    CityScene,
+    ApartmentScene,
+    FlowerShopScene,
+    UIScene,
+    PauseScene,
+    InventoryScene,
+    MissionCompleteScene,
+  ],
+};
+
+// Wait for the pixel font so text renders crisply from the first frame.
+async function start() {
+  try {
+    await Promise.race([
+      Promise.all([
+        document.fonts.load('16px "Press Start 2P"'),
+        document.fonts.load('8px "Press Start 2P"'),
+      ]),
+      new Promise((r) => setTimeout(r, 3000)),
+    ]);
+  } catch (e) {
+    /* font failed - fallback monospace is fine */
+  }
+  document.getElementById('loading')?.remove();
+  const game = new Phaser.Game(config);
+  window.__GTL = { game }; // handy for debugging in the browser console
+}
+start();

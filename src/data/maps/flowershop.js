@@ -1,0 +1,55 @@
+// ============================================================
+//  PETAL PUSHERS (flower shop interior). Positions in PIXELS.
+// ============================================================
+
+export const FLOWERSHOP = {
+  width: 320,
+  height: 192,
+  grid: [
+    '44444444444444444444',
+    '55555555555555555555',
+    '66666666666666666666',
+    'tttttttttttttttttttt',
+    'tttttttttttttttttttt',
+    'tttttttttttttttttttt',
+    'tttttttttttttttttttt',
+    'tttttttttttttttttttt',
+    'tttttttttttttttttttt',
+    'tttttttttttttttttttt',
+    'tttttttttttttttttttt',
+    'tttttttttttttttttttt',
+  ],
+  wallBottom: 50,
+  spawns: {
+    door: { x: 160, y: 174, facing: 'up' },
+  },
+  exit: { x: 140, y: 184, w: 40, h: 8, target: 'City', spawn: 'from_flowershop' },
+  props: [
+    { type: 'sign_shop_inside', x: 160, y: 22, wall: true },
+    { type: 'hanging_plant', x: 92, y: 30, wall: true },
+    { type: 'hanging_plant', x: 228, y: 30, wall: true },
+    { type: 'doormat', x: 160, y: 192, floor: true },
+    { type: 'flower_shelf', x: 40, y: 56, collide: [52, 10] },
+    { type: 'cooler', x: 290, y: 58, collide: [36, 10] },
+    { type: 'shop_counter', x: 160, y: 90, collide: [84, 20] },
+    { type: 'bucket_red', x: 28, y: 112, collide: [12, 6] },
+    { type: 'bucket_yellow', x: 46, y: 112, collide: [12, 6] },
+    { type: 'bucket_pink', x: 28, y: 138, collide: [12, 6] },
+    { type: 'bucket_white', x: 46, y: 138, collide: [12, 6] },
+    { type: 'bucket_purple', x: 274, y: 112, collide: [12, 6] },
+    { type: 'bucket_red', x: 292, y: 112, collide: [12, 6] },
+    { type: 'bucket_yellow', x: 274, y: 138, collide: [12, 6] },
+    { type: 'bucket_pink', x: 292, y: 138, collide: [12, 6] },
+    { type: 'potted_palm', x: 12, y: 188, collide: [10, 6] },
+    { type: 'potted_palm', x: 308, y: 188, collide: [10, 6] },
+    { type: 'plant_big', x: 100, y: 70, collide: [12, 8] },
+  ],
+  inspect: [
+    { x: 38, y: 126, label: 'Look at the tulips', talk: 'shop_buckets' },
+    { x: 283, y: 126, label: 'Look at the flowers', talk: 'shop_buckets' },
+    { x: 290, y: 66, label: 'Check the cooler', talk: 'shop_cooler' },
+    { x: 40, y: 64, label: 'Inspect the plants', talk: 'shop_plants' },
+  ],
+  shopkeeper: { x: 160, y: 66, facing: 'down', talkPoint: { x: 160, y: 96 } },
+  bouquet: { x: 186, y: 70, talkPoint: { x: 186, y: 98 } },
+};
