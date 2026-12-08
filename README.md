@@ -39,9 +39,10 @@ You only need to do steps 1 to 3 once.
 | **E** or **Space** | Talk / interact / next line of dialogue |
 | **Arrow keys + E** | Pick a dialogue choice (or click it) |
 | **I** or **Tab** | Backpack (items + memories) |
-| **ESC** or **P** | Pause menu |
+| **ESC** or **P** | Pause menu (Items, Story, Sound, Save & Quit) |
 | **M** | Mute / unmute |
 | **Mouse** | Menus and dialogue choices |
+| **F2** | Developer menu (only while running `npm run dev`, or with `#dev` in the address) |
 
 Progress saves automatically in the browser. **Continue** on the title screen picks up where you left off.
 
@@ -55,7 +56,12 @@ reloads on its own.
 
 | I want to change... | Edit this file |
 | --- | --- |
-| **Her name** (currently "Babe"), Jash's name, everyone's colours | `src/data/characters.js` |
+| **Her name** (Ishi), Jash's name, everyone's colours | `src/data/characters.js` |
+| The storyline: acts and their title cards | `src/data/story.js` (full plan in `docs/STORY.md`) |
+| **Memories**: polaroid titles, captions, **your own photos** | `src/data/memories.js` + photos in `public/memories/` |
+| The anniversary **letter** and **video message** | `src/data/finale.js` + video in `public/finale/` |
+| Mini-games (rhythm, quiz questions) | `src/data/minigames.js` |
+| Simple new places (like the Skyline Tower lobby) | `src/data/locations.js` |
 | **Any line of dialogue**, jokes, the shopkeeper, passers-by | `src/data/dialogue.js` |
 | Mission objectives and hints | `src/data/missions.js` |
 | Items and their descriptions | `src/data/items.js` |
@@ -85,45 +91,35 @@ This creates a `dist` folder containing the whole game. To put it online for fre
 
 ## 5. How the project is organised (for later)
 
+The full guide is in **`docs/ARCHITECTURE.md`** (how to add a mission, a place
+or a mini-game). The storyline is in **`docs/STORY.md`** and open questions in
+**`docs/QUESTIONS.md`**.
+
 ```
 src/
   main.js             starts Phaser and lists all scenes
-  config.js           screen size, zoom, speeds
-  data/               <- story, dialogue, missions, maps (edit freely)
+  config.js           screen size, zoom, speeds, developer menu switch
+  data/               <- story, missions, dialogue, memories, maps (edit freely)
+  missions/           extra things each mission adds to places (m002.js ... m010.js)
   systems/
-    GameState.js      everything that's saved (mission, items, flags, XP)
-    MissionManager.js advances objectives when events happen
+    GameState.js      everything that's saved (mission, items, memories, flags, XP)
+    MissionManager.js ticks objectives off when events happen
+    StoryDirector.js  plays act cards + mission intros, reveals memories
+    Cutscene.js       plays a list of story steps (dialogue, phone, camera...)
     AudioManager.js   synthesised music + sound effects
     EventBus.js       how parts of the game talk to each other
+  minigames/          rhythm game + quiz game
   entities/           Player, NPC, Car
-  art/                pixel-art generators (characters, buildings, props, tiles)
-  ui/                 dialogue box, phone, mission tracker, buttons
-  scenes/
-    BootScene         draws all the art when the game starts
-    TitleScene        title screen
-    BaseWorldScene    shared code: movement, doors, prompts, markers
-    CityScene         Ocean Drive (the street)
-    ApartmentScene    home + girlfriend
-    FlowerShopScene   Petal Pushers + Mr. Bloom
-    UIScene           HUD that sits on top of every location
-    PauseScene, InventoryScene, MissionCompleteScene
+  art/                pixel-art generators (characters, buildings, props, tiles, memories)
+  ui/                 dialogue box, phone, tracker, polaroids, story overlays
+  scenes/             the places (City, Apartment, FlowerShop, data-made locations)
+                      and menus (Title, Pause, Inventory, Story, Dev menu, Mission Complete)
+docs/                 STORY.md, ARCHITECTURE.md, QUESTIONS.md
+public/               your own photos (memories/) and video (finale/)
 ```
 
-### How missions work
-An objective completes when the game sends a matching event:
-
-| Trigger type | Sent when... | Example |
-| --- | --- | --- |
-| `scene` | you enter a location | `{ type: 'scene', id: 'FlowerShop' }` |
-| `talk` | a conversation finishes | `{ type: 'talk', id: 'shopkeeper' }` |
-| `collect` | you pick up an item | `{ type: 'collect', id: 'bouquet' }` |
-| `zone` | you walk into an area | `{ type: 'zone', id: 'flowershop_front' }` |
-
-To add **Mission 002**, write it in `src/data/missions.js`, add its id to
-`MISSION_ORDER`, and start it with `MissionManager.start('m002')` from wherever
-the story should kick off.
-
-### Ready for future features
-- **New locations** (café, Chilly's, karaoke, rooftop): the buildings already exist on Ocean Drive with "coming soon" doors. Copy `FlowerShopScene.js` and a map file, then set `target` on the building in `city.js`.
-- **Photos/memories:** the Backpack already has 8 "Memories" slots waiting.
-- **Music:** add a track to `src/data/music.js` and call `AudioManager.playMusic('name')`.
+### Mission status
+Mission 001 is playable. Missions 002-010 are in the story as `'planned'`: after
+Mission 001 the tracker shows "NEXT: MISSION 002, Coming soon..." and you can
+free-roam. Each one is switched on by filling in its objectives in
+`src/data/missions.js` and setting `status: 'ready'`.

@@ -3,6 +3,7 @@ import GameState from '../systems/GameState.js';
 import AudioManager from '../systems/AudioManager.js';
 import { rankFor, RANKS } from '../data/characters.js';
 import { ITEMS } from '../data/items.js';
+import MissionManager from '../systems/MissionManager.js';
 import { text } from '../ui/widgets.js';
 import { GAME_WIDTH, GAME_HEIGHT } from '../config.js';
 
@@ -92,6 +93,12 @@ export default class MissionCompleteScene extends Phaser.Scene {
           this.tweens.add({ targets: rankText, alpha: 1, duration: 300 });
           AudioManager.sfx('heart');
           this.burst();
+          const memCount = (MissionManager.newMemories || []).length;
+          if (memCount) {
+            const mt = text(this, cx, 424, `+${memCount} NEW MEMORY FOR THE SCRAPBOOK`, 8, '#ff7eb6').setOrigin(0.5);
+            mt.setAlpha(0);
+            this.tweens.add({ targets: mt, alpha: 1, duration: 300, delay: 200 });
+          }
           if (m.reward.item && ITEMS[m.reward.item]) {
             const it = text(this, cx, 400, `REWARD: ${ITEMS[m.reward.item].name.toUpperCase()}`, 8, '#ffe07a').setOrigin(0.5);
             it.setAlpha(0);
@@ -101,7 +108,11 @@ export default class MissionCompleteScene extends Phaser.Scene {
             this.canClose = true;
             const hint = text(this, cx, 470, '[E] CONTINUE', 16, '#fff4ea').setOrigin(0.5);
             this.tweens.add({ targets: hint, alpha: 0.3, duration: 500, yoyo: true, repeat: -1 });
-            const teaser = text(this, cx, 506, 'NEXT MISSION: COMING SOON...', 8, '#9c86b8').setOrigin(0.5);
+            const nextM = MissionManager.upcoming;
+            const nextLine = !nextM || MissionManager.isCompleted(nextM.id)
+              ? 'THE END... FOR NOW'
+              : `NEXT: MISSION ${nextM.number} ${nextM.status === 'ready' ? '' : '(COMING SOON)'}`;
+            const teaser = text(this, cx, 506, nextLine, 8, '#9c86b8').setOrigin(0.5);
             teaser.setAlpha(0.8);
           });
         },

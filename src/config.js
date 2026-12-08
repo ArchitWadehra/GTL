@@ -8,6 +8,7 @@ export const INTERACT_RANGE = 22;
 export const SAVE_KEY = 'gtl-save-v1';
 export const SETTINGS_KEY = 'gtl-settings-v1';
 export const FONT = '"Press Start 2P", monospace';
+export const HAND_FONT = 'Caveat, "Comic Sans MS", cursive'; // handwriting (letters, captions)
 
 export const COLORS = {
   pink: 0xff7eb6,
@@ -33,3 +34,6 @@ export const CSS = {
   green: '#7cf2a5',
   dark: '#1a1020',
 };
+
+// Developer menu (F2): on while running `npm run dev`, or add #dev to the URL.
+export const DEV_MENU = import.meta.env.DEV || (typeof location !== 'undefined' && location.hash === '#dev');

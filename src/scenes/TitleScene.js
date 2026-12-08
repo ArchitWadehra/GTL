@@ -54,7 +54,7 @@ export default class TitleScene extends Phaser.Scene {
     this.tweens.add({ targets: logo, scale: 1, alpha: 1, duration: 700, ease: 'Back.out' });
 
     // buttons
-    const hasSave = GameState.hasSave() && GameState.load() && GameState.getFlag('introDone');
+    const hasSave = GameState.hasSave() && GameState.load() && this.hasProgress();
     this.contBtn = makeButton(this, W / 2, 330, 'CONTINUE', () => this.continueGame());
     this.newBtn = makeButton(this, W / 2, 392, 'NEW GAME', () => this.newGame());
     this.contBtn.setEnabled(!!hasSave);
@@ -76,6 +76,12 @@ export default class TitleScene extends Phaser.Scene {
     window.__GTL.scene = this;
   }
 
+  // a save is worth continuing once the first mission has started
+  hasProgress() {
+    const m = GameState.state.mission;
+    return m.active || m.completed.length > 0 || !!GameState.getFlag('introDone');
+  }
+
   ensureAudio() {
     AudioManager.init();
     if (AudioManager.ctx && AudioManager.ctx.state === 'suspended') AudioManager.ctx.resume();
@@ -88,7 +94,7 @@ export default class TitleScene extends Phaser.Scene {
 
   newGame() {
     this.ensureAudio();
-    if (GameState.hasSave() && GameState.getFlag('introDone') && !this.confirmBox) {
+    if (GameState.hasSave() && this.hasProgress() && !this.confirmBox) {
       this.askOverwrite();
       return;
     }

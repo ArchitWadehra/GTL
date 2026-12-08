@@ -168,8 +168,8 @@ class AudioManagerClass {
   }
 
   // ---------- music sequencer ----------
-  playMusic(id) {
-    if (!this.ctx || this.trackId === id) return;
+  playMusic(id, { restart = false } = {}) {
+    if (!this.ctx || (this.trackId === id && !restart)) return;
     this.stopMusic();
     const track = MUSIC[id];
     if (!track) return;
@@ -177,11 +177,19 @@ class AudioManagerClass {
     this.track = track;
     this.step = 0; // eighth-note counter
     this.nextTime = this.ctx.currentTime + 0.15;
+    this.trackStart = this.nextTime;
     this.trackGain = this.ctx.createGain();
     this.trackGain.gain.setValueAtTime(0, this.ctx.currentTime);
     this.trackGain.gain.linearRampToValueAtTime(1, this.ctx.currentTime + 1.2);
     this.trackGain.connect(this.musicBus);
     this.timer = setInterval(() => this.schedule(), 40);
+  }
+
+  // Seconds since the current track's first beat (used by rhythm games).
+  // Returns null when audio isn't running, so callers can use their own clock.
+  songTime() {
+    if (!this.ctx || !this.track || this.ctx.state !== 'running') return null;
+    return this.ctx.currentTime - this.trackStart;
   }
 
   stopMusic() {

@@ -45,6 +45,11 @@ export const CHARACTERS = {
       mustache: true,
     },
   },
+  receptionist: {
+    name: 'Ms. Vega',
+    blip: 'blipGirl',
+    look: { skin: '#c98e6a', hair: '#2a1a2a', hairStyle: 'bun', dress: '#2a3a6a', shirtPattern: '#ffe07a', shoes: '#1a1a2a' },
+  },
   // ---- people walking around the city ----
   tourist: {
     name: 'Tourist',

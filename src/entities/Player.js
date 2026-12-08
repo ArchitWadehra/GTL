@@ -30,7 +30,17 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
       left: Phaser.Input.Keyboard.KeyCodes.LEFT,
       right: Phaser.Input.Keyboard.KeyCodes.RIGHT,
     });
-    this.on('destroy', () => this.shadow.destroy());
+    this.carryImg = null;
+    this.on('destroy', () => {
+      this.shadow.destroy();
+      if (this.carryImg) this.carryImg.destroy();
+    });
+  }
+
+  // Show something held above Jash's head (null = empty hands)
+  setCarry(texture) {
+    if (this.carryImg) this.carryImg.destroy();
+    this.carryImg = texture ? this.scene.add.image(this.x, this.y - 22, texture).setOrigin(0.5, 1) : null;
   }
 
   readInput() {
@@ -77,6 +87,10 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
     }
     this.setDepth(this.y);
     this.shadow.setPosition(this.x, this.y).setDepth(this.y - 1);
+    if (this.carryImg) {
+      const bob = this.anims.isPlaying ? Math.sin(time / 90) * 0.8 : 0;
+      this.carryImg.setPosition(this.x, this.y - 22 + bob).setDepth(this.y + 1);
+    }
   }
 
   // A point just in front of the player (used for interaction checks)

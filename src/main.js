@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import '@fontsource/press-start-2p';
+import '@fontsource/caveat/700.css';
 import { GAME_WIDTH, GAME_HEIGHT } from './config.js';
 import BootScene from './scenes/BootScene.js';
 import TitleScene from './scenes/TitleScene.js';
@@ -10,6 +11,11 @@ import UIScene from './scenes/UIScene.js';
 import PauseScene from './scenes/PauseScene.js';
 import InventoryScene from './scenes/InventoryScene.js';
 import MissionCompleteScene from './scenes/MissionCompleteScene.js';
+import JournalScene from './scenes/JournalScene.js';
+import DevScene from './scenes/DevScene.js';
+import LocationScene from './scenes/LocationScene.js';
+import MinigameScene from './minigames/MinigameScene.js';
+import { LOCATIONS } from './data/locations.js';
 
 const config = {
   type: Phaser.AUTO,
@@ -33,10 +39,14 @@ const config = {
     CityScene,
     ApartmentScene,
     FlowerShopScene,
+    ...Object.values(LOCATIONS).map((def) => new LocationScene(def)),
     UIScene,
     PauseScene,
     InventoryScene,
     MissionCompleteScene,
+    JournalScene,
+    MinigameScene,
+    DevScene,
   ],
 };
 
@@ -47,6 +57,7 @@ async function start() {
       Promise.all([
         document.fonts.load('16px "Press Start 2P"'),
         document.fonts.load('8px "Press Start 2P"'),
+        document.fonts.load('700 24px Caveat'),
       ]),
       new Promise((r) => setTimeout(r, 3000)),
     ]);

@@ -1,6 +1,7 @@
 import GameState from '../systems/GameState.js';
 import MissionManager from '../systems/MissionManager.js';
 import { MISSIONS } from '../data/missions.js';
+import { actOf } from '../data/story.js';
 import { drawPanel, text, fillNames } from './widgets.js';
 
 // Top-left panel listing the current mission's objectives.
@@ -33,35 +34,54 @@ export default class MissionTracker {
     const mission = MissionManager.current;
     let y = 14;
     if (!mission) {
+      const next = MissionManager.upcoming;
       if (!state.completed.length) {
         this.c.setVisible(false);
         return;
       }
       this.c.setVisible(true);
-      this.add(text(this.scene, 16, y, 'FREE ROAM', 8, '#ff7eb6'));
-      y += 18;
-      this.add(text(this.scene, 16, y, 'OCEAN DRIVE', 16, '#ffe07a'));
-      y += 28;
-      this.add(text(this.scene, 16, y, 'More missions coming soon...', 8, '#c8b4f0'));
-      y += 16;
-      this.add(text(this.scene, 16, y, 'Explore. Talk to people.', 8, '#9c86b8'));
-      y += 22;
+      const allDone = !next || MissionManager.isCompleted(next.id);
+      if (allDone) {
+        this.add(text(this.scene, 16, y, 'FREE ROAM', 8, '#ff7eb6'));
+        y += 18;
+        this.add(text(this.scene, 16, y, 'ALL MISSIONS DONE', 16, '#ffe07a'));
+        y += 28;
+        this.add(text(this.scene, 16, y, 'Explore. Talk to people.', 8, '#9c86b8'));
+        y += 22;
+      } else {
+        const act = actOf(next.id);
+        this.add(text(this.scene, 16, y, `NEXT  ${act ? `${act.label}  ` : ''}MISSION ${next.number}`, 8, '#ff7eb6'));
+        y += 18;
+        this.add(text(this.scene, 16, y, next.title, next.title.length > 24 ? 8 : 16, '#ffe07a'));
+        y += next.title.length > 24 ? 20 : 28;
+        if (next.status === 'ready') {
+          this.add(text(this.scene, 16, y, 'Starting soon...', 8, '#c8b4f0'));
+        } else {
+          this.add(text(this.scene, 16, y, 'Coming soon...', 8, '#c8b4f0'));
+          y += 16;
+          this.add(text(this.scene, 16, y, 'Free roam until then.', 8, '#9c86b8'));
+        }
+        y += 22;
+      }
       drawPanel(this.g, 0, 0, W, y, { alpha: 0.85 });
-      this.g.setDepth(0);
       this.c.sendToBack(this.g);
       return;
     }
     this.c.setVisible(true);
-    this.add(text(this.scene, 16, y, `MISSION ${mission.number}`, 8, '#ff7eb6'));
+    const act = actOf(mission.id);
+    this.add(text(this.scene, 16, y, `${act ? `${act.label}  ` : ''}MISSION ${mission.number}`, 8, '#ff7eb6'));
     y += 18;
-    this.add(text(this.scene, 16, y, mission.title, 16, '#ffe07a'));
-    y += 30;
+    const long = mission.title.length > 22;
+    this.add(text(this.scene, 16, y, mission.title, long ? 8 : 16, '#ffe07a'));
+    y += long ? 22 : 30;
     const step = state.step;
     mission.objectives.forEach((o, i) => {
       if (i > step) return;
       const done = i < step;
+      const prog = !done && MissionManager.progressOf(o);
+      const count = prog ? ` (${prog.done}/${prog.total})` : '';
       const t = this.add(
-        text(this.scene, 16, y, `${done ? '+' : '>'} ${fillNames(o.text)}`, 8, done ? '#7cf2a5' : '#fff4ea'),
+        text(this.scene, 16, y, `${done ? '+' : '>'} ${fillNames(o.text)}${count}`, 8, done ? '#7cf2a5' : '#fff4ea'),
       );
       if (done) t.setAlpha(0.7);
       else {

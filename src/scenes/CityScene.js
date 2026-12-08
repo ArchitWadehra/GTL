@@ -1,13 +1,11 @@
 import Phaser from 'phaser';
 import BaseWorldScene from './BaseWorldScene.js';
 import Car from '../entities/Car.js';
-import GameState from '../systems/GameState.js';
-import MissionManager from '../systems/MissionManager.js';
 import AudioManager from '../systems/AudioManager.js';
+import MissionManager from '../systems/MissionManager.js';
 import { paintGround } from '../art/tiles.js';
 import { BUILDING_STYLES } from '../art/buildings.js';
 import { BARKS, CAT_REPLY } from '../data/dialogue.js';
-import { CHARACTERS } from '../data/characters.js';
 import { TILE } from '../config.js';
 import {
   CITY_W, CITY_H, CITY_BUILDINGS, CITY_PROPS, CITY_NPCS, CITY_CARS, CITY_SPAWNS, CITY_ZONES, CITY_CAT,
@@ -65,7 +63,7 @@ export default class CityScene extends BaseWorldScene {
         y: 12 * TILE + 4,
         range: 18,
         promptY: 12 * TILE - 28,
-        label: b.target ? `Enter ${b.name}` : `${b.name}`,
+        label: () => (this.doorOpen(b) ? `Enter ${b.name}` : `${b.name}`),
         action: () => this.useDoor(b),
       });
     });
@@ -155,35 +153,14 @@ export default class CityScene extends BaseWorldScene {
     this.cars && this.cars.forEach((car) => this.physics.add.collider(this.player, car));
   }
 
-  onEnter() {
-    const introDone = GameState.getFlag('introDone');
-    if (!introDone) this.time.delayedCall(700, () => this.playIntro());
-  }
-
-  playIntro() {
-    this.ui.showPhone(
-      [
-        { from: 'RELATIONSHIP HQ', text: 'URGENT: GIRLFRIEND NOT HAPPY.', urgent: true },
-        { from: 'RELATIONSHIP HQ', text: 'You have 24 hours to fix this. Good luck, champ.' },
-        { from: `${CHARACTERS.girlfriend.name} <3`, text: 'k.' },
-      ],
-      () => {
-        this.say('intro_thoughts', {
-          onEnd: () => {
-            GameState.setFlag('introDone', true);
-            MissionManager.start('m001');
-          },
-        });
-      },
-    );
+  // A door opens if it leads somewhere and (if it has opensWith) that mission has started
+  doorOpen(b) {
+    if (!b.target) return false;
+    return !b.opensWith || MissionManager.isReached(b.opensWith);
   }
 
   useDoor(b) {
-    if (b.target === 'Apartment') {
-      this.goTo('Apartment', 'door');
-      return;
-    }
-    if (b.target) {
+    if (this.doorOpen(b)) {
       this.goTo(b.target, 'door');
       return;
     }

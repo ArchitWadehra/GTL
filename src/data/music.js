@@ -64,4 +64,27 @@ export const MUSIC = {
     bass: { volume: 0.07, pattern: [1, 0, 1, 0, 1, 0, 1, 1] },
     drums: { kick: [1, 0, 0, 0, 1, 0, 0, 0], snare: [0, 0, 1, 0, 0, 0, 1, 0], hat: [0, 1, 0, 1, 0, 1, 0, 1], volume: 0.4 },
   },
+  // upbeat loop for rhythm mini-games (karaoke / dance)
+  party: {
+    bpm: 112,
+    chords: [
+      [57, 60, 64, 67], // Am7
+      [62, 65, 69, 72], // Dm7
+      [55, 59, 62, 65], // G7
+      [60, 64, 67, 71], // Cmaj7
+    ],
+    pad: 0.03,
+    arp: { volume: 0.03, wave: 'square', pattern: [0, 2, 1, 3, 2, 3, 1, 2], steps: 8 },
+    bass: { volume: 0.1, pattern: [1, 0, 1, 0, 1, 0, 1, 1] },
+    lead: {
+      volume: 0.03,
+      notes: [
+        [76, null, 76, 74, null, 72, null, 69],
+        [74, null, 72, null, 69, null, 72, null],
+        [71, null, 74, null, 77, 76, 74, null],
+        [72, null, null, 76, null, 79, null, null],
+      ],
+    },
+    drums: { kick: [1, 0, 0, 0, 1, 0, 0, 0], snare: [0, 0, 1, 0, 0, 0, 1, 0], hat: [1, 1, 1, 1, 1, 1, 1, 1], volume: 0.7 },
+  },
 };

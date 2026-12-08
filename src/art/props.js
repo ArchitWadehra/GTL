@@ -677,6 +677,20 @@ function items(scene) {
     P(7, 9, '#ff3d8b');
     R(13, 5, 2, 4, '#c9bfae');
   });
+  sprite(scene, 'item_laundry', 16, 12, ({ R, P }) => {
+    // a pile of clothes (for the carry system / Mission 002)
+    R(1, 6, 14, 5, '#5ce1e6');
+    R(3, 3, 8, 4, '#ff7eb6');
+    R(8, 4, 6, 3, '#ffe07a');
+    R(4, 1, 3, 3, '#ffffff');
+    R(2, 8, 4, 2, '#3aa6c4');
+    P(10, 5, '#ffffff');
+  });
+  sprite(scene, 'hamper', 16, 18, ({ R }) => {
+    R(2, 3, 12, 14, '#c9a46a');
+    R(1, 2, 14, 3, '#e0c08a');
+    for (let y = 6; y < 16; y += 3) R(3, y, 10, 1, '#a8844a');
+  });
   sprite(scene, 'icon_phone', 12, 18, ({ R }) => {
     R(1, 1, 10, 16, '#2a2440');
     R(2, 3, 8, 11, '#5ce1e6');
@@ -796,7 +810,48 @@ function signs(scene) {
   }, { outline: true });
 }
 
+function lobby(scene) {
+  sprite(scene, 'reception_desk', 72, 26, ({ R }) => {
+    R(0, 4, 72, 22, '#f4eef6');
+    R(0, 4, 72, 3, '#d9b45a');
+    R(0, 22, 72, 4, '#1d2140');
+    for (let x = 6; x < 72; x += 12) R(x, 10, 6, 10, '#e2d8ea');
+    R(10, 0, 8, 4, '#2a2a3a'); // monitor
+    R(11, 1, 6, 2, '#5ce1e6');
+    R(52, 1, 3, 3, '#ffe07a'); // bell
+    R(51, 3, 5, 1, '#b8944a');
+  });
+  sprite(scene, 'elevator', 32, 40, ({ R, P }) => {
+    R(0, 0, 32, 40, '#d9b45a');
+    R(2, 6, 28, 34, '#8a8fa8');
+    R(3, 7, 12, 33, '#b8bdd0');
+    R(17, 7, 12, 33, '#b8bdd0');
+    R(15, 7, 2, 33, '#5a5f78');
+    R(10, 1, 12, 4, '#1a1020');
+    P(12, 3, '#ff3d8b');
+    P(14, 3, '#ff3d8b');
+    P(17, 3, '#ffe07a');
+    P(19, 3, '#ffe07a');
+  });
+  sprite(scene, 'lobby_sofa', 40, 20, ({ R }) => {
+    R(0, 4, 40, 12, '#ff7eb6');
+    R(0, 4, 40, 3, '#ffa8cf');
+    R(0, 2, 5, 16, '#e0609a');
+    R(35, 2, 5, 16, '#e0609a');
+    R(2, 16, 3, 3, '#3a2a30');
+    R(35, 16, 3, 3, '#3a2a30');
+  });
+  const t = 'SKYLINE TOWER';
+  const w = textWidth(t, 1) + 12;
+  sprite(scene, 'sign_tower', w, 13, ({ R, ctx }) => {
+    R(0, 0, w, 13, '#d9b45a');
+    R(1, 1, w - 2, 11, '#1d2140');
+    drawNeonText(ctx, t, 6, 4, '#5ce1e6', '#9ff0f2');
+  }, { outline: false });
+}
+
 export function generateProps(scene) {
+  lobby(scene);
   palm(scene);
   streetlight(scene);
   bench(scene);

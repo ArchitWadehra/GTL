@@ -5,7 +5,10 @@ import EventBus from '../systems/EventBus.js';
 import GameState from '../systems/GameState.js';
 import MissionManager from '../systems/MissionManager.js';
 import AudioManager from '../systems/AudioManager.js';
-import { WORLD_ZOOM, INTERACT_RANGE, TILE } from '../config.js';
+import StoryDirector from '../systems/StoryDirector.js';
+import { setupMissionScripts } from '../missions/index.js';
+import { ITEMS } from '../data/items.js';
+import { WORLD_ZOOM, INTERACT_RANGE, TILE, DEV_MENU } from '../config.js';
 import { fillNames } from '../ui/widgets.js';
 
 // Shared behaviour for every explorable location (city, apartment, shop...).
@@ -27,11 +30,14 @@ export default class BaseWorldScene extends Phaser.Scene {
     this.npcs = [];
     this.zones = [];
     this.exits = [];
+    this.dropZones = [];
     this.transitioning = false;
     this.blockers = this.physics.add.staticGroup();
 
     this.buildWorld(); // implemented by each location
     this.createPlayer();
+    setupMissionScripts(this); // per-mission extras (src/missions/)
+    this.refreshCarry();
 
     const cam = this.cameras.main;
     cam.setZoom(WORLD_ZOOM);
@@ -62,6 +68,12 @@ export default class BaseWorldScene extends Phaser.Scene {
       if (e && e.preventDefault) e.preventDefault();
       this.openOverlay('Inventory');
     });
+    if (DEV_MENU) {
+      kb.on('keydown-F2', (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        this.openOverlay('Dev');
+      });
+    }
     kb.on('keydown-M', () => {
       const muted = AudioManager.toggleMute();
       if (this.ui && this.ui.ready) EventBus.emit('ui:toast', muted ? 'SOUND OFF' : 'SOUND ON');
@@ -77,6 +89,11 @@ export default class BaseWorldScene extends Phaser.Scene {
       if (this.locationName) this.ui.showLocation(this.locationName);
       EventBus.emit('scene:enter', this.scene.key);
       this.onEnter(this.entryData);
+      StoryDirector.sceneReady(this);
+    });
+    // a cutscene interrupted by leaving the scene must not freeze the next one
+    this.events.once('shutdown', () => {
+      if (this.ui) this.ui.cutscene = 0;
     });
 
     // keep track of where we are for "Continue"
@@ -162,6 +179,90 @@ export default class BaseWorldScene extends Phaser.Scene {
 
   addZone(z) {
     this.zones.push({ ...z, inside: false });
+  }
+
+  findNPC(id) {
+    return this.npcs.find((n) => n.id === id) || null;
+  }
+
+  // ---------------------------------------------------------------- carrying
+  // Something Jash can pick up and carry (one at a time), e.g. laundry.
+  // opts: { id, item, x, y, label, texture } (item = id in data/items.js)
+  addCarryable(opts) {
+    const id = opts.id;
+    if (GameState.getFlag(`delivered_${id}`)) return null;
+    const item = ITEMS[opts.item] || {};
+    const tex = opts.texture || item.icon || 'sparkle';
+    const img = this.add.image(opts.x, opts.y, tex).setOrigin(0.5, 1).setDepth(opts.y);
+    const c = { ...opts, img };
+    const carried = () => GameState.state.carrying && GameState.state.carrying.id === id;
+    img.setVisible(!carried());
+    this.addInteractable({
+      x: opts.x,
+      y: opts.y,
+      label: opts.label || `Pick up ${item.name || id}`,
+      enabled: () => img.visible && !GameState.state.carrying,
+      action: () => {
+        GameState.state.carrying = { id, item: opts.item, texture: tex };
+        img.setVisible(false);
+        AudioManager.sfx('pickup');
+        this.refreshCarry();
+        EventBus.emit('item:pickup', opts.item, { id });
+      },
+    });
+    return c;
+  }
+
+  // A place where carried things can be dropped.
+  // opts: { x, y, accepts: tag or item id (or null for anything), label, onDrop(carry) }
+  addDropZone(opts) {
+    const accepts = (carry) => {
+      if (!carry) return false;
+      if (!opts.accepts) return true;
+      const item = ITEMS[carry.item] || {};
+      return carry.item === opts.accepts || item.tag === opts.accepts;
+    };
+    this.addInteractable({
+      x: opts.x,
+      y: opts.y,
+      label: opts.label || 'Put it here',
+      enabled: () => accepts(GameState.state.carrying),
+      action: () => {
+        const carry = GameState.state.carrying;
+        GameState.state.carrying = null;
+        GameState.setFlag(`delivered_${carry.id}`, true);
+        GameState.save();
+        AudioManager.sfx('confirm');
+        this.refreshCarry();
+        const item = ITEMS[carry.item] || {};
+        EventBus.emit('item:deliver', carry.item, { tag: item.tag, id: carry.id, zone: opts.id });
+        if (opts.onDrop) opts.onDrop(carry);
+      },
+    });
+  }
+
+  refreshCarry() {
+    const carry = GameState.state.carrying;
+    this.player.setCarry(carry ? carry.texture : null);
+  }
+
+  // ---------------------------------------------------------------- mini-games
+  // Runs a mini-game on top of this scene (see src/minigames/).
+  startMinigame(id, onDone) {
+    if (this.transitioning) return;
+    this.player.setVelocity(0, 0);
+    this.ui.hidePrompt();
+    this.ui.setEdgeMarker(null);
+    this.ui.scene.setVisible(false);
+    this.scene.pause();
+    const result = (won) => {
+      this.ui.scene.setVisible(true);
+      this.scene.resume();
+      AudioManager.playMusic(this.music);
+      if (onDone) onDone(won);
+    };
+    this.scene.launch('Minigame', { id, onDone: result });
+    this.scene.bringToTop('Minigame');
   }
 
   // ---------------------------------------------------------------- actions

@@ -5,12 +5,20 @@ import { generateBuildings } from '../art/buildings.js';
 import { makeWaterTexture } from '../art/tiles.js';
 import { makeTitleBackdrop, makeScreenFx } from '../art/title.js';
 import MissionManager from '../systems/MissionManager.js';
+import StoryDirector from '../systems/StoryDirector.js';
+import { MEMORIES } from '../data/memories.js';
 import { FONT } from '../config.js';
 
 // Generates every texture once at start-up, then shows the title screen.
 export default class BootScene extends Phaser.Scene {
   constructor() {
     super('Boot');
+  }
+
+  // Load the real photos listed in data/memories.js (if any).
+  preload() {
+    MEMORIES.filter((m) => m.image).forEach((m) => this.load.image(`memphoto_${m.id}`, m.image));
+    this.load.on('loaderror', (file) => console.warn(`Could not load ${file.src}. A placeholder will be drawn instead.`));
   }
 
   create() {
@@ -26,6 +34,7 @@ export default class BootScene extends Phaser.Scene {
       makeTitleBackdrop(this);
       makeScreenFx(this);
       MissionManager.init();
+      StoryDirector.init();
       t.destroy();
       this.scene.start('Title');
     });

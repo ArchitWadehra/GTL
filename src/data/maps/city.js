@@ -15,7 +15,7 @@ export const CITY_BUILDINGS = [
   { id: 'cafe', style: 'cafe', x: 15, w: 9, h: 7, name: 'Social Cafe', locked: 'locked_cafe' },
   { id: 'restaurant', style: 'restaurant', x: 32, w: 10, h: 7, name: "Chilly's", locked: 'locked_restaurant' },
   { id: 'karaoke', style: 'karaoke', x: 44, w: 8, h: 8, name: 'Mic Drop Karaoke', locked: 'locked_karaoke' },
-  { id: 'tower', style: 'tower', x: 54, w: 8, h: 12, name: 'Skyline Tower', locked: 'locked_tower' },
+  { id: 'tower', style: 'tower', x: 54, w: 8, h: 12, name: 'Skyline Tower', locked: 'locked_tower', target: 'TowerLobby', opensWith: 'm009' },
   { id: 'flowershop', style: 'flowershop', x: 64, w: 9, h: 7, name: 'Petal Pushers', target: 'FlowerShop' },
 ];
 
@@ -64,6 +64,7 @@ export const CITY_SPAWNS = {
   start: { x: 7.5, y: 13.2, facing: 'down' },
   from_apartment: { x: 7.5, y: 13.0, facing: 'down' },
   from_flowershop: { x: 68.5, y: 13.0, facing: 'down' },
+  from_tower: { x: 58, y: 13.0, facing: 'down' },
 };
 
 // Walking into this zone completes "Find the flower shop"

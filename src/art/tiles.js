@@ -171,6 +171,30 @@ const PAINTERS = {
     for (let i = 0; i < T; i += 4) rect(ctx, x + i, y + 8, 1, 7, '#e0d6c8');
     rect(ctx, x, y + 15, T, 1, '#8aa894');
   },
+  // marble lobby floor
+  m(ctx, x, y, r) {
+    const a = ((x + y) / T) % 2 === 0;
+    rect(ctx, x, y, T, T, a ? '#f4eef6' : '#e2d8ea');
+    rect(ctx, x, y, T, 1, '#cfc2dc');
+    rect(ctx, x, y, 1, T, '#cfc2dc');
+    if (r() < 0.5) rect(ctx, x + 3 + Math.floor(r() * 8), y + 4 + Math.floor(r() * 8), 4, 1, a ? '#e2d8ea' : '#d4c8e0');
+  },
+  // tower walls: 7 = top, 8 = panels, 9 = bottom with gold trim
+  7(ctx, x, y) {
+    rect(ctx, x, y, T, T, '#1d2140');
+    rect(ctx, x, y + 13, T, 3, '#d9b45a');
+  },
+  8(ctx, x, y) {
+    rect(ctx, x, y, T, T, '#2d3566');
+    rect(ctx, x + 7, y, 2, T, '#252c58');
+    px(ctx, x + 3, y + 4, '#5ce1e6');
+  },
+  9(ctx, x, y) {
+    PAINTERS[8](ctx, x, y);
+    rect(ctx, x, y + 9, T, 6, '#1d2140');
+    rect(ctx, x, y + 9, T, 1, '#d9b45a');
+    rect(ctx, x, y + 15, T, 1, '#111428');
+  },
   // dark void
   '.'(ctx, x, y) {
     rect(ctx, x, y, T, T, '#120b1c');

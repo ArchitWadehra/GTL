@@ -6,6 +6,7 @@ import { rankFor } from '../data/characters.js';
 import DialogueBox from '../ui/DialogueBox.js';
 import Phone from '../ui/Phone.js';
 import MissionTracker from '../ui/MissionTracker.js';
+import StoryOverlays from '../ui/StoryOverlays.js';
 import { drawPanel, text } from '../ui/widgets.js';
 import { GAME_WIDTH, GAME_HEIGHT } from '../config.js';
 
@@ -19,6 +20,7 @@ export default class UIScene extends Phaser.Scene {
     this.ready = false;
     this.worldKey = null;
     this.pendingComplete = null;
+    this.cutscene = 0; // > 0 while a cutscene is playing (player can't move)
 
     this.tracker = new MissionTracker(this);
     this.buildXP();
@@ -28,6 +30,7 @@ export default class UIScene extends Phaser.Scene {
     this.dialogue = new DialogueBox(this);
     this.phone = new Phone(this);
     this.toasts = [];
+    this.story = new StoryOverlays(this);
 
     // listen to game events (and clean up when this scene stops)
     const on = (ev, fn) => {
@@ -61,6 +64,8 @@ export default class UIScene extends Phaser.Scene {
     if (!this.ready) return true;
     const now = this.time.now;
     if (this.dialogue.active || this.phone.active) return true;
+    if (this.cutscene > 0 || this.story.active) return true;
+    if (this.story.closedAt && now - this.story.closedAt < 200) return true;
     if (this.dialogue.closedAt && now - this.dialogue.closedAt < 200) return true;
     if (this.phone.closedAt && now - this.phone.closedAt < 200) return true;
     if (this.pendingComplete) return true;
@@ -69,8 +74,9 @@ export default class UIScene extends Phaser.Scene {
 
   update(time, delta) {
     this.dialogue.update(delta);
-    const busy = this.dialogue.active || this.phone.active;
+    const busy = this.dialogue.active || this.phone.active || this.cutscene > 0 || this.story.active;
     this.hints.setAlpha(busy ? 0 : 0.75);
+    this.tracker.c.setAlpha(this.story.active ? 0 : 1);
   }
 
   // ------------------------------------------------ dialogue / phone

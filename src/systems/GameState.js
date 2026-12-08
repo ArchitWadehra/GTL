@@ -1,17 +1,43 @@
 import { SAVE_KEY, SETTINGS_KEY } from '../config.js';
 import { ITEMS } from '../data/items.js';
+import EventBus from './EventBus.js';
+
+const VERSION = 2;
 
 // Everything that needs to survive a page refresh lives in `state`.
 function freshState() {
   return {
-    version: 1,
-    mission: { id: 'm001', step: 0, active: false, completed: [] },
+    version: VERSION,
+    // id = the current mission, or the NEXT one to start when active is false
+    mission: { id: 'm001', step: 0, active: false, completed: [], progress: {} },
     inventory: ['phone'],
+    memories: [], // unlocked memory ids (the scrapbook)
     flags: {},
     xp: 0,
+    carrying: null, // { id, item } while carrying something
     location: { scene: 'City', spawn: 'start', x: null, y: null, facing: 'down' },
     playTime: 0,
   };
+}
+
+// Bring older save files up to date.
+function migrate(data) {
+  const base = freshState();
+  const s = { ...base, ...data, mission: { ...base.mission, ...(data.mission || {}) } };
+  if (!Array.isArray(s.memories)) s.memories = [];
+  if (!s.mission.progress) s.mission.progress = {};
+  if ((data.version || 1) < 2) {
+    // v1 kept "next mission" in mission.next and m001 stayed as id after completing
+    if (s.mission.completed.includes('m001') && s.mission.id === 'm001') {
+      s.mission.id = 'm002';
+      s.mission.step = 0;
+      s.mission.active = false;
+    }
+    delete s.mission.next;
+    if (s.mission.completed.includes('m001') && !s.memories.includes('mem_m001')) s.memories.push('mem_m001');
+  }
+  s.version = VERSION;
+  return s;
 }
 
 class GameStateManager {
@@ -38,7 +64,7 @@ class GameStateManager {
     try {
       localStorage.setItem(SAVE_KEY, JSON.stringify(this.state));
     } catch (e) {
-      console.warn('Could not save game', e);
+      /* storage unavailable (private mode / sandbox): play on without saving */
     }
   }
 
@@ -46,8 +72,7 @@ class GameStateManager {
     try {
       const raw = localStorage.getItem(SAVE_KEY);
       if (!raw) return false;
-      const data = JSON.parse(raw);
-      this.state = Object.assign(freshState(), data);
+      this.state = migrate(JSON.parse(raw));
       return true;
     } catch (e) {
       console.warn('Save data was unreadable, starting fresh', e);
@@ -87,6 +112,7 @@ class GameStateManager {
   }
   setFlag(name, value = true) {
     this.state.flags[name] = value;
+    EventBus.emit('flag:set', name, value);
   }
 
   // ---- inventory ----
@@ -106,6 +132,18 @@ class GameStateManager {
     this.state.inventory = this.state.inventory.filter((id) => !(ITEMS[id] && ITEMS[id].tag === tag));
   }
 
+  // ---- memories (scrapbook) ----
+  hasMemory(id) {
+    return this.state.memories.includes(id);
+  }
+  // returns true if this is a newly unlocked memory
+  unlockMemory(id) {
+    if (this.state.memories.includes(id)) return false;
+    this.state.memories.push(id);
+    EventBus.emit('memory:unlock', id);
+    return true;
+  }
+
   setLocation(scene, x, y, facing) {
     this.state.location = { scene, spawn: null, x: Math.round(x), y: Math.round(y), facing };
   }
@@ -113,3 +151,4 @@ class GameStateManager {
 
 const GameState = new GameStateManager();
 export default GameState;
+export { freshState, migrate };

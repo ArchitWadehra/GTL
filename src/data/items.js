@@ -24,6 +24,12 @@ export const ITEMS = {
     icon: 'item_bouquet_cactus',
     description: 'It has a little bow on it. It is still a cactus.',
   },
+  laundry: {
+    name: 'Pile of Laundry',
+    tag: 'laundry',
+    icon: 'item_laundry',
+    description: 'Was it clean? Was it dirty? Nobody knows anymore.',
+  },
   kiss_coupon: {
     name: 'Kiss Coupon',
     icon: 'item_coupon',
@@ -31,5 +37,5 @@ export const ITEMS = {
   },
 };
 
-// Placeholder slots for the future "memories" collectible photographs.
-export const MEMORY_SLOTS = 8;
+// How many memory polaroids the backpack shows per row (see data/memories.js)
+export const MEMORY_SLOTS = 10;
