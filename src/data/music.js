@@ -65,6 +65,53 @@ export const MUSIC = {
     drums: { kick: [1, 0, 0, 0, 1, 0, 0, 0], snare: [0, 0, 1, 0, 0, 0, 1, 0], hat: [0, 1, 0, 1, 0, 1, 0, 1], volume: 0.4 },
   },
   // upbeat loop for rhythm mini-games (karaoke / dance)
+  // Mission 005: the arcade (bright, bleepy)
+  arcade: {
+    bpm: 132,
+    chords: [
+      [60, 64, 67, 72], // C
+      [57, 60, 64, 69], // Am
+      [53, 57, 60, 65], // F
+      [55, 59, 62, 67], // G
+    ],
+    pad: 0.02,
+    arp: { volume: 0.035, wave: 'square', pattern: [0, 1, 2, 3, 2, 1, 0, 3], steps: 8 },
+    bass: { volume: 0.09, pattern: [1, 0, 1, 0, 1, 0, 1, 0] },
+    lead: {
+      volume: 0.03,
+      notes: [
+        [79, 76, 79, 84, null, 79, 76, null],
+        [76, 72, 76, 81, null, 76, 72, null],
+        [77, 72, 77, 81, 84, 81, 77, null],
+        [79, null, 74, null, 79, 83, 86, null],
+      ],
+    },
+    drums: { kick: [1, 0, 0, 1, 1, 0, 0, 0], snare: [0, 0, 1, 0, 0, 0, 1, 0], hat: [1, 1, 1, 1, 1, 1, 1, 1], volume: 0.6 },
+  },
+  // Mission 006: the club. An original desi-dance loop for the dance-off
+  // (the real "Chunnari Chunnari" can play from public/songs/chunnari.mp3 in the club)
+  chunnari: {
+    bpm: 120,
+    chords: [
+      [62, 65, 69, 74], // Dm
+      [60, 64, 67, 72], // C
+      [58, 62, 65, 70], // Bb
+      [60, 64, 67, 72], // C
+    ],
+    pad: 0.025,
+    arp: { volume: 0.035, wave: 'sawtooth', pattern: [0, 2, 1, 2, 0, 3, 1, 2], steps: 8 },
+    bass: { volume: 0.11, pattern: [1, 0, 0, 1, 1, 0, 1, 0] },
+    lead: {
+      volume: 0.035,
+      notes: [
+        [74, 74, 76, 77, 76, 74, 72, null],
+        [72, 72, 74, 76, 74, 72, 69, null],
+        [70, 72, 74, 77, 76, 74, 72, 70],
+        [72, null, 76, null, 79, 77, 76, null],
+      ],
+    },
+    drums: { kick: [1, 0, 1, 0, 1, 0, 1, 1], snare: [0, 0, 1, 0, 0, 1, 1, 0], hat: [1, 1, 1, 1, 1, 1, 1, 1], volume: 0.8 },
+  },
   party: {
     bpm: 112,
     chords: [

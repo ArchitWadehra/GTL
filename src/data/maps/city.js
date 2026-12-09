@@ -14,7 +14,7 @@ export const CITY_BUILDINGS = [
   { id: 'apartment', style: 'apartment', x: 2, w: 11, h: 9, name: 'Flamingo Apartments', target: 'Apartment' },
   { id: 'cafe', style: 'cafe', x: 15, w: 9, h: 7, name: 'Social Cafe', locked: 'locked_cafe', target: 'SocialCafe', opensWith: 'm010' },
   { id: 'restaurant', style: 'restaurant', x: 32, w: 10, h: 7, name: "Chilly's", locked: 'locked_restaurant', target: 'Restaurant', opensWith: 'm003' },
-  { id: 'karaoke', style: 'karaoke', x: 44, w: 8, h: 8, name: 'Mic Drop Karaoke', locked: 'locked_karaoke' },
+  { id: 'karaoke', style: 'karaoke', x: 44, w: 8, h: 8, name: 'Player Two Arcade', locked: 'locked_karaoke', target: 'Arcade', opensWith: 'm005' },
   { id: 'tower', style: 'tower', x: 54, w: 8, h: 12, name: 'Skyline Tower', locked: 'locked_tower', target: 'TowerLobby', opensWith: 'm009' },
   { id: 'flowershop', style: 'flowershop', x: 64, w: 9, h: 7, name: 'Petal Pushers', target: 'FlowerShop' },
   { id: 'essel', style: 'essel', x: 76, w: 10, h: 11, name: 'Essel Towers', locked: 'locked_essel' },
@@ -78,6 +78,8 @@ export const CITY_SPAWNS = {
   from_beach: { x: 38, y: 25, facing: 'down' },
   from_taxi: { x: 50, y: 21.2, facing: 'down' },
   from_cafe: { x: 19.5, y: 13.0, facing: 'down' },
+  from_arcade: { x: 48, y: 13.0, facing: 'down' },
+  from_club: { x: 25, y: 7.4, facing: 'down' },
 };
 
 // Walking into this zone completes "Find the flower shop"

@@ -224,23 +224,96 @@ export const MISSIONS = {
     id: 'm005',
     number: '005',
     title: 'TWO PLAYER MODE',
-    status: 'planned',
-    summary: 'An arcade of co-op challenges: the only way through is together.',
-    location: 'New arcade building',
-    mechanics: ['switch control between Jash and Ishi', 'pressure plates / co-op puzzles', 'boss-style finale'],
-    objectives: [],
-    reward: { xp: 250, memories: ['mem_m005'] },
+    status: 'ready',
+    summary: 'A new arcade on Ocean Drive. Five games. Only playable together.',
+    location: 'Player Two Arcade, Ocean Drive',
+    intro: [
+      {
+        phone: [
+          { from: '{gf} <3', text: 'jash' },
+          { from: '{gf} <3', text: 'new arcade on ocean drive. PLAYER TWO.' },
+          { from: '{gf} <3', text: "that's me btw. i'm player two 🥺 come nowww" },
+        ],
+      },
+      { say: 'm005_intro' },
+    ],
+    objectives: [
+      {
+        id: 'go_arcade',
+        text: 'Meet {gf} at the arcade',
+        hint: 'Ocean Drive, the purple building',
+        trigger: { type: 'scene', id: 'Arcade' },
+        marker: { scene: 'City', x: 48, y: 12.2 },
+      },
+      {
+        id: 'games',
+        text: 'Play all 5 games together',
+        hint: 'Every machine glows. Talk to Ishi for tips',
+        trigger: { type: 'minigame', tag: 'arcade', count: 5 },
+        marker: null,
+      },
+      {
+        id: 'cash_in',
+        text: 'Give {gf} the white bunny',
+        trigger: { type: 'talk', id: 'arcade_done' },
+        marker: { scene: 'Arcade', x: 7.5, y: 8.4 },
+      },
+    ],
+    reward: { xp: 250, item: 'bunny_plush', memories: ['mem_m005'] },
   },
 
   m006: {
     id: 'm006',
     number: '006',
     title: "DANCE LIKE NOBODY'S WATCHING",
-    status: 'planned',
-    summary: 'Find the secret dance club and dance like it is just the two of you.',
-    location: 'Secret club (hidden alley entrance)',
-    mechanics: ['find the secret entrance', 'rhythm mini-game (dance skin)', 'teach-her-the-moves tutorial'],
-    objectives: [],
+    status: 'ready',
+    summary: 'Find the secret club, teach her the hook step, and dance like a chhamiya.',
+    location: 'A hidden door in an alley off Ocean Drive',
+    intro: [
+      {
+        phone: [
+          { from: '{gf} <3', text: "u know what we haven't done in a while" },
+          { from: '{gf} <3', text: 'DANCE 💃' },
+          { from: '{gf} <3', text: "meet me at the secret club. u know the one. (u don't. find it 🙄)" },
+        ],
+      },
+      { say: 'm006_intro' },
+    ],
+    objectives: [
+      {
+        id: 'find_door',
+        text: 'Find the secret club',
+        hint: 'Check the alleys. The black cat knows something',
+        trigger: { type: 'event', id: 'm006:door_found' },
+        marker: null,
+      },
+      {
+        id: 'password',
+        text: 'Get past the door',
+        hint: 'Eight digits. A very important date',
+        trigger: { type: 'minigame', id: 'club_keypad' },
+        marker: { scene: 'City', x: 25, y: 6.4 },
+      },
+      {
+        id: 'enter',
+        text: 'Go in',
+        trigger: { type: 'scene', id: 'Club' },
+        marker: { scene: 'City', x: 25, y: 6.4 },
+      },
+      {
+        id: 'teach',
+        text: 'Teach {gf} the hook step',
+        hint: 'Talk to her on the dance floor',
+        trigger: { type: 'minigame', id: 'saree_lesson' },
+        marker: { scene: 'Club', x: 11.5, y: 7.6 },
+      },
+      {
+        id: 'dance',
+        text: 'Dance with {gf}',
+        trigger: { type: 'event', id: 'm006:dip' },
+        marker: { scene: 'Club', x: 11.5, y: 7.6 },
+      },
+    ],
     reward: { xp: 300, memories: ['mem_m006'] },
   },
 
@@ -316,13 +389,62 @@ export const MISSIONS = {
     id: 'm009',
     number: '009',
     title: 'THE DEPARTMENT OF TELEPATHY',
-    status: 'planned',
-    summary: 'Somewhere in Skyline Tower, a department manages your one shared brain cell.',
-    location: 'Skyline Tower lobby -> Department of Telepathy',
-    mechanics: ['finish-her-sentence quiz', 'telepathy gesture puzzle', 'find the missing screws', 'Kuchupuchu'],
-    objectives: [],
-    // the key opens the post box in the final mission (m010 hands it out
-    // itself while this mission isn't built yet)
+    status: 'ready',
+    summary: 'Floor 42 of Skyline Tower. A very strict officer. One shared brain cell, pending approval.',
+    location: 'Skyline Tower, floor 42',
+    intro: [
+      {
+        phone: [
+          { from: 'DEPT. OF TELEPATHY', text: 'Your application for ONE (1) shared brain cell has been received.', urgent: true },
+          { from: 'DEPT. OF TELEPATHY', text: 'Report to Skyline Tower, floor 42. Bring your partner.' },
+          { from: '{gf} <3', text: 'jash what did u apply for 😭' },
+        ],
+      },
+      { say: 'm009_intro' },
+    ],
+    objectives: [
+      {
+        id: 'tower',
+        text: 'Go to floor 42 of Skyline Tower',
+        hint: 'The left elevator in the lobby',
+        trigger: { type: 'scene', id: 'Telepathy' },
+        marker: { scene: 'City', x: 58, y: 12.2 },
+      },
+      {
+        id: 'officer',
+        text: 'Report to Officer Sharma',
+        trigger: { type: 'talk', id: 'officer_intro' },
+        marker: { scene: 'Telepathy', x: 10, y: 5.6 },
+      },
+      {
+        id: 'signals',
+        text: 'Test 1: read her signals',
+        hint: 'Talk to the officer when ready',
+        trigger: { type: 'minigame', id: 'telepathy_signals' },
+        marker: { scene: 'Telepathy', x: 10, y: 5.6 },
+      },
+      {
+        id: 'screws',
+        text: 'Test 2: find the missing screws',
+        hint: 'Five of them, somewhere in this office',
+        trigger: { type: 'event', tag: 'screw', count: 5 },
+        marker: null,
+      },
+      {
+        id: 'word',
+        text: 'Test 3: the word',
+        hint: 'Back to the officer',
+        trigger: { type: 'minigame', id: 'telepathy_word' },
+        marker: { scene: 'Telepathy', x: 10, y: 5.6 },
+      },
+      {
+        id: 'approved',
+        text: 'Collect your brain cell',
+        trigger: { type: 'event', id: 'm009:approved' },
+        marker: { scene: 'Telepathy', x: 10, y: 5.6 },
+      },
+    ],
+    // the tiny key opens the post box in the final mission
     reward: { xp: 400, item: 'postbox_key', memories: ['mem_m009'] },
   },
 
@@ -337,8 +459,8 @@ export const MISSIONS = {
     intro: [
       {
         phone: [
-          { from: 'DEPT. OF TELEPATHY', text: 'Your file is complete. One (1) shared brain cell: confirmed.', urgent: true },
-          { from: 'DEPT. OF TELEPATHY', text: 'Enclosed: a key. You will know what it opens.' },
+          { from: '{gf} <3', text: 'did u figure out what the tiny key opens yet 🙄' },
+          { from: '{gf} <3', text: 'no? ok. hint: it is NOT for the giant box.' },
         ],
       },
       { give: 'postbox_key' },

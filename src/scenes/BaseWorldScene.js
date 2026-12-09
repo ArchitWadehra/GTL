@@ -297,11 +297,11 @@ export default class BaseWorldScene extends Phaser.Scene {
     this.ui.setEdgeMarker(null);
     this.ui.scene.setVisible(false);
     this.scene.pause();
-    const result = (won) => {
+    const result = (won, stats) => {
       this.ui.scene.setVisible(true);
       this.scene.resume();
       AudioManager.playMusic(this.music);
-      if (onDone) onDone(won);
+      if (onDone) onDone(won, stats);
     };
     this.scene.launch('Minigame', { id, onDone: result });
     this.scene.bringToTop('Minigame');

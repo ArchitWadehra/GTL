@@ -22,6 +22,11 @@ export const ITEMS = {
     icon: 'item_pendrive',
     description: "In her handwriting: 'Meet me at Social. Wear something black ;)'",
   },
+  bunny_plush: {
+    name: 'White Bunny',
+    icon: 'item_bunny',
+    description: 'Won from the claw machine on try number... it does not matter. Hers now.',
+  },
   messi_jersey: {
     name: 'Messi Jersey',
     icon: 'item_jersey',

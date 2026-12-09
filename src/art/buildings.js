@@ -24,7 +24,7 @@ export const BUILDING_STYLES = {
   },
   karaoke: {
     w: 8, h: 8, base: '#4a2d7a', trim: '#ff7eb6', accent: '#5ce1e6', door: '#2a1840',
-    awning: ['#2a1840', '#ff3d8b'], sign: { text: 'MIC DROP', color: '#ffe9ff', glow: '#ff3d8b' },
+    awning: ['#2a1840', '#ff3d8b'], sign: { text: 'PLAYER 2', color: '#ffe9ff', glow: '#ff3d8b' },
     storefront: 'karaoke', icon: 'star', seed: 44, darkWindows: true,
   },
   tower: {

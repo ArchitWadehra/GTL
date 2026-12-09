@@ -43,13 +43,19 @@ Memory: *The Food Heist*.
 Find 7 cassettes (songs) hidden around Ocean Drive (the map shows them), put
 them in order to make the playlist, go to the beach at night with Ishi, and
 switch songs while she comments on each one, until the sun comes up at 7 AM.
-**Waiting for:** the 7 real songs and Ishi's comment for each.
+**Waiting for:** the song audio files (optional).
 
-### Mission 005: Two Player Mode (planned)
-An arcade where the only way through is together. **Waiting for ideas.**
+### Mission 005: Two Player Mode ✅
+The **Player Two Arcade** on Ocean Drive. Five machines, all played together:
+a co-op door puzzle (Ishi reads the instructions, you switch between the two
+of them), a racer, air hockey (Ishi always wins), the claw machine (the white
+bunny) and a dance pad. Win all five, then give Ishi the bunny.
 
-### Mission 006: Dance Like Nobody's Watching (planned)
-Find the secret dance club. **Waiting for ideas.**
+### Mission 006: Dance Like Nobody's Watching ✅
+A hidden door in the alley next to Social Cafe. The keypad wants a date:
+**18122024**. Inside the secret club, teach Ishi the *saree ke fall sa* hook
+step (she fails, "aapse na ho paaye"), then dance to *Chunnari Chunnari* and
+finish with a dip. Put `public/songs/chunnari.mp3` in for the real song.
 
 ## Act 3: The Language Nobody Else Understands
 
@@ -62,23 +68,26 @@ take the **polaroid**. Show Ishi the finished scrapbook (B opens it any time).
 ### Mission 008: The Great Reversal ✅
 Ishi teaches her reversed language: a quiz where you pick the reversed version
 of each word (*thanda paani* → *panda thaani*, *remote* → *moteri*). Then bring
-her panda thaani from the fridge. **Waiting for:** more reversed words (4 of the
-6 questions are samples).
+her panda thaani from the fridge.
 
-### Mission 009: The Department of Telepathy (planned)
-Somewhere in Skyline Tower, a department manages your one shared brain cell.
-Inspired by finishing each other's sentences, 👉😎👈, the missing screws 🔩🪛,
-*Kuchupuchu*. When built, it ends by giving Jash **the post box key**.
-**Waiting for ideas.**
+### Mission 009: The Department of Telepathy ✅
+Floor 42 of Skyline Tower (the left elevator in the lobby). The very strict
+**Officer Sharma** runs three tests: read Ishi's signals (pouty face, hungry,
+👉😎👈...), find the five missing screws 🔩 (with a bad pun for each), and say
+*the word* (Kuchupuchu). Request for shared brain cell #0: approved. The prize
+is a huge box with one tiny key: **the post box key**.
 
 ## Final Mission 010: The Reason Behind It All ✅
 After the Department of Telepathy, Jash gets **a key**. It opens the post box on
 Ocean Drive: inside is a pen drive and a note. The note sends him to **Social
 Cafe**, the place of their first date. Up the stairs is the rooftop bar, the
 **Skyline Bar**, where Ishi is waiting in a black dress. They watch every
-memory, then the **video message** and the **letter** together, and the game
-ends with *HAPPY ANNIVERSARY*. After that, free roam.
-**Waiting for:** the letter text, the video, and whether to show both or one.
+memory, then the **letter** together (the video is switched off for now). A kiss
+on the cheek, fireworks, *HAPPY ANNIVERSARY*, and then a surprise: the friends
+are all on the rooftop (Mehek and Archit, Adarsh jumping, the poker table with
+Mardav, Karni, Ayush and Ankur, Nikhil and Suvarchala clapping, Aish with
+champagne). Free roam after that; talk to everyone.
+**Waiting for:** the letter text.
 
 ---
 
@@ -91,8 +100,8 @@ ends with *HAPPY ANNIVERSARY*. After that, free roam.
 | Social Cafe → rooftop Skyline Bar | 010 (the first date, and the ending) |
 | Chilly's | 003 |
 | Cassettes around the city, then the beach at night | 004 |
-| New arcade (east, past the road works) | 005 |
-| Alley → secret club | 006 |
+| Player Two Arcade (purple building) | 005 |
+| Alley next to Social Cafe → secret club | 006 |
 | Taxi stand → 5 trip places | 007 |
 | Apartment | 008 |
 | Skyline Tower lobby → Department of Telepathy | 009 |

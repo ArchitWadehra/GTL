@@ -26,7 +26,7 @@ art/             Pixel art drawn by code (no image files needed).
 6. StoryDirector moves on to the next mission that is `'ready'`, skipping
    `'planned'` ones. When none are left you free-roam.
    A mission's `reward.item` goes into the backpack when it completes
-   (Mission 009 will give the post box key this way).
+   (Mission 009 gives the post box key this way).
 
 ## Add a mission (step by step)
 

@@ -299,6 +299,125 @@ export const DIALOGUE = {
     { speaker: 'girlfriend', mood: 'happy', text: 'Now carry me home. My legs are asleep. All of me is asleep.' },
   ],
 
+  // ---------------- MISSION 005: TWO PLAYER MODE ----------------
+  m005_intro: [
+    { speaker: 'thought', text: 'An arcade. Player Two Arcade. She is literally calling herself player two.' },
+    { speaker: 'jash', mood: 'happy', text: 'LETSGOOO. I am going to destroy every high score in there.' },
+  ],
+  m005_arrive: [
+    { speaker: 'girlfriend', mood: 'happy', text: 'You came! Okay. Five machines. We play ALL of them.' },
+    { speaker: 'girlfriend', mood: 'smug', text: 'I will read the instructions. You will do the hard parts. Teamwork.' },
+    { speaker: 'jash', mood: 'smug', text: 'And air hockey?' },
+    { speaker: 'girlfriend', mood: 'smug', text: 'Air hockey is where I destroy you. Hihihihihi.' },
+  ],
+  m005_tips: [
+    [{ speaker: 'girlfriend', mood: 'neutral', text: 'I read the instructions for the door game: stand on a plate, the door with the same letter opens. Easy.' }],
+    [{ speaker: 'girlfriend', mood: 'happy', text: 'The claw machine has a WHITE BUNNY. I need it. I need it more than air.' }],
+    [{ speaker: 'girlfriend', mood: 'smug', text: 'Dance pad. Musical challenge. That is MY department.' }],
+    [{ speaker: 'girlfriend', mood: 'neutral', text: 'The racing game: just dodge stuff. I will be... somewhere behind you.' }],
+    [{ speaker: 'girlfriend', mood: 'smug', text: 'Air hockey. Whenever you are ready to lose.' }],
+  ],
+  m005_more: [{ speaker: 'girlfriend', mood: 'happy', text: 'Keep going! Every glowing machine. I believe in us.' }],
+  m005_done: [
+    { speaker: 'jash', mood: 'smug', text: 'Five games. All done. And for player two...' },
+    { speaker: 'thought', text: 'He hands over the white bunny.' },
+    { speaker: 'girlfriend', mood: 'love', text: 'MY BUNNY! You actually got it! Hihihihihi.', happy: 12 },
+    { speaker: 'girlfriend', mood: 'smug', text: 'Okay. You carried. I read the instructions. And I won air hockey. Fair.' },
+    { speaker: 'girlfriend', mood: 'love', text: 'It does take two, Kuchupuchu.' },
+  ],
+  arcade_game_door: [{ speaker: 'girlfriend', mood: 'neutral', text: '"It Takes Two Doors". I have the instructions. You have the legs. Go.' }],
+  arcade_game_hockey: [{ speaker: 'girlfriend', mood: 'smug', text: 'Air hockey. First to five. Say goodbye to your dignity.' }],
+  arcade_game_claw: [{ speaker: 'girlfriend', mood: 'love', text: 'The white bunny. Bottom row. Please please please.' }],
+  arcade_game_racer: [{ speaker: 'girlfriend', mood: 'happy', text: 'Racing! I am pink, you are blue. Do NOT leave me behind.' }],
+  arcade_game_dance: [{ speaker: 'girlfriend', mood: 'smug', text: 'Dance pad. Watch and learn, mister.' }],
+  arcade_played: [{ speaker: 'thought', text: 'Already beat this one. On to the next glowing machine.' }],
+
+  // ---------------- MISSION 006: DANCE LIKE NOBODY'S WATCHING ----------------
+  m006_intro: [
+    { speaker: 'thought', text: 'A secret club. Somewhere off Ocean Drive. In an alley, probably. Secret clubs love alleys.' },
+    { speaker: 'thought', text: 'That black cat by Social always looks like it knows something...' },
+  ],
+  m006_door: [
+    { speaker: 'thought', text: 'A door. In the alley. With a keypad and a tiny glowing slot.' },
+    { speaker: 'sign', text: 'A voice through the slot: "Password."' },
+    { speaker: 'jash', mood: 'nervous', text: 'Uh... please?' },
+    { speaker: 'sign', text: '"Eight digits. It is a date. The most important one."' },
+  ],
+  m006_door_open: [{ speaker: 'thought', text: 'The door is open. I can hear the bass from here.' }],
+  m006_arrive: [
+    { speaker: 'thought', text: 'Neon. Bass. A disco ball. And her. Green dress. Oh no. Oh YES.' },
+    { speaker: 'ishi_club', mood: 'smug', text: 'You found it! 18 12 2024. I knew you would remember THAT date.' },
+    { speaker: 'jash', mood: 'smug', text: 'I forget every date. Except yours.' },
+    { speaker: 'ishi_club', mood: 'love', text: 'Correct answer. Now. Dance floor.' },
+  ],
+  m006_teach_before: [
+    { speaker: 'ishi_club', mood: 'happy', text: 'Teach me the step. The saree ke fall sa one. I can do it this time.' },
+    { speaker: 'jash', mood: 'smug', text: 'Shoulder, shoulder, hand, then the little turn. Follow me.' },
+  ],
+  m006_teach_after: [
+    { speaker: 'thought', text: 'She did the shoulder. She did the hand. She turned the wrong way and walked into the DJ booth.' },
+    { speaker: 'jash', mood: 'smug', text: 'Aapse na ho paaye.' },
+    { speaker: 'ishi_club', mood: 'angry', text: 'HMPH. The floor was slippery.' },
+    { speaker: 'ishi_club', mood: 'smug', text: 'Forget hook steps. Freestyle. Chunnari Chunnari. Let us GO.' },
+  ],
+  m006_dance_before: [{ speaker: 'ishi_club', mood: 'love', text: 'Our song is next. Dance like a chhamiya, Jash.' }],
+  m006_dip: [
+    { speaker: 'thought', text: 'The last beat drops. He spins her out, pulls her back in... and dips her.' },
+    { speaker: 'ishi_club', mood: 'love', text: '...okay. That was smooth.' },
+    { speaker: 'jash', mood: 'love', text: 'I know.' },
+  ],
+  m006_after: [{ speaker: 'ishi_club', mood: 'love', text: 'Same time next week? Same club. Same dip.' }],
+
+  // ---------------- MISSION 009: THE DEPARTMENT OF TELEPATHY ----------------
+  m009_intro: [
+    { speaker: 'jash', mood: 'nervous', text: 'I did not apply for anything. I think. I forget things. Did I?' },
+    { speaker: 'thought', text: 'Skyline Tower. Floor 42. The elevator that is always "out of order".' },
+  ],
+  m009_ishi: [
+    [{ speaker: 'girlfriend', mood: 'nervous', text: 'Jash. This man has not blinked in ten minutes.' }],
+    [{ speaker: 'girlfriend', mood: 'smug', text: 'One brain cell. For both of us. Honestly? Accurate.' }],
+    [{ speaker: 'girlfriend', mood: 'happy', text: 'We are always thinking the same thing anyway. Watch. 👉😎👈' }],
+  ],
+  officer_intro: [
+    { speaker: 'officer', mood: 'neutral', text: 'Name.' },
+    { speaker: 'jash', mood: 'nervous', text: 'Jash. And Ishi. We got a text?' },
+    { speaker: 'officer', mood: 'neutral', text: 'Officer Sharma. Department of Telepathy. You applied for one (1) shared brain cell.' },
+    { speaker: 'officer', mood: 'smug', text: 'Records show you two already operate on a fraction of one. Each.' },
+    { speaker: 'officer', mood: 'neutral', text: 'Three tests. Signals. Screws. The Word. Do not waste my time.' },
+  ],
+  officer_test1: [{ speaker: 'officer', mood: 'neutral', text: 'Test one. She sends a signal. You react. Correctly. Begin.' }],
+  officer_test2: [
+    { speaker: 'officer', mood: 'neutral', text: 'Adequate. Test two.' },
+    { speaker: 'officer', mood: 'angry', text: 'Five screws are missing from this department. Somebody here has a screw loose. Find them.' },
+    { speaker: 'girlfriend', mood: 'smug', text: '🔩 He means you, Jash.' },
+  ],
+  officer_screws_wait: [{ speaker: 'officer', mood: 'neutral', text: 'Screws. Five. I am counting.' }],
+  officer_test3: [
+    { speaker: 'officer', mood: 'neutral', text: 'Five screws. Recovered. Test three. Final.' },
+    { speaker: 'officer', mood: 'neutral', text: 'One word. You say it together.' },
+  ],
+  officer_approved: [
+    { speaker: 'officer', mood: 'neutral', text: '...' },
+    { speaker: 'thought', text: 'He picks up a very large stamp.' },
+    { speaker: 'system', text: 'REQUEST FOR SHARED BRAIN CELL #0: APPROVED.' },
+    { speaker: 'system', text: 'Reason: the fraction of brain cells these two have only combine to one, and we are short on resources.' },
+    { speaker: 'officer', mood: 'smug', text: 'Congratulations. Your brain cell. Please sign here.' },
+    { speaker: 'thought', text: 'Two men wheel in a HUGE box with a ribbon on it.' },
+    { speaker: 'jash', mood: 'happy', text: 'WOOOOOOH. Is the brain cell in there? It must be massive.' },
+    { speaker: 'thought', text: 'He opens it. Inside: packing peanuts. More packing peanuts. And one tiny key.' },
+    { speaker: 'jash', mood: 'nervous', text: '...A key? For what?' },
+    { speaker: 'officer', mood: 'neutral', text: 'Not my department.' },
+    { speaker: 'girlfriend', mood: 'smug', text: 'Hihihihihi. You will figure it out. One brain cell, remember.' },
+  ],
+  officer_after: [{ speaker: 'officer', mood: 'neutral', text: 'You are approved. Please leave. I have other couples.' }],
+  screw_lines: [
+    [{ speaker: 'jash', mood: 'smug', text: 'Found one. I would tell you a joke about screws, but it is not very riveting.' }, { speaker: 'girlfriend', mood: 'neutral', text: '🔩' }],
+    [{ speaker: 'jash', mood: 'smug', text: 'Another one. This office really needs to get screwed together.' }, { speaker: 'girlfriend', mood: 'angry', text: '🔩🔩' }],
+    [{ speaker: 'jash', mood: 'happy', text: 'Screw number three. I am on a ROLL. A drill roll.' }, { speaker: 'girlfriend', mood: 'smug', text: 'That does not even make sense. 🔩' }],
+    [{ speaker: 'jash', mood: 'smug', text: 'Four. Honestly, I nailed it.' }, { speaker: 'girlfriend', mood: 'angry', text: 'Wrong hardware. 🔩🔩🔩' }],
+    [{ speaker: 'jash', mood: 'happy', text: 'Five! The last screw. It was in my pocket the whole time.' }, { speaker: 'girlfriend', mood: 'love', text: 'Of course it was. 🔩 Kuchupuchu.' }],
+  ],
+
   // ---------------- MISSION 007: THE GREAT GETAWAY ----------------
   m007_intro: [
     { speaker: 'girlfriend', mood: 'neutral', text: 'Jash. Do you know where all our trip stuff is?' },
@@ -475,8 +594,8 @@ export const DIALOGUE = {
     { speaker: 'thought', text: "Smells amazing. I'll come back when I'm on a food mission." },
   ],
   locked_karaoke: [
-    { speaker: 'thought', text: 'Through the door you hear someone absolutely destroying a power ballad.' },
-    { speaker: 'thought', text: 'Not tonight. (Coming in a future mission.)' },
+    { speaker: 'sign', text: 'PLAYER TWO ARCADE - "Single players: please come back with a friend."' },
+    { speaker: 'thought', text: 'I need my player two. (Opens in a future mission.)' },
   ],
   locked_tower: [
     { speaker: 'sign', text: 'SKYLINE TOWER - ROOFTOP ACCESS: RESERVED.' },

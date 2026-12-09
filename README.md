@@ -118,7 +118,8 @@ src/
     Cutscene.js       plays a list of story steps (dialogue, phone, camera...)
     AudioManager.js   synthesised music + sound effects
     EventBus.js       how parts of the game talk to each other
-  minigames/          rhythm game + quiz game
+  minigames/          rhythm, quiz, claw machine, air hockey, racer, co-op door
+                      puzzle, keypad, read-the-signal
   entities/           Player, NPC, Car
   art/                pixel-art generators (characters, buildings, props, tiles, memories)
   ui/                 dialogue box, phone, tracker, polaroids, story overlays
@@ -136,14 +137,12 @@ public/               your own photos (memories/) and video (finale/)
 | 002 Operation: Clean Sweep | ✅ playable |
 | 003 The Great Food Heist | ✅ playable |
 | 004 Till 7 AM | ✅ playable |
-| 005 Two Player Mode (arcade) | planned: waiting for ideas |
-| 006 Dance Like Nobody's Watching | planned: waiting for ideas |
+| 005 Two Player Mode (arcade) | ✅ playable |
+| 006 Dance Like Nobody's Watching | ✅ playable |
 | 007 The Great Getaway | ✅ playable |
 | 008 The Great Reversal | ✅ playable |
-| 009 The Department of Telepathy | planned: waiting for ideas |
+| 009 The Department of Telepathy | ✅ playable |
 | 010 The Reason Behind It All (finale) | ✅ playable |
 
-Planned missions are skipped for now: after 004 the game goes to 007, and after
-008 to the finale (Mission 010 hands you the post box key that 009 will give
-later). A mission is switched on by filling in its objectives in
-`src/data/missions.js` and setting `status: 'ready'`.
+All 10 missions are playable. A mission marked `status: 'planned'` in
+`src/data/missions.js` would be skipped; none are right now.

@@ -6,8 +6,23 @@ import { drawPanel, text, makeButton, menuNavigation, fillNames } from '../ui/wi
 import { GAME_WIDTH as W, GAME_HEIGHT as H } from '../config.js';
 import RhythmGame from './RhythmGame.js';
 import QuizGame from './QuizGame.js';
+import ClawGame from './ClawGame.js';
+import AirHockeyGame from './AirHockeyGame.js';
+import RacerGame from './RacerGame.js';
+import CoopPuzzleGame from './CoopPuzzleGame.js';
+import KeypadGame from './KeypadGame.js';
+import SignalGame from './SignalGame.js';
 
-const TYPES = { rhythm: RhythmGame, quiz: QuizGame };
+const TYPES = {
+  rhythm: RhythmGame,
+  quiz: QuizGame,
+  claw: ClawGame,
+  airhockey: AirHockeyGame,
+  racer: RacerGame,
+  coop: CoopPuzzleGame,
+  keypad: KeypadGame,
+  signals: SignalGame,
+};
 
 // Runs any mini-game from data/minigames.js on top of the paused world:
 //   intro card -> play -> result (retry / continue)
@@ -102,7 +117,7 @@ export default class MinigameScene extends Phaser.Scene {
     L.add(this.add.rectangle(0, 0, W, H, 0x120b1c, 0.6).setOrigin(0));
     const g = this.add.graphics();
     drawPanel(g, W / 2 - 260, 140, 520, 260, { border: won ? 0x7cf2a5 : 0xff7eb6 });
-    const head = text(this, W / 2, 190, won ? 'NAILED IT!' : 'SO CLOSE...', 32, won ? '#7cf2a5' : '#ff7eb6').setOrigin(0.5);
+    const head = text(this, W / 2, 190, stats.headline || (won ? 'NAILED IT!' : 'SO CLOSE...'), 32, won ? '#7cf2a5' : '#ff7eb6').setOrigin(0.5);
     head.setStroke('#1a1020', 8);
     const line = text(this, W / 2, 240, stats.summary || '', 8, '#fff4ea', { align: 'center', lineSpacing: 10 }).setOrigin(0.5, 0);
     L.add([g, head, line]);
@@ -125,9 +140,10 @@ export default class MinigameScene extends Phaser.Scene {
     this.closing = true;
     if (this.nav) this.nav.destroy();
     if (this.game_) this.game_.stop();
-    if (won) EventBus.emit('minigame:complete', this.id, this.result ? this.result.stats : {});
+    const stats = this.result ? this.result.stats : {};
+    if (won) EventBus.emit('minigame:complete', this.id, { ...stats, tag: this.def.tag });
     const cb = this.onDone;
     this.scene.stop();
-    if (cb) cb(won);
+    if (cb) cb(won, stats);
   }
 }
