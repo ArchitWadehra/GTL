@@ -37,6 +37,18 @@ export function text(scene, x, y, str, size = 16, color = '#fff4ea', extra = {})
   });
 }
 
+// Shrink a text until it fits `maxW` pixels wide (so nothing spills out of its box).
+export function fitText(t, maxW, sizes = [16, 12, 10, 8, 7, 6]) {
+  const start = parseInt(t.style.fontSize, 10) || 16;
+  for (const sz of sizes) {
+    if (sz > start) continue;
+    t.setFontSize(sz);
+    t.setLineSpacing(Math.round(sz * 0.6));
+    if (t.width <= maxW) break;
+  }
+  return t;
+}
+
 // A clickable / keyboard-selectable menu button.
 export function makeButton(scene, x, y, label, onClick, { width = 280, size = 16 } = {}) {
   const c = scene.add.container(x, y);

@@ -22,7 +22,7 @@ export default class LocationScene extends InteriorScene {
         this.addInteractable({
           x: tp ? tp.x : () => npc.x,
           y: tp ? tp.y : () => npc.y - 4,
-          promptY: () => npc.y - 32,
+          promptY: () => npc.y - 40,
           label: `Talk to ${npc.name}`,
           // a mission script can take over the conversation (scene.onTalk)
           action: () => this.runTalkHook(n.id) || this.talkTo(npc, n.talk),

@@ -12,13 +12,16 @@ export const CHARACTERS = {
       skin: '#a8714a',       // light chocolate brown
       hair: '#1c1418',
       hairStyle: 'wavy',     // slightly wavy
-      beard: true,
+      beard: true,           // trimmed
       mustache: true,
-      shirt: '#5f8fc9',      // casual shirt
-      collar: '#e8eef8',
-      pants: '#e3d3b4',      // casual pants
-      shoes: '#5a3a28',
-      watch: '#e8c35a',      // wrist watch
+      shirt: '#e6dccb',      // plain linen shirt, neutral
+      collar: '#f4eee2',
+      buttons: true,
+      pants: '#4a4a55',      // Korean-style wide pants
+      widePants: true,
+      shoes: '#f2efe8',
+      watch: '#e8c35a',      // wristwatch
+      bracelet: '#8a5a3a',   // brown beaded bracelet
     },
   },
   girlfriend: {
@@ -27,15 +30,19 @@ export const CHARACTERS = {
     look: {
       skin: '#f3cfae',       // light skin
       hair: '#3a2220',
-      hairStyle: 'shoulder', // shoulder-length, wavy
-      dress: '#9b5de5',      // casual purple sundress
+      hairStyle: 'shoulder', // shoulder-length, wavy, open
+      dress: '#9b5de5',      // purple sundress
       shirtPattern: '#c9a6f5',
       sleeveless: true,
-      shoes: '#fff4ea',
+      shoes: '#fff4ea',      // flowery boxed heels
+      shoeDot: '#ff7eb6',
+      heels: true,
+      earrings: '#ffe07a',   // two piercings on each lobe
+      lashes: true,
       blush: true,
     },
   },
-  // Ishi at the rooftop bar (the finale): long black cocktail slip dress
+  // Ishi at the rooftop bar (the finale): black satin cocktail dress, spaghetti straps
   ishi_rooftop: {
     name: 'Ishi',
     blip: 'blipGirl',
@@ -43,11 +50,33 @@ export const CHARACTERS = {
       skin: '#f3cfae',
       hair: '#3a2220',
       hairStyle: 'shoulder',
-      dress: '#17121d',
-      longDress: true,
+      dress: '#1d1724',
+      sheen: true,
       sleeveless: true,
-      necklace: '#ff5fa2',
-      shoes: '#17121d',
+      shoes: '#1d1724',
+      heels: true,
+      earrings: '#ffe07a',
+      lashes: true,
+      lips: '#c0405a',
+      blush: true,
+    },
+  },
+  // Ishi at the secret dance club: green mini halter dress
+  ishi_club: {
+    name: 'Ishi',
+    blip: 'blipGirl',
+    look: {
+      skin: '#f3cfae',
+      hair: '#3a2220',
+      hairStyle: 'shoulder',
+      dress: '#3fbf6a',
+      mini: true,
+      halter: true,
+      sleeveless: true,
+      shoes: '#f2efe8',
+      heels: true,
+      earrings: '#ffe07a',
+      lashes: true,
       blush: true,
     },
   },
@@ -84,6 +113,19 @@ export const CHARACTERS = {
     blip: 'blipGirl',
     look: { skin: '#c98e6a', hair: '#2a1a2a', hairStyle: 'bun', dress: '#2a3a6a', shirtPattern: '#ffe07a', shoes: '#1a1a2a' },
   },
+  // ---- friends at the rooftop party (after the finale) ----
+  mehek: { name: 'Mehek', blip: 'blipGirl', look: { skin: '#e8b892', hair: '#2a1a18', hairStyle: 'long', dress: '#ff7eb6', sleeveless: true, shoes: '#fff4ea', heels: true, lashes: true, blush: true } },
+  archit: { name: 'Archit', blip: 'blip', look: { skin: '#c99068', hair: '#1a1214', hairStyle: 'short', beard: true, shirt: '#2a3a5a', collar: '#3a4a6a', pants: '#2a2a32', shoes: '#f2efe8' } },
+  adarsh: { name: 'Adarsh', blip: 'blip', look: { skin: '#b07850', hair: '#1a1214', hairStyle: 'wavy', shirt: '#ffb347', pants: '#3a4a6a', shoes: '#ffffff' } },
+  mardav: { name: 'Mardav', blip: 'blipLow', look: { skin: '#c48a60', hair: '#201414', hairStyle: 'short', mustache: true, shirt: '#5a7a5a', pants: '#3a3448', shoes: '#2a2230' } },
+  karni: { name: 'Karni', blip: 'blip', look: { skin: '#b98258', hair: '#141010', hairStyle: 'wavy', beard: true, sunglasses: true, shirt: '#161420', collar: '#2a2838', pants: '#2a2a32', shoes: '#1a1a22' } },
+  ayush: { name: 'Ayush', blip: 'blip', look: { skin: '#c99068', hair: '#1a1214', hairStyle: 'short', shirt: '#7a4a8a', pants: '#3a3448', shoes: '#2a2230' } },
+  ankur: { name: 'Ankur', blip: 'blip', look: { skin: '#a87048', hair: '#141010', hairStyle: 'short', glasses: '#2a2a3a', shirt: '#3a6a8a', pants: '#4a4a55', shoes: '#2a2230' } },
+  nikhil: { name: 'Nikhil', blip: 'blip', look: { skin: '#bd8560', hair: '#1a1214', hairStyle: 'wavy', beard: true, shirt: '#8a2a3a', pants: '#2a2a32', shoes: '#f2efe8' } },
+  suvarchala: { name: 'Suvarchala', blip: 'blipGirl', look: { skin: '#c48c66', hair: '#1a1214', hairStyle: 'long', dress: '#5ce1e6', sleeveless: true, shoes: '#fff4ea', heels: true, earrings: '#ffe07a', lashes: true } },
+  aish: { name: 'Aish', blip: 'blipGirl', look: { skin: '#eac0a0', hair: '#3a2220', hairStyle: 'shoulder', dress: '#e8c35a', sheen: true, sleeveless: true, shoes: '#1d1724', heels: true, lashes: true, blush: true } },
+  // ---- the Department of Telepathy ----
+  officer: { name: 'Officer Sharma', blip: 'blipLow', look: { skin: '#b98258', hair: '#3a3a42', hairStyle: 'short', mustache: true, glasses: '#1a1a22', shirt: '#c8b88a', collar: '#e8dcb0', buttons: true, pocket: true, pants: '#5a4a32', shoes: '#2a1a12' } },
   // ---- people walking around the city ----
   tourist: {
     name: 'Tourist',

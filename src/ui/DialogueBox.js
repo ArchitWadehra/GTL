@@ -5,7 +5,7 @@ import { MOODS } from '../art/characters.js';
 import GameState from '../systems/GameState.js';
 import AudioManager from '../systems/AudioManager.js';
 import EventBus from '../systems/EventBus.js';
-import { drawPanel, text, fillNames } from './widgets.js';
+import { drawPanel, text, fillNames, fitText } from './widgets.js';
 import { GAME_WIDTH } from '../config.js';
 
 const BOX = { x: 20, y: 384, w: 920, h: 140 };
@@ -106,6 +106,12 @@ export default class DialogueBox {
     this.fullText = fillNames(thought ? `(${line.text})` : line.text);
     this.body.setPosition(textX, BOX.y + 24).setColor(color);
     this.body.setWordWrapWidth(BOX.x + BOX.w - textX - 40);
+    // long lines: smaller text so everything stays inside the box
+    for (const sz of [16, 12, 10, 8]) {
+      this.body.setFontSize(sz).setLineSpacing(Math.round(sz * 0.6));
+      this.body.setText(this.fullText);
+      if (this.body.height <= BOX.h - 40) break;
+    }
     this.body.setText('');
     this.typed = 0;
     this.typing = true;
@@ -168,6 +174,7 @@ export default class DialogueBox {
     this.choiceTexts.forEach((t, i) => {
       const sel = i === this.choiceIndex;
       t.setText(`${sel ? '>' : ' '} ${fillNames(this.line.choices[i].text)}`);
+      fitText(t, 420 - 44, [16, 12, 10, 8]);
       t.setColor(sel ? '#ffe07a' : '#c8b4f0');
     });
   }

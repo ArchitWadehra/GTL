@@ -92,7 +92,7 @@ export default class CityScene extends BaseWorldScene {
       this.addInteractable({
         x: () => npc.x,
         y: () => npc.y - 4,
-        promptY: () => npc.y - 32,
+        promptY: () => npc.y - 40,
         label: `Talk to ${npc.name}`,
         action: () => this.bark(npc),
       });

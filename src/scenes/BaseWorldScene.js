@@ -14,6 +14,9 @@ import { fillNames } from '../ui/widgets.js';
 
 // Shared behaviour for every explorable location (city, apartment, shop...).
 // Sub-classes build their map in buildWorld() and can override hooks.
+// soft shadows drawn under these props (value = shadow size)
+const TREE_SHADOWS = { palm: 0.9, blossom_tree: 1.1, leafy_tree: 1, potted_palm: 0.4, flower_bed: 0.9, hedge: 0.7 };
+
 export default class BaseWorldScene extends Phaser.Scene {
   constructor(key, { music = 'city', locationName = '', units = 'px' } = {}) {
     super(key);
@@ -157,6 +160,8 @@ export default class BaseWorldScene extends Phaser.Scene {
 
   // Adds a decoration. x/y = feet position in pixels.
   addProp(p) {
+    if (TREE_SHADOWS[p.type]) this.add.image(p.x, p.y, 'tree_shadow').setOrigin(0.5, 0.6).setScale(TREE_SHADOWS[p.type]).setDepth(-5);
+    if (p.type === 'blossom_tree') this.add.image(p.x, p.y + 2, 'petals').setOrigin(0.5, 0.5).setDepth(-6);
     const img = this.add.image(p.x, p.y, p.type).setOrigin(0.5, 1);
     if (p.floor) img.setDepth(-10);
     else if (p.wall) img.setDepth(1);

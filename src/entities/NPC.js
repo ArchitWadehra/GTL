@@ -13,7 +13,7 @@ export default class NPC extends Phaser.Physics.Arcade.Sprite {
     this.name = this.def ? this.def.name : id;
     this.setOrigin(0.5, 1);
     this.body.setSize(10, 6);
-    this.body.setOffset(3, 18);
+    this.body.setOffset(5, 26);
     this.body.setImmovable(true);
     this.facing = facing;
     this.wander = wander;
@@ -52,7 +52,7 @@ export default class NPC extends Phaser.Physics.Arcade.Sprite {
       this.emote = null;
     }
     if (!key) return;
-    this.emote = this.scene.add.image(this.x + 6, this.y - 26, key).setOrigin(0.5, 1);
+    this.emote = this.scene.add.image(this.x + 6, this.y - 34, key).setOrigin(0.5, 1);
     this.scene.tweens.add({ targets: this.emote, y: '-=2', duration: 500, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
   }
 

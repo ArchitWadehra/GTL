@@ -2,7 +2,9 @@ import GameState from '../systems/GameState.js';
 import MissionManager from '../systems/MissionManager.js';
 import { MISSIONS } from '../data/missions.js';
 import { actOf } from '../data/story.js';
-import { drawPanel, text, fillNames } from './widgets.js';
+import { drawPanel, text, fillNames, fitText } from './widgets.js';
+
+const TRACKER_W = 380;
 
 // Top-left panel listing the current mission's objectives.
 export default class MissionTracker {
@@ -21,6 +23,7 @@ export default class MissionTracker {
   }
 
   add(obj) {
+    if (obj.type === 'Text' && obj.originX === 0) fitText(obj, TRACKER_W - obj.x - (obj.y < 30 ? 52 : 14));
     this.items.push(obj);
     this.c.add(obj);
     return obj;

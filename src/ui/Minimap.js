@@ -69,7 +69,7 @@ export default class Minimap {
 
   update(world, objective) {
     const pos = playerTilePos(world);
-    if (!pos) {
+    if (!pos || pos.inside) { // hidden inside buildings
       this.c.setVisible(false);
       return;
     }

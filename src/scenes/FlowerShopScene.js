@@ -22,7 +22,7 @@ export default class FlowerShopScene extends InteriorScene {
     this.addInteractable({
       x: s.talkPoint.x,
       y: s.talkPoint.y,
-      promptY: s.y - 30,
+      promptY: s.y - 38,
       label: 'Talk to {shop}'.replace('{shop}', this.shopkeeper.name),
       action: () => this.talkShopkeeper(),
     });
@@ -106,7 +106,7 @@ export default class FlowerShopScene extends InteriorScene {
     this.bouquetGlow.setVisible(false);
     this.sparkle(this.player.x, this.player.y - 20);
     // little "item get" pose: bouquet floats above Jash's head
-    const held = this.add.image(this.player.x, this.player.y - 26, ITEMS[id].icon).setOrigin(0.5, 1).setDepth(6000);
+    const held = this.add.image(this.player.x, this.player.y - 34, ITEMS[id].icon).setOrigin(0.5, 1).setDepth(6000);
     this.tweens.add({ targets: held, y: held.y - 8, duration: 500, ease: 'Back.out' });
     this.tweens.add({ targets: held, alpha: 0, delay: 1200, duration: 300, onComplete: () => held.destroy() });
     EventBus.emit('ui:toast', `GOT: ${ITEMS[id].name.toUpperCase()}`, ITEMS[id].icon);

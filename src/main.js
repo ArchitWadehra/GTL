@@ -30,6 +30,7 @@ import { LOCATIONS } from './data/locations.js';
 import GameState from './systems/GameState.js';
 import MissionManager from './systems/MissionManager.js';
 import EventBus from './systems/EventBus.js';
+import Gamepad from './systems/Gamepad.js';
 
 const config = {
   type: Phaser.AUTO,
@@ -90,6 +91,7 @@ async function start() {
   }
   document.getElementById('loading')?.remove();
   const game = new Phaser.Game(config);
+  Gamepad.start();
   // handy for debugging in the browser console (and for automated tests)
   window.__GTL = { game, GameState, MissionManager, EventBus };
 }

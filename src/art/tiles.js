@@ -5,41 +5,61 @@ const T = 16;
 
 // Each painter draws one 16x16 tile at (x, y).
 const PAINTERS = {
-  // grass
+  // grass: two-tone base, blade tufts, little flower clumps
   G(ctx, x, y, r) {
-    rect(ctx, x, y, T, T, '#5fae6b');
-    for (let i = 0; i < 10; i++) px(ctx, x + Math.floor(r() * T), y + Math.floor(r() * T), r() < 0.5 ? '#72c27d' : '#4f9a5c');
-    if (r() < 0.25) {
-      const fx = x + 2 + Math.floor(r() * 12);
-      const fy = y + 2 + Math.floor(r() * 12);
-      px(ctx, fx, fy, r() < 0.5 ? '#ff9ccb' : '#fff4b0');
+    rect(ctx, x, y, T, T, '#5aa866');
+    for (let i = 0; i < 6; i++) ellipse(ctx, x + Math.floor(r() * T), y + Math.floor(r() * T), 2 + Math.floor(r() * 2), 1, r() < 0.5 ? '#63b46f' : '#529d5e');
+    for (let i = 0; i < 7; i++) {
+      const bx = x + Math.floor(r() * 15);
+      const by = y + 2 + Math.floor(r() * 13);
+      px(ctx, bx, by, '#3f8a4f');
+      px(ctx, bx, by - 1, '#7cc985');
+      if (r() < 0.5) px(ctx, bx + 1, by - 1, '#4f9a5c');
+    }
+    if (r() < 0.35) {
+      const fx = x + 3 + Math.floor(r() * 10);
+      const fy = y + 3 + Math.floor(r() * 10);
+      const col = ['#ff9ccb', '#fff4b0', '#ffffff', '#c9a6f5', '#ffb36b'][Math.floor(r() * 5)];
+      [[0, 0], [2, 1], [1, 2], [-1, 2]].forEach(([dx, dy]) => { px(ctx, fx + dx, fy + dy, col); px(ctx, fx + dx, fy + dy + 1, '#3f8a4f'); });
+      px(ctx, fx + 1, fy + 1, '#ffe07a');
     }
   },
-  // sidewalk (pastel tiles)
+  // sidewalk: pastel pavers with a little colour variation, highlights and seams
   S(ctx, x, y, r) {
-    rect(ctx, x, y, T, T, '#f3d6cb');
-    rect(ctx, x, y + 7, T, 1, '#dcb7ab');
-    rect(ctx, x + 7, y, 1, 7, '#dcb7ab');
-    rect(ctx, x + 15, y + 8, 1, 8, '#dcb7ab');
-    rect(ctx, x, y, T, 1, '#f9e4dc');
-    for (let i = 0; i < 3; i++) px(ctx, x + Math.floor(r() * T), y + Math.floor(r() * T), '#e6c4b8');
+    const base = ['#f3d6cb', '#f1d1c5', '#f5dbd0', '#efcdc1'][Math.floor(r() * 4)];
+    rect(ctx, x, y, T, T, '#d9b4a7');
+    const off = ((y / T) % 2) * 4;
+    [[0, 0, 8], [8, 0, 8], [0, 8, 8], [8, 8, 8]].forEach(([dx, dy, w], i) => {
+      const sx = x + ((dx + (dy ? off : 0)) % 16);
+      const c = i % 2 ? base : shade(base, -0.03);
+      rect(ctx, sx, y + dy, Math.min(w - 1, x + T - sx), 7, c);
+      if (sx + w - 1 > x + T) rect(ctx, x, y + dy, sx + w - 1 - x - T, 7, c);
+      rect(ctx, sx, y + dy, Math.min(w - 1, x + T - sx), 1, shade(base, 0.25));
+    });
+    if (r() < 0.12) { px(ctx, x + 3 + Math.floor(r() * 10), y + 7, '#7cb070'); px(ctx, x + 4 + Math.floor(r() * 9), y + 15, '#8cc080'); } // moss in seams
+    if (r() < 0.06) { px(ctx, x + 5, y + 3, '#c9a598'); px(ctx, x + 6, y + 4, '#c9a598'); px(ctx, x + 7, y + 4, '#c9a598'); } // crack
   },
   // sidewalk with curb along the bottom
   C(ctx, x, y, r) {
     PAINTERS.S(ctx, x, y, r);
     rect(ctx, x, y + 12, T, 2, '#fff4ea');
-    rect(ctx, x, y + 14, T, 2, '#b89a90');
+    rect(ctx, x, y + 12, T, 1, '#ffffff');
+    rect(ctx, x, y + 14, T, 2, '#a8887e');
+    rect(ctx, x, y + 15, T, 1, '#8a6e66');
   },
   // sidewalk with curb along the top
   K(ctx, x, y, r) {
     PAINTERS.S(ctx, x, y, r);
-    rect(ctx, x, y, T, 2, '#5a5468');
+    rect(ctx, x, y, T, 2, '#4a4458');
     rect(ctx, x, y + 2, T, 2, '#fff4ea');
+    rect(ctx, x, y + 4, T, 1, '#e2c2b6');
   },
-  // road
+  // road: asphalt grain, darker patches, tiny glints
   R(ctx, x, y, r) {
     rect(ctx, x, y, T, T, '#4d4660');
-    for (let i = 0; i < 7; i++) px(ctx, x + Math.floor(r() * T), y + Math.floor(r() * T), r() < 0.5 ? '#585070' : '#433c55');
+    if (r() < 0.2) ellipse(ctx, x + 4 + Math.floor(r() * 8), y + 4 + Math.floor(r() * 8), 3 + Math.floor(r() * 3), 2, '#48415a');
+    for (let i = 0; i < 12; i++) px(ctx, x + Math.floor(r() * T), y + Math.floor(r() * T), r() < 0.5 ? '#585070' : '#433c55');
+    if (r() < 0.3) px(ctx, x + Math.floor(r() * T), y + Math.floor(r() * T), '#6e6688');
   },
   // road with dashed centre line on top edge
   D(ctx, x, y, r) {
@@ -63,15 +83,19 @@ const PAINTERS = {
     rect(ctx, x + 1, y + 2, 3, 12, '#f4efe8');
     rect(ctx, x + 9, y + 2, 3, 12, '#f4efe8');
   },
-  // alley cobblestones
+  // alley cobblestones with moss between the stones
   A(ctx, x, y, r) {
-    rect(ctx, x, y, T, T, '#8a7d96');
+    rect(ctx, x, y, T, T, '#6e6280');
     for (let j = 0; j < 4; j++) {
-      for (let i = 0; i < 2; i++) {
-        const ox = x + i * 8 + (j % 2) * 4;
-        rect(ctx, ox, y + j * 4, 7, 3, r() < 0.5 ? '#978aa3' : '#9d90aa');
+      for (let i = 0; i < 3; i++) {
+        const ox = x + i * 6 + (j % 2) * 3 - 3;
+        const c = ['#978aa3', '#8f829c', '#a094ac'][Math.floor(r() * 3)];
+        const x0 = Math.max(x, ox);
+        const w = Math.min(ox + 5, x + T) - x0;
+        if (w > 0) { rect(ctx, x0, y + j * 4, w, 3, c); rect(ctx, x0, y + j * 4, w, 1, shade(c, 0.15)); }
       }
     }
+    if (r() < 0.3) px(ctx, x + Math.floor(r() * T), y + 3 + 4 * Math.floor(r() * 3), '#6aa070');
   },
   // plaza tiles
   P(ctx, x, y, r) {
@@ -80,14 +104,16 @@ const PAINTERS = {
     rect(ctx, x, y, 1, T, '#e4c9a8');
     if (((x + y) / T) % 2 === 0) rect(ctx, x + 6, y + 6, 4, 4, '#9fe6f0');
   },
-  // sand
+  // sand: wind ripples, shells, pebbles
   Y(ctx, x, y, r) {
     rect(ctx, x, y, T, T, '#f6dca4');
-    for (let i = 0; i < 8; i++) px(ctx, x + Math.floor(r() * T), y + Math.floor(r() * T), r() < 0.5 ? '#ecd096' : '#fde9bd');
-    if (r() < 0.06) {
-      px(ctx, x + 5, y + 7, '#ffb3c6');
-      px(ctx, x + 6, y + 7, '#ffd1dc');
+    for (let j = 0; j < 3; j++) {
+      const ry = y + 3 + j * 5 + Math.floor(r() * 2);
+      for (let i = 0; i < T; i++) if (Math.sin((x + i) / 2.6 + j) > 0.2) px(ctx, x + i, ry + Math.round(Math.sin((x + i) / 4)), '#ebcd8f');
     }
+    for (let i = 0; i < 5; i++) px(ctx, x + Math.floor(r() * T), y + Math.floor(r() * T), r() < 0.5 ? '#fde9bd' : '#e2c286');
+    if (r() < 0.07) { px(ctx, x + 5, y + 7, '#ffb3c6'); px(ctx, x + 6, y + 7, '#ffd1dc'); px(ctx, x + 5, y + 6, '#fff0f4'); }
+    if (r() < 0.05) { px(ctx, x + 10, y + 11, '#b8a080'); px(ctx, x + 11, y + 11, '#a08868'); }
   },
   // wet sand + foam line (shoreline)
   F(ctx, x, y, r) {
@@ -102,12 +128,17 @@ const PAINTERS = {
   W(ctx, x, y, r) {
     rect(ctx, x, y, T, T, '#3aa6c4');
   },
-  // boardwalk
+  // boardwalk: planks with grain and nails
   B(ctx, x, y, r) {
     rect(ctx, x, y, T, T, '#c4925e');
-    for (let j = 0; j < 4; j++) rect(ctx, x, y + j * 4 + 3, T, 1, '#9c6a3e');
-    if (r() < 0.5) px(ctx, x + 3, y + 1, '#7a5238');
-    if (r() < 0.5) px(ctx, x + 12, y + 9, '#7a5238');
+    for (let j = 0; j < 4; j++) {
+      const c = ['#c4925e', '#bc8a56', '#cc9a66'][Math.floor(r() * 3)];
+      rect(ctx, x, y + j * 4, T, 3, c);
+      rect(ctx, x, y + j * 4 + 3, T, 1, '#8a5a32');
+      rect(ctx, x + 1 + Math.floor(r() * 8), y + j * 4 + 1, 4 + Math.floor(r() * 4), 1, shade(c, -0.08));
+      px(ctx, x + 2, y + j * 4 + 1, '#6a4a2a');
+      px(ctx, x + 13, y + j * 4 + 1, '#6a4a2a');
+    }
   },
   // ----- interiors -----
   w(ctx, x, y, r) {
@@ -325,6 +356,23 @@ export function paintGround(scene, key, grid, { seed = 1, horizon = 64, sunX = 0
       }
       const painter = PAINTERS[ch] || PAINTERS['.'];
       painter(ctx, tx * T, ty * T, r);
+    }
+  }
+  // grass edges: blades spill over onto the next tile, with a soft shadow
+  const er = seeded(seed + 5);
+  for (let ty = 0; ty < rows; ty++) {
+    for (let tx = 0; tx < cols; tx++) {
+      if (grid[ty][tx] !== 'G') continue;
+      const x = tx * T;
+      const y = ty * T;
+      if (ty + 1 < rows && grid[ty + 1][tx] !== 'G' && grid[ty + 1][tx] !== 'X') {
+        rect(ctx, x, y + T, T, 1, 'rgba(40,60,40,0.35)');
+        for (let i = 0; i < T; i += 2) if (er() < 0.6) { px(ctx, x + i, y + T, '#4f9a5c'); if (er() < 0.4) px(ctx, x + i, y + T + 1, '#3f8a4f'); }
+      }
+      if (ty > 0 && grid[ty - 1][tx] !== 'G' && grid[ty - 1][tx] !== 'X') {
+        rect(ctx, x, y, T, 1, '#7cc985');
+        for (let i = 1; i < T; i += 2) if (er() < 0.6) px(ctx, x + i, y - 1, '#63b46f');
+      }
     }
   }
   addTexture(scene, key, c);

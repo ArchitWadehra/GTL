@@ -1,3 +1,4 @@
+import Gamepad from '../systems/Gamepad.js';
 import Phaser from 'phaser';
 import EventBus from '../systems/EventBus.js';
 import GameState from '../systems/GameState.js';
@@ -9,7 +10,7 @@ import MissionTracker from '../ui/MissionTracker.js';
 import StoryOverlays from '../ui/StoryOverlays.js';
 import Minimap from '../ui/Minimap.js';
 import MissionManager from '../systems/MissionManager.js';
-import { drawPanel, text } from '../ui/widgets.js';
+import { drawPanel, text, fitText } from '../ui/widgets.js';
 import { GAME_WIDTH, GAME_HEIGHT } from '../config.js';
 
 // Heads-up display that sits on top of whichever world scene is running.
@@ -57,6 +58,15 @@ export default class UIScene extends Phaser.Scene {
     on('ui:toast', (msg, icon) => this.toast(msg, icon));
     on('happiness:change', (v, d) => this.refreshHappiness(d));
 
+    on('gamepad:changed', () => this.refreshHints());
+    // H (or L1 on a controller): hide / show the mission list
+    this.trackerHidden = localStorage.getItem('gtl-hide-tracker') === '1';
+    this.input.keyboard.on('keydown-H', () => {
+      this.trackerHidden = !this.trackerHidden;
+      localStorage.setItem('gtl-hide-tracker', this.trackerHidden ? '1' : '0');
+      this.toast(this.trackerHidden ? 'MISSION LIST HIDDEN  (H / L1 TO SHOW)' : 'MISSION LIST SHOWN');
+    });
+
     this.ready = true;
     this.events.emit('ready');
   }
@@ -81,7 +91,7 @@ export default class UIScene extends Phaser.Scene {
     this.dialogue.update(delta);
     const busy = this.dialogue.active || this.phone.active || this.cutscene > 0 || this.story.active;
     this.hints.setAlpha(busy ? 0 : 0.75);
-    this.tracker.c.setAlpha(this.story.active ? 0 : 1);
+    this.tracker.c.setAlpha(this.story.active || this.trackerHidden ? 0 : 1);
     const world = this.worldKey ? this.scene.get(this.worldKey) : null;
     this.minimap.update(world, MissionManager.currentObjective);
     this.minimap.c.setAlpha(this.story.active || this.dialogue.active ? 0 : 1);
@@ -111,6 +121,8 @@ export default class UIScene extends Phaser.Scene {
   }
 
   showPrompt(label, sx, sy) {
+    const keyLabel = Gamepad.connected ? 'X' : 'E';
+    if (this.promptKey.text !== keyLabel) { this.promptKey.setText(keyLabel); this.promptLabel = null; }
     if (this.promptLabel !== label) {
       this.promptLabel = label;
       this.promptText.setText(label);
@@ -214,8 +226,16 @@ export default class UIScene extends Phaser.Scene {
   }
 
   buildHints() {
-    this.hints = text(this, 262, GAME_HEIGHT - 22, 'WASD MOVE  E INTERACT  I ITEMS  M MAP  B BOOK  ESC PAUSE', 8, '#c8b4f0');
+    this.hints = text(this, 262, GAME_HEIGHT - 22, '', 8, '#c8b4f0');
     this.hints.setDepth(20).setShadow(1, 1, '#1a1020', 0, false, true);
+    this.refreshHints();
+  }
+
+  refreshHints() {
+    this.hints.setText(Gamepad.connected
+      ? 'CROSS TALK  TRIANGLE ITEMS  SQUARE MAP  CREATE BOOK  L1 LIST  OPTIONS PAUSE'
+      : 'WASD MOVE  E TALK  I ITEMS  M MAP  B BOOK  H LIST  ESC PAUSE');
+    fitText(this.hints, GAME_WIDTH - 262 - 12, [8, 7, 6]);
   }
 
   // ------------------------------------------------ banners & toasts
@@ -263,8 +283,8 @@ export default class UIScene extends Phaser.Scene {
     AudioManager.sfx('pickup');
     const y = 90 + this.toasts.length * 60;
     const c = this.add.container(GAME_WIDTH + 10, y).setDepth(70);
-    const label = text(this, 0, 0, msg, 8, '#fff4ea');
-    const w = Math.max(200, label.width + (icon ? 76 : 32));
+    const label = text(this, 0, 0, msg, 8, '#fff4ea', { wordWrap: { width: 380, useAdvancedWrap: true } });
+    const w = Math.max(200, Math.min(440, label.width + (icon ? 76 : 32)));
     const g = this.add.graphics();
     drawPanel(g, -w, 0, w, 48, { border: 0xffe07a });
     label.setPosition(-w + (icon ? 60 : 16), 20);

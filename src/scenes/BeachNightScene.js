@@ -21,7 +21,7 @@ const MAP = {
     'WWWWWWWWWWWWWWWWWWWW',
     'WWWWWWWWWWWWWWWWWWWW',
     'WWWWWWWWWWWWWWWWWWWW',
-    'FFFFFFFFFFFFFFFFFFFF',
+    'YYYYYYYYYYYYYYYYYYYY',
     'YYYYYYYYYYYYYYYYYYYY',
     'YYYYYYYYYYYYYYYYYYYY',
     'YYYYYYYYYYYYYYYYYYYY',
@@ -58,9 +58,11 @@ export default class BeachNightScene extends InteriorScene {
   buildWorld() {
     if (!this.textures.exists('ground_beachnight')) paintGround(this, 'ground_beachnight', MAP.grid, { seed: 9, horizon: 64, sunX: 160 });
     this.buildInterior(MAP, 'ground_beachnight');
-    this.water = this.add.tileSprite(0, 64, 320, 52, 'water').setOrigin(0).setDepth(-90);
-    this.foam = this.add.rectangle(0, 116, 320, 3, 0xffffff, 0.5).setOrigin(0).setDepth(-88);
-    this.tweens.add({ targets: this.foam, y: 119, alpha: 0.25, duration: 1800, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+    // sea above, sand below: water down to y 118, wet sand, and foam rolling in
+    this.water = this.add.tileSprite(0, 64, 320, 54, 'water').setOrigin(0).setDepth(-90);
+    this.add.rectangle(0, 118, 320, 7, 0xd9b87e, 0.85).setOrigin(0).setDepth(-89);
+    this.foam = this.add.rectangle(0, 116, 320, 3, 0xffffff, 0.6).setOrigin(0).setDepth(-88);
+    this.tweens.add({ targets: this.foam, y: 120, alpha: 0.25, duration: 1800, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
 
     const done = MissionManager.isCompleted('m004');
     this.nightSky = this.add.image(0, 0, 'night_sky').setOrigin(0).setDepth(-80).setVisible(!done);

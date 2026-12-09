@@ -12,7 +12,7 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
     scene.physics.add.existing(this);
     this.setOrigin(0.5, 1);
     this.body.setSize(10, 6);
-    this.body.setOffset(3, 18);
+    this.body.setOffset(5, 26);
     this.setCollideWorldBounds(true);
     this.facing = facing;
     this.frozen = false;
@@ -40,7 +40,7 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
   // Show something held above Jash's head (null = empty hands)
   setCarry(texture) {
     if (this.carryImg) this.carryImg.destroy();
-    this.carryImg = texture ? this.scene.add.image(this.x, this.y - 22, texture).setOrigin(0.5, 1) : null;
+    this.carryImg = texture ? this.scene.add.image(this.x, this.y - 30, texture).setOrigin(0.5, 1) : null;
   }
 
   readInput() {
@@ -89,7 +89,7 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
     this.shadow.setPosition(this.x, this.y).setDepth(this.y - 1);
     if (this.carryImg) {
       const bob = this.anims.isPlaying ? Math.sin(time / 90) * 0.8 : 0;
-      this.carryImg.setPosition(this.x, this.y - 22 + bob).setDepth(this.y + 1);
+      this.carryImg.setPosition(this.x, this.y - 30 + bob).setDepth(this.y + 1);
     }
   }
 
