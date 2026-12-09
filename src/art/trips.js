@@ -2,6 +2,7 @@
 // the backdrop for each place, their props, and the taxi stand.
 import { makeCanvas, rect, px, ellipse, outlineRegion, addTexture, seeded } from './canvas.js';
 import { drawPixelText } from './pixelFont.js';
+import { makeDieCutSticker, makeEmptySticker } from './stickers.js';
 
 const O = '#1a1020';
 
@@ -540,6 +541,9 @@ export function generateTrips(scene) {
     R(7, 4, 2, 5, '#6a5a80');
     R(7, 11, 2, 2, '#6a5a80');
   });
+  // big die-cut versions for the scrapbook: 'stkd_puppy' etc.
+  Object.keys(STICKERS).forEach((key) => makeDieCutSticker(scene, key, key.replace('stk_', 'stkd_')));
+  makeEmptySticker(scene, 'stkd_empty');
   backdrops(scene);
   props(scene);
 }
