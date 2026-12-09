@@ -513,6 +513,27 @@ export const DIALOGUE = {
     { speaker: 'jash', mood: 'love', text: 'Happy anniversary, Ichi.' },
     { speaker: 'thought', text: 'Two years. Somewhere downstairs, a screen is still playing songs with the lyrics on.' },
   ],
+  m010_kiss: [
+    { speaker: 'thought', text: 'He leans in and kisses her on the cheek.' },
+    { speaker: 'ishi_rooftop', mood: 'love', text: 'Hihihihihi.' },
+  ],
+  m010_fireworks: [{ speaker: 'jash', mood: 'happy', text: 'WOOOOOOH. Fireworks?! Did you plan this?' }, { speaker: 'ishi_rooftop', mood: 'smug', text: 'Maybe. Hihihihihi.' }],
+  m010_party: [
+    { speaker: 'ishi_rooftop', mood: 'smug', text: 'One more thing. Turn around.' },
+    { speaker: 'thought', text: 'Wait. Is that... everyone?' },
+    { speaker: 'ishi_rooftop', mood: 'happy', text: 'You threw me a surprise party on our first date. My turn. Go say hi!' },
+  ],
+  // ---------------- THE FRIENDS (rooftop party after the finale) ----------------
+  friend_mehek: [{ speaker: 'mehek', mood: 'happy', text: "Congratulations! I can't believe you finally cleaned your room." }],
+  friend_archit: [{ speaker: 'archit', mood: 'smug', text: "This was all Claude's Plan." }],
+  friend_adarsh: [{ speaker: 'adarsh', mood: 'happy', text: 'YAYYYYYYYYYYYYYY' }],
+  friend_mardav: [{ speaker: 'mardav', mood: 'sad', text: 'FULL yaar. Lost again.' }, { speaker: 'mardav', mood: 'happy', text: '2 years! Happy for you man.' }],
+  friend_karni: [{ speaker: 'karni', mood: 'smug', text: 'So when is the party?' }, { speaker: 'thought', text: 'He is wearing sunglasses. At night.' }],
+  friend_ayush: [{ speaker: 'thought', text: 'Ayush is staring at his cards. He did not hear a single word.' }, { speaker: 'ayush', mood: 'nervous', text: 'Not now bro. Big hand.' }],
+  friend_ankur: [{ speaker: 'ankur', mood: 'smug', text: 'Shh. He is bluffing.' }, { speaker: 'thought', text: 'Ankur does not look up from the table either.' }],
+  friend_nikhil: [{ speaker: 'nikhil', mood: 'happy', text: 'Congratulations, you two! Two years!' }, { speaker: 'thought', text: '*clap clap clap*' }],
+  friend_suvarchala: [{ speaker: 'suvarchala', mood: 'happy', text: 'Congratulations! So so happy for you guys.' }, { speaker: 'thought', text: '*clap clap clap*' }],
+  friend_aish: [{ speaker: 'aish', mood: 'happy', text: 'A toast! To Jash and Ishi. Happy anniversary!' }, { speaker: 'thought', text: 'Clink.' }],
   rooftop_after: [{ speaker: 'ishi_rooftop', mood: 'love', text: 'Stay a little longer? The view is better with you in it.' }],
 
   // ---------------- SHOPKEEPER ----------------

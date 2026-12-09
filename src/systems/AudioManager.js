@@ -173,6 +173,13 @@ class AudioManagerClass {
       case 'step':
         this.noiseHit(t, 0.03, { vol: 0.025, freq: 1500, type: 'bandpass' });
         break;
+      case 'firework':
+        this.noiseHit(t, 0.5, { vol: 0.12, freq: 400, type: 'lowpass' });
+        this.noiseHit(t + 0.05, 0.6, { vol: 0.04, freq: 3000 });
+        break;
+      case 'kiss':
+        this.tone(1200, t, 0.06, { wave: 'sine', vol: 0.05, slideTo: 1800 });
+        break;
       case 'heart':
         this.tone(midiToHz(84), t, 0.08, { wave: 'sine', vol: 0.06 });
         this.tone(midiToHz(91), t + 0.07, 0.12, { wave: 'sine', vol: 0.06 });

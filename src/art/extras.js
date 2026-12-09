@@ -358,6 +358,24 @@ function missionArt(scene) {
     P(20, 13, '#e86a9a');
     R(6, 21, 18, 2, '#4a3a5a');
   });
+  // the rooftop party: poker table + a champagne glass
+  sprite(scene, 'poker_table', 44, 26, ({ R, E, P }) => {
+    E(22, 10, 21, 9, '#5a3a28');
+    E(22, 9, 19, 7, '#1f7a4a');
+    E(22, 9, 15, 5, '#24894f');
+    R(14, 7, 4, 5, '#ffffff'); R(19, 6, 4, 5, '#ffffff'); R(25, 8, 4, 5, '#ffffff'); // cards
+    P(15, 8, '#ff3d8b'); P(20, 7, '#1d1724'); P(26, 9, '#ff3d8b');
+    R(9, 9, 3, 2, '#ff3d8b'); R(9, 8, 3, 1, '#ffe07a'); R(32, 10, 3, 2, '#5ce1e6'); R(32, 9, 3, 1, '#ffffff'); // chips
+    R(20, 18, 4, 6, '#3a2418');
+    R(14, 24, 16, 2, '#3a2418');
+  });
+  sprite(scene, 'champagne', 5, 10, ({ R, P }) => {
+    R(1, 0, 3, 4, 'rgba(255,240,200,0.9)');
+    R(1, 1, 3, 3, '#ffe07a');
+    P(2, 1, '#fffbe8');
+    R(2, 4, 1, 4, '#e8eef5');
+    R(1, 8, 3, 1, '#e8eef5');
+  });
   sprite(scene, 'big_box', 48, 40, ({ R }) => {
     R(2, 8, 44, 30, '#c98d5e');
     R(2, 8, 44, 4, '#e0a878');

@@ -9,6 +9,7 @@ import { paintGround } from '../art/tiles.js';
 import { FINALE_VIDEO, FINALE_WATCH, THE_END } from '../data/finale.js';
 import { text } from '../ui/widgets.js';
 import { GAME_WIDTH as W, GAME_HEIGHT as H } from '../config.js';
+import { FRIENDS, PARTY_PROPS, startFireworks } from './rooftopParty.js';
 
 // The Skyline Bar: the rooftop of Social Cafe. Where the game ends.
 const MAP = {
@@ -83,6 +84,50 @@ export default class RooftopScene extends InteriorScene {
       label: () => `Talk to ${this.gf.name}`,
       action: () => this.talkIshi(),
     });
+
+    // after the finale, the friends are here (and the fireworks never stop)
+    if (GameState.getFlag('finale_seen')) {
+      this.addParty(false);
+      startFireworks(this, 1600);
+    }
+  }
+
+  // The rooftop party. fadeIn = they appear one by one (end of the finale)
+  addParty(fadeIn) {
+    if (this.party) return;
+    this.party = [];
+    PARTY_PROPS.forEach((p) => {
+      const img = this.addProp(p);
+      this.party.push(img);
+    });
+    FRIENDS.forEach((f, i) => {
+      const npc = this.addNPC({ id: f.id, x: f.x, y: f.y, facing: f.facing });
+      this.people[f.id] = npc;
+      this.party.push(npc);
+      this.addInteractable({
+        x: () => npc.x,
+        y: () => npc.y - 4,
+        promptY: () => npc.y - 40,
+        priority: 2,
+        label: `Talk to ${npc.name}`,
+        action: () => this.talkTo(npc, `friend_${f.id}`, { onEnd: () => npc.face(f.facing) }),
+      });
+      if (f.jump) this.tweens.add({ targets: npc, y: npc.y - 7, duration: 260, yoyo: true, repeat: -1, repeatDelay: 220, ease: 'Quad.out' });
+      if (f.clap) this.tweens.add({ targets: npc, scaleX: npc.scaleX * 0.92, duration: 120, yoyo: true, repeat: -1, repeatDelay: 380 + i * 30 });
+      if (f.glass) {
+        const glass = this.add.image(npc.x + 7, npc.y - 14, 'champagne').setDepth(npc.y + 1);
+        this.party.push(glass);
+        this.tweens.add({ targets: glass, y: glass.y - 4, angle: -15, duration: 700, yoyo: true, repeat: -1, repeatDelay: 900, ease: 'Sine.inOut' });
+      }
+      if (fadeIn) {
+        npc.setAlpha(0);
+        this.tweens.add({ targets: npc, alpha: 1, duration: 500, delay: 200 + i * 160 });
+      }
+    });
+    if (fadeIn) this.party.filter((o) => !FRIENDS.some((f) => f.id === o.id)).forEach((o) => {
+      o.setAlpha(0);
+      this.tweens.add({ targets: o, alpha: 1, duration: 500 });
+    });
   }
 
   talkIshi() {
@@ -120,9 +165,45 @@ export default class RooftopScene extends InteriorScene {
       { say: 'm010_watch' },
       ...watch,
       { say: 'm010_end' },
-      { call: (sc, done) => { this.hearts(); sc.time.delayedCall(1400, done); } },
+      // a kiss on the cheek
+      {
+        call: (sc, done) => {
+          sc.tweens.add({ targets: p, x: gf.x - 11, duration: 400, ease: 'Sine.inOut' });
+          sc.time.delayedCall(450, () => {
+            AudioManager.sfx('kiss');
+            const e = sc.add.image(gf.x, gf.y - 34, 'emote_heart').setDepth(7000);
+            sc.tweens.add({ targets: e, y: e.y - 6, alpha: 0, delay: 900, duration: 600, onComplete: () => e.destroy() });
+            this.hearts();
+            sc.time.delayedCall(600, done);
+          });
+        },
+      },
+      { say: 'm010_kiss' },
+      // fireworks over the city
+      {
+        call: (sc, done) => {
+          p.face('up');
+          gf.face('up');
+          sc.cameras.main.pan(gf.x - 9, 70, 1200, 'Sine.easeInOut');
+          this.fireworks = startFireworks(sc, 700);
+          sc.time.delayedCall(3600, done);
+        },
+      },
+      { say: 'm010_fireworks' },
       { call: theEnd },
-      { call: (sc, done) => { p.body.enable = true; sc.cameras.main.startFollow(p, true, 0.12, 0.12); done(); } },
+      // then the party
+      {
+        call: (sc, done) => {
+          if (this.fireworks) this.fireworks.delay = 1600;
+          sc.cameras.main.pan(160, 130, 900, 'Sine.easeInOut');
+          p.face('down');
+          gf.face('down');
+          this.addParty(true);
+          sc.time.delayedCall(2200, done);
+        },
+      },
+      { say: 'm010_party' },
+      { call: (sc, done) => { p.x = gf.x - 18; p.body.enable = true; sc.cameras.main.startFollow(p, true, 0.12, 0.12); done(); } },
     ];
     runCutscene(this, steps, () => {
       GameState.setFlag('finale_seen', true);
