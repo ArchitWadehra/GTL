@@ -8,16 +8,16 @@
 //  Her style: all lowercase, hinglish, emojis.
 // ============================================================
 
-export const TEXT_EVERY = 150; // seconds
+export const TEXT_EVERY = 300; // seconds (one text every 5 minutes)
 
+// Simple, everyday texts. Each one is only sent once (until all have been sent).
 export const ISHI_TEXTS = [
-  { when: {}, texts: ['helo', 'i\'m hungry', 'oooooh what are u doing', 'kuchupuchu 🥺', 'okie bye. jk come back', 'did u eat??', 'hihihihihi', 'chai banao na 🥺', 'send pic. now.'] },
-  { when: { mood: 'low' }, texts: ['hmph.', 'hmm', 'k.', 'not talking to u', '47 reels jash. 47.'] },
-  { when: { mood: 'high' }, texts: ['i love uuuu', 'hihihihihi 🥰', 'u r the best kuchupuchu', 'back hug when u come home ok'] },
-  { when: { mission: 'm003' }, texts: ['i\'m hungry i\'m hungry i\'m hungry', 'don\'t eat it on the way. i will know', 'the notebook is loaded 📺'] },
-  { when: { mission: 'm004' }, texts: ['why are u being suspicious', 'u were humming samjho na. what is going on', 'oooooh a surprise??'] },
-  { when: { mission: 'm007' }, texts: ['pack my snacks', 'window seat is mine btw', 'did u find kallu'] },
-  { when: { mission: 'm008' }, texts: ['panda thaani 🥺', 'bhai saath hai', 'office nhi jaana. fiso nhi jaana.'] },
-  { when: { done: 'm004' }, texts: ['still listening to till 7 am 🎶', 'oh well, looks like we did it again'] },
-  { when: { done: 'm008' }, texts: ['chuchi tonight?', 'khole chuche for breakfast tmrw', 'chapati. i mean patani. i mean idk'] },
+  { when: {}, texts: ['sent you a reel', 'sent you a reel 😂', 'helo', 'what are u doing', 'did u eat?', 'i\'m hungry', 'call me when ur free', 'okie', 'sent you a song', 'coming home soon?'] },
+  { when: { mood: 'low' }, texts: ['hmm', 'ok.'] },
+  { when: { mood: 'high' }, texts: ['i love uuuu', 'hihihihihi', 'miss u'] },
+  { when: { done: 'm001' }, texts: ['the flowers are so pretty 🌸'] },
+  { when: { done: 'm003' }, texts: ['thanks for the food 🥺'] },
+  { when: { done: 'm004' }, texts: ['still listening to our playlist 🎶'] },
+  { when: { done: 'm005' }, texts: ['bunny says hi 🐰'] },
+  { when: { done: 'm007' }, texts: ['looking at our trip photos again'] },
 ];

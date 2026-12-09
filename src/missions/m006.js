@@ -35,7 +35,9 @@ function setupDoor(scene) {
   const y = DOOR.y * TILE;
   scene.addProp({ type: 'alley_door', x, y: 5.9 * TILE });
   const glow = scene.addGlow(x, 5.9 * TILE - 18, 0xff3d8b, 0.8, 0.5, true);
-  glow.setVisible(MissionManager.isReached('m006'));
+  const showGlow = () => glow.setVisible(MissionManager.isReached('m006') && !GameState.getFlag('m6_door_open'));
+  showGlow();
+  scene.time.addEvent({ delay: 500, loop: true, callback: showGlow });
   scene.addInteractable({
     x,
     y,

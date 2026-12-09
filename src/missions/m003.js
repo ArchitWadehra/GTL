@@ -222,7 +222,7 @@ function dinnerAndMovie(scene) {
         { speaker: 'thought', text: 'Somewhere around the end credits, her head lands on my shoulder.' },
         { speaker: 'girlfriend', mood: 'love', text: "Best date. And we didn't even leave the couch.", happy: 10 },
         { speaker: 'jash', mood: 'nervous', text: 'Wait. Did we... actually finish it?' },
-        { speaker: 'girlfriend', mood: 'smug', text: 'In the game, yes. In real life? Two years and counting. Hmph.' },
+        { speaker: 'girlfriend', mood: 'smug', text: 'In the game, yes. In real life? Two years and counting.' },
       ],
     },
     { fadeOut: 700 },

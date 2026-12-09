@@ -6,6 +6,13 @@
 import { makeCanvas, rect, px, shade, outlineRegion, mirrorRegion, addTexture, ellipse } from './canvas.js';
 import { CHARACTERS } from '../data/characters.js';
 
+// blend two #rrggbb colours (t = 0 -> a, 1 -> b)
+function mix(a, b, t) {
+  const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const [x, y] = [p(a), p(b)];
+  return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join('');
+}
+
 export const FRAME_W = 20;
 export const FRAME_H = 32;
 export const DIRS = ['down', 'left', 'right', 'up'];
@@ -111,7 +118,8 @@ function drawFront(ctx, ox, oy, L, frame, back) {
     R(14, 14 + b, 1, 8, topD);
     R(5, 21 + b, 10, 1, topD);
     R(5, 14 + b, 1, 7, topL);
-    if (L.shirtPattern) [[7, 16], [11, 18], [8, 20], [12, 15]].forEach(([x, y]) => P(x, y + b, L.shirtPattern));
+    if (L.stripes) [15, 17, 19].forEach((y) => R(5, y + b, 10, 1, L.stripes));
+    else if (L.shirtPattern) [[7, 16], [11, 18], [8, 20], [12, 15]].forEach(([x, y]) => P(x, y + b, L.shirtPattern));
     if (!back) {
       if (L.collar) { P(7, 14 + b, L.collar); P(8, 15 + b, L.collar); P(12, 14 + b, L.collar); P(11, 15 + b, L.collar); }
       if (L.buttons) { P(10, 16 + b, topD); P(10, 18 + b, topD); P(10, 20 + b, topD); }
@@ -161,7 +169,8 @@ function drawFront(ctx, ox, oy, L, frame, back) {
   }
 
   // ---- face
-  const brow = shade(hair, -0.1);
+  // softer, lighter brows for the girls (a hard dark bar looked too thick)
+  const brow = L.lashes ? mix(hair, skin, 0.4) : shade(hair, -0.1);
   R(7, 7 + b, 2, 2, EYE);
   R(11, 7 + b, 2, 2, EYE);
   P(7, 7 + b, '#ffffff');
@@ -196,7 +205,8 @@ function drawHairFront(R, P, L, b, hair, hairD, hairL) {
       R(5, 3 + b, 10, 2, hair);
       P(6, 1 + b, hair); P(8, 1 + b, hair); P(9, 1 + b, hair); P(12, 1 + b, hair);
       R(5, 5 + b, 2, 3, hair); R(13, 5 + b, 2, 3, hair); // sideburns
-      P(7, 5 + b, hair); P(10, 5 + b, hair); P(11, 5 + b, hair); P(12, 5 + b, hair);
+      R(6, 5 + b, 8, 1, hair); // hairline sits low on the forehead
+      P(8, 5 + b, hairD); P(11, 5 + b, hairD);
       P(8, 2 + b, hairL); P(9, 3 + b, hairL); P(11, 2 + b, hairL); P(12, 3 + b, hairL);
       R(5, 4 + b, 1, 2, hairD); R(14, 4 + b, 1, 3, hairD);
       break;
@@ -204,21 +214,24 @@ function drawHairFront(R, P, L, b, hair, hairD, hairL) {
     case 'long':
       R(6, 2 + b, 8, 3, hair);
       R(5, 3 + b, 10, 3, hair);
-      P(7, 1 + b, hair); P(8, 1 + b, hair); P(11, 1 + b, hair); P(12, 1 + b, hair);
+      R(7, 1 + b, 6, 1, hair); // smooth crown
       R(5, 5 + b, 2, 6, hair); R(13, 5 + b, 2, 6, hair); // frame the face
-      P(7, 5 + b, hair); P(12, 5 + b, hair); P(6, 11 + b, hair); P(13, 11 + b, hair);
-      P(9, 2 + b, hairD); P(10, 3 + b, hairD); // middle part
+      R(6, 5 + b, 3, 1, hair); R(11, 5 + b, 3, 1, hair); // hairline, parted in the middle
+      P(6, 6 + b, hair); P(13, 6 + b, hair); P(6, 11 + b, hair); P(13, 11 + b, hair);
+      P(9, 2 + b, hairD); P(10, 3 + b, hairD); P(9, 4 + b, hairD); // middle part
       P(7, 2 + b, hairL); P(8, 3 + b, hairL); P(12, 2 + b, hairL); P(6, 6 + b, hairL); P(13, 8 + b, hairL);
       break;
     case 'bun':
       R(6, 2 + b, 8, 3, hair); R(5, 3 + b, 10, 2, hair);
       R(8, 0 + b, 4, 2, hair); P(9, 0 + b, hairL);
       R(5, 5 + b, 1, 3, hair); R(14, 5 + b, 1, 3, hair);
+      R(6, 5 + b, 3, 1, hair); R(11, 5 + b, 3, 1, hair);
       P(7, 3 + b, hairL);
       break;
     case 'short':
       R(6, 2 + b, 8, 3, hair); R(5, 3 + b, 10, 2, hair);
       R(5, 5 + b, 1, 2, hair); R(14, 5 + b, 1, 2, hair);
+      R(6, 5 + b, 8, 1, hair); P(9, 5 + b, hairD);
       P(8, 2 + b, hairL); P(9, 2 + b, hairL);
       break;
     case 'balding':
@@ -326,7 +339,8 @@ function drawSide(ctx, ox, oy, L, frame) {
     R(7, 14 + b, 6, 8, top);
     R(12, 14 + b, 1, 8, topD);
     R(7, 21 + b, 6, 1, topD);
-    if (L.shirtPattern) [[8, 16], [10, 19]].forEach(([x, y]) => P(x, y + b, L.shirtPattern));
+    if (L.stripes) [15, 17, 19].forEach((y) => R(7, y + b, 6, 1, L.stripes));
+    else if (L.shirtPattern) [[8, 16], [10, 19]].forEach(([x, y]) => P(x, y + b, L.shirtPattern));
     if (L.collar) P(11, 14 + b, L.collar);
     if (L.apron) { R(11, 15 + b, 2, 8, L.apron); R(7, 18 + b, 4, 1, L.apron); }
   }
@@ -348,7 +362,7 @@ function drawSide(ctx, ox, oy, L, frame) {
   P(14, 8 + b, skin); P(14, 9 + b, skinD); // nose
   R(11, 7 + b, 1, 2, EYE);
   P(11, 7 + b, '#ffffff');
-  R(11, 6 + b, 2, 1, shade(hair, -0.1));
+  R(11, 6 + b, 2, 1, L.lashes ? mix(L.hair, L.skin, 0.4) : shade(hair, -0.1));
   if (L.blush) P(11, 10 + b, BLUSH);
   P(12, 11 + b, L.lips || shade(skin, -0.35));
   P(8, 8 + b, skinD); P(8, 9 + b, skinD); // ear
@@ -373,8 +387,8 @@ function drawSide(ctx, ox, oy, L, frame) {
       R(7, 2 + b, 6, 2, hair);
       R(6, 3 + b, 7, 2, hair);
       R(5, 4 + b, 4, 7, hair);
-      R(9, 5 + b, 1, 1, hair);
-      P(12, 5 + b, hair);
+      R(9, 5 + b, 4, 1, hair); // hairline down to the brow
+      P(13, 5 + b, L.lashes ? hair : L.skin);
       P(8, 2 + b, hairL); P(10, 3 + b, hairL); P(6, 6 + b, hairL);
       R(5, 9 + b, 1, 2, hairD);
       if (L.hairStyle === 'wavy') { P(7, 1 + b, hair); P(10, 1 + b, hair); }
@@ -470,7 +484,8 @@ function drawPortrait(ctx, ox, L, mood) {
     if (L.collar) { R(19, 42, 5, 4, L.collar); R(28, 42, 5, 4, L.collar); R(20, 46, 3, 1, shade(L.collar, -0.2)); }
     if (L.buttons) { P(26, 47, topD); P(26, 50, topD); }
     if (L.apron) { R(15, 44, 4, 8, L.apron); R(33, 44, 4, 8, L.apron); R(15, 48, 22, 4, L.apron); }
-    if (L.shirtPattern) [[8, 48], [14, 46], [38, 47], [44, 49], [22, 50]].forEach(([x, y]) => R(x, y, 2, 1, L.shirtPattern));
+    if (L.stripes) [47, 51].forEach((y) => R(4, y, 44, 2, L.stripes));
+    else if (L.shirtPattern) [[8, 48], [14, 46], [38, 47], [44, 49], [22, 50]].forEach(([x, y]) => R(x, y, 2, 1, L.shirtPattern));
   }
   if (L.dress && L.shirtPattern && L.sleeveless) [[16, 50], [24, 51], [33, 50]].forEach(([x, y]) => R(x, y, 2, 1, L.shirtPattern));
 

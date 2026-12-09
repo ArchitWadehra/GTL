@@ -87,7 +87,7 @@ export default class BaseWorldScene extends Phaser.Scene {
     kb.on('keydown-M', () => this.openOverlay('Map'));
     kb.on('keydown-B', () => {
       if (MissionManager.isReached('m007')) this.openOverlay('Scrapbook');
-      else EventBus.emit('ui:toast', 'NO TRIPS YET. (MISSION 007)', 'heart');
+      else EventBus.emit('ui:toast', 'NO TRIPS YET', 'heart');
     });
     kb.on('keydown-N', () => {
       const muted = AudioManager.toggleMute();

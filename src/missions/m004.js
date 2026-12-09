@@ -38,8 +38,13 @@ function setupCassettes(scene) {
     const glow = scene.addGlow(x, y - 5, 0xff7eb6, 0.6, 0.6);
     scene.tweens.add({ targets: img, y: y - 3, duration: 700, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
     const on = () => MissionManager.isObjective('songs');
-    img.setVisible(on());
-    glow.setVisible(on());
+    const refresh = () => {
+      if (!img.active) return;
+      img.setVisible(on());
+      glow.setVisible(on());
+    };
+    refresh();
+    scene.time.addEvent({ delay: 500, loop: true, callback: refresh });
     scene.addInteractable({
       x,
       y: y + 6,

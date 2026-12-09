@@ -140,7 +140,7 @@ export const MINIGAMES = {
     tag: 'arcade',
     title: 'IT TAKES TWO DOORS',
     subtitle: 'A co-op puzzle. Neither of you gets out alone.',
-    tips: ['Ishi read the instructions: "stand on B so Jash can get out of his room"', 'Ishi: "you hold my door, i hold yours. teamwork. hihihihihi"'],
+    tips: ['Ishi read the instructions: "stand on B so Jash can get out of his room"', 'Ishi: "you hold my door, i hold yours. teamwork."'],
     levels: [
       [
         '################',
@@ -179,8 +179,8 @@ export const MINIGAMES = {
     tries: 4,
     prize: 'item_bunny',
     lines: {
-      miss: ['ISHI: noooo that was SO close', 'ISHI: the claw is weak. not you. the claw.', 'ISHI: one more. ONE more. 🥺', 'ISHI: hmph.'],
-      win: 'ISHI: MY BUNNY!!! hihihihihi',
+      miss: ['ISHI: noooo that was SO close', 'ISHI: the claw is weak. not you. the claw.', 'ISHI: one more. ONE more. 🥺', 'ISHI: the claw hates me.'],
+      win: 'ISHI: MY BUNNY!!!',
     },
   },
   arcade_racer: {
@@ -206,7 +206,7 @@ export const MINIGAMES = {
       { beat: 4, text: 'ishi: follow MY feet' },
       { beat: 20, text: 'ishi: left. no, YOUR left' },
       { beat: 36, text: 'ishi: oooooh okay you are learning' },
-      { beat: 52, text: 'ishi: hihihihihi musical queen' },
+      { beat: 52, text: 'ishi: musical queen' },
     ],
   },
 
@@ -305,7 +305,7 @@ export const MINIGAMES = {
         choices: ['Back hug + make chai', 'Reply "k"', 'Go to sleep', 'Send 47 reels back'],
         answer: 0,
         right: 'Back hug, chai, acts of service. The hmph has melted.',
-        wrong: 'Hmph needs a back hug and chai. Every time.',
+        wrong: 'This one needs a back hug and chai. Every time.',
       },
       {
         signal: 'Out of nowhere: "kuchupuchu 🥺"',

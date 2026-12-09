@@ -173,8 +173,8 @@ export const CITY_PROPS = [
   { type: 'beach_umbrella', x: 70, y: 26.6, collide: [4, 3] },
   // alleys + back
   { type: 'crate', x: 13.5, y: 6.6, collide: [16, 8] },
-  // Jash's black Hyryder, parked next to the apartment
-  { type: 'hyryder', x: 14, y: 11.6, collide: [28, 10], talk: 'hyryder' },
+  // Jash's black Hyryder, parked in the alley left of the apartment
+  { type: 'hyryder', x: 1.0, y: 10.8, collide: [28, 10], talk: 'hyryder' },
   { type: 'dumpster', x: 42.9, y: 8, collide: [28, 8] },
   { type: 'trashcan', x: 31, y: 9, collide: [10, 6] },
   { type: 'crate', x: 52.4, y: 9.5, collide: [16, 8] },

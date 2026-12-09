@@ -90,7 +90,8 @@ export default class DialogueBox {
     // name plate
     this.nameBg.clear();
     let name = '';
-    if (isChar) name = CHARACTERS[sp].name.toUpperCase();
+    if (line.name) name = line.name.toUpperCase();
+    else if (isChar) name = CHARACTERS[sp].name.toUpperCase();
     else if (sp === 'sign') name = 'SIGN';
     else if (sp === 'system') name = 'NEW!';
     if (name) {

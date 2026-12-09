@@ -57,15 +57,20 @@ export default class TitleScene extends Phaser.Scene {
     const hasSave = GameState.hasSave() && GameState.load() && this.hasProgress();
     this.contBtn = makeButton(this, W / 2, 330, 'CONTINUE', () => this.continueGame());
     this.newBtn = makeButton(this, W / 2, 392, 'NEW GAME', () => this.newGame());
+    this.ctrlBtn = makeButton(this, W / 2, 454, 'CONTROLS', () => {
+      this.scene.launch('Controls', { from: 'Title' });
+      this.scene.bringToTop('Controls');
+      this.scene.pause();
+    });
     this.contBtn.setEnabled(!!hasSave);
-    this.nav = menuNavigation(this, [this.contBtn, this.newBtn], {
+    this.nav = menuNavigation(this, [this.contBtn, this.newBtn, this.ctrlBtn], {
       onMove: () => {
         this.ensureAudio();
         AudioManager.sfx('select');
       },
     });
 
-    text(this, W / 2, 452, 'MOUSE or ARROWS + ENTER', 8, '#ffd1e6').setOrigin(0.5).setAlpha(0.8);
+    text(this, W / 2, 496, 'MOUSE or ARROWS + ENTER', 8, '#ffd1e6').setOrigin(0.5).setAlpha(0.8);
     text(this, W / 2, H - 24, 'An original story. Made with love.  v0.1', 8, '#c8b4f0').setOrigin(0.5).setAlpha(0.7);
     this.soundHint = text(this, 16, 16, 'Click or press a key for sound', 8, '#fff4ea').setAlpha(0.6);
 

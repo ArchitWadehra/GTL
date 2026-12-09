@@ -27,7 +27,7 @@ export const TRIPS = {
     arrive: [
       { speaker: 'girlfriend', mood: 'love', text: 'Lucknow! The office wedding. We were not even dating yet. Just two frenemies.' },
       { speaker: 'jash', mood: 'smug', text: 'Two frenemies who sang the ENTIRE bus ride. I sang better, by the way.' },
-      { speaker: 'girlfriend', mood: 'smug', text: 'Hmph. And then you danced in the baraat like a maniac.' },
+      { speaker: 'girlfriend', mood: 'smug', text: 'And then you danced in the baraat like a maniac.' },
       { speaker: 'jash', mood: 'happy', text: 'WE danced. You were there. You were the main character.' },
       { speaker: 'girlfriend', mood: 'nervous', text: "I... don't remember that. Which means it didn't happen. Go find everything. I'll be near the snacks." },
     ],
@@ -54,7 +54,7 @@ export const TRIPS = {
         label: 'Try a fried stuffed mushroom',
         lines: [
           { speaker: 'thought', text: 'Fried. Stuffed. A mushroom. Somehow the best thing at the whole wedding.' },
-          { speaker: 'girlfriend', mood: 'happy', text: "Save me one! ...Save me three. I'm hungry." },
+          { speaker: 'girlfriend', mood: 'happy', text: 'Save me one! ...Save me three.' },
         ],
       },
     ],
@@ -68,7 +68,7 @@ export const TRIPS = {
     ishiAt: { x: 100, y: 160 },
     arrive: [
       { speaker: 'girlfriend', mood: 'love', text: 'My first stadium concert. EVER. Can you hear that? My heart is doing the bass part.' },
-      { speaker: 'jash', mood: 'happy', text: 'WOOOOOOH! Coldplay, Ichi! COLDPLAY!' },
+      { speaker: 'jash', mood: 'happy', text: 'WOOOOOOH! Coldplay, Ishi! COLDPLAY!' },
       { speaker: 'girlfriend', mood: 'happy', text: 'Grab the wristbands! And the glasses! And food! GO!' },
     ],
     finds: [
@@ -105,7 +105,7 @@ export const TRIPS = {
         label: 'Get food from the truck',
         lines: [
           { speaker: 'thought', text: 'Mexican food. Extra cheese. Extra everything. Then a long walk by the river.' },
-          { speaker: 'girlfriend', mood: 'happy', text: 'Full stomach, riverside walk, full heart. Hihihihihi. Best night.' },
+          { speaker: 'girlfriend', mood: 'happy', text: 'Full stomach, riverside walk, full heart. Best night.' },
         ],
       },
     ],
@@ -256,7 +256,7 @@ export const TRIPS = {
     ishiAt: { x: 180, y: 150 },
     arrive: [
       { speaker: 'girlfriend', mood: 'love', text: 'Your first trip abroad. OUR first one together. Look at the WATER. Green and blue at the same time!' },
-      { speaker: 'jash', mood: 'happy', text: 'WOOOOOOH! THAILAND!' },
+      { speaker: 'jash', mood: 'happy', text: 'THAILAND! My first trip abroad!' },
       { speaker: 'girlfriend', mood: 'happy', text: 'Snorkelling, drinks, shopping, dancing. In that order. Or all at once.' },
     ],
     finds: [

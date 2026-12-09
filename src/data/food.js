@@ -20,7 +20,7 @@ export const FOODS = {
     name: 'Pizza',
     type: 'main',
     chef: 'Pizza, extra cheese. Is there any other way?',
-    ishi: 'Pizza and a rom-com. Okie, this is a crime scene of happiness.',
+    ishi: 'Pizza and a rom-com. This is a crime scene of happiness.',
   },
   biryani: {
     name: 'Biryani',
@@ -44,7 +44,7 @@ export const FOODS = {
     name: 'Dal Paranthe',
     type: 'main',
     chef: 'Dal and paranthe. Extra butter. Like grandma, but faster.',
-    ishi: 'Dal paranthe. Okay. Now it actually feels like home. Hihihihihi.',
+    ishi: 'Dal paranthe. Okay. Now it actually feels like home.',
   },
   donuts: {
     name: 'Donuts',

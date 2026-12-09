@@ -109,7 +109,7 @@ export default class CityScene extends BaseWorldScene {
       const spr = this.add.sprite(a.x * TILE, a.y * TILE, a.sprite, 0).setOrigin(0.5, 1).setDepth(a.y * TILE);
       this.time.addEvent({ delay: 700 + Math.random() * 600, loop: true, callback: () => spr.setFrame(spr.frame.name === 0 ? 1 : 0) });
       this.addBlocker(spr.x - 5, spr.y - 4, 10, 4);
-      this.addInteractable({ x: spr.x, y: spr.y, label: `Pet ${a.name}`, action: () => this.petAnimal(a, spr) });
+      this.addInteractable({ x: spr.x, y: spr.y, label: a.kind ? `Pet ${a.name} (${a.kind})` : `Pet the ${a.name.toLowerCase()}`, action: () => this.petAnimal(a, spr) });
       return spr;
     });
 
@@ -201,7 +201,9 @@ export default class CityScene extends BaseWorldScene {
     this.petCount = this.petCount || {};
     const n = this.petCount[key] || 0;
     this.petCount[key] = n + 1;
-    this.say(group.say[n % group.say.length]);
+    // the animal's own lines show its name on the tag
+    const lines = group.say[n % group.say.length].map((l) => (l.speaker === 'sign' ? { ...l, speaker: 'animal', name: a.name } : l));
+    this.say(lines);
   }
 
   bark(npc) {

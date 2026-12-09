@@ -24,8 +24,18 @@ export function createPolaroid(scene, x, y, mem, { width = 360, caption = true }
   const tex = scene.textures.get(key);
   if (key.startsWith('memphoto_')) tex.setFilter(Phaser.Textures.FilterMode.LINEAR);
   const img = scene.add.image(0, -H / 2 + pad + ph / 2, key);
-  const scale = Math.min(pw / img.width, ph / img.height);
-  img.setScale(scale);
+  if (key.startsWith('memphoto_')) {
+    // real photos fill the frame, cropped to fit. mem.focus: 0 = keep the top, 1 = keep the bottom
+    const f = mem.focus != null ? mem.focus : 0.3;
+    const scale = Math.max(pw / img.width, ph / img.height);
+    const cw = pw / scale;
+    const ch = ph / scale;
+    img.setCrop((img.width - cw) / 2, (img.height - ch) * f, cw, ch);
+    img.setScale(scale);
+    img.setPosition(img.x - (img.width / 2 - cw / 2 - (img.width - cw) / 2) * scale, img.y - ((img.height - ch) * f + ch / 2 - img.height / 2) * scale);
+  } else {
+    img.setScale(Math.min(pw / img.width, ph / img.height));
+  }
   c.add(img);
   if (caption) {
     const title = scene.add

@@ -9,6 +9,7 @@ import ApartmentScene from './scenes/ApartmentScene.js';
 import FlowerShopScene from './scenes/FlowerShopScene.js';
 import UIScene from './scenes/UIScene.js';
 import PauseScene from './scenes/PauseScene.js';
+import ControlsScene from './scenes/ControlsScene.js';
 import InventoryScene from './scenes/InventoryScene.js';
 import MissionCompleteScene from './scenes/MissionCompleteScene.js';
 import JournalScene from './scenes/JournalScene.js';
@@ -57,6 +58,7 @@ const config = {
     ...Object.values(LOCATIONS).map((def) => new LocationScene(def)),
     UIScene,
     PauseScene,
+    ControlsScene,
     InventoryScene,
     MissionCompleteScene,
     JournalScene,

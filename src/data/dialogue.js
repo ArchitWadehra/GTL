@@ -17,7 +17,7 @@
 //  Voice notes (from the questionnaire):
 //    Ishi: calls him "Jash" (or "Kuchupuchu" when being cute). Says helo,
 //          okie, oooooh, hmph, hmm, "I'm hungry", hihihihihi.
-//    Jash: calls her "Ichi" (or "Kuchupuchu"). Says WOOOOOOH, LETSGOOO, YANS.
+//    Jash: calls her Ishi (or "Kuchupuchu"). Says WOOOOOOH, LETSGOOO, YANS.
 //          Forgetful but very smart, late to everything, bites his nails.
 // ============================================================
 
@@ -35,7 +35,7 @@ export const DIALOGUE = {
   // ---------------- GIRLFRIEND ----------------
   gf_waiting_first: [
     { speaker: 'girlfriend', mood: 'angry', text: 'Oh. Helo. You.' },
-    { speaker: 'jash', mood: 'nervous', text: 'Hey, Ichi! You look... radiant. Is that a new...' },
+    { speaker: 'jash', mood: 'nervous', text: 'Hey, Ishi! You look... radiant. Is that a new...' },
     { speaker: 'girlfriend', mood: 'smug', text: 'Finish that sentence. I dare you.' },
     { speaker: 'jash', mood: 'nervous', text: '...air of mystery?' },
     { speaker: 'girlfriend', mood: 'angry', text: 'Hmph.' },
@@ -71,7 +71,7 @@ export const DIALOGUE = {
     { speaker: 'girlfriend', mood: 'happy', text: 'SUNFLOWERS?! Oooooh. Look how happy they are.' },
     { speaker: 'jash', mood: 'smug', text: 'Bright, loud, impossible to ignore. Reminded me of someone.' },
     { speaker: 'girlfriend', mood: 'smug', text: 'Careful.' },
-    { speaker: 'girlfriend', mood: 'love', text: "Hmph. You never get the flowers wrong. It's actually annoying.", happy: 25 },
+    { speaker: 'girlfriend', mood: 'love', text: "You never get the flowers wrong. It's actually annoying.", happy: 25 },
   ],
 
   gf_give_peonies: [
@@ -116,7 +116,7 @@ export const DIALOGUE = {
   ],
   gf_reveal: [
     { speaker: 'jash', mood: 'nervous', text: 'I was... saving them. For a special occasion.' },
-    { speaker: 'girlfriend', mood: 'smug', text: 'Hmph. The occasion is tonight. All forty-seven. With me. On the couch.' },
+    { speaker: 'girlfriend', mood: 'smug', text: 'The occasion is tonight. All forty-seven. With me. On the couch.' },
     { speaker: 'girlfriend', mood: 'sad', text: 'And... have you ever noticed how this whole city feels kind of familiar?' },
     { speaker: 'girlfriend', mood: 'neutral', text: 'The café. The restaurant. That rooftop. Look around sometime, Jash. Really look.' },
     { speaker: 'jash', mood: 'nervous', text: 'That is... weirdly deep for a Tuesday.' },
@@ -128,7 +128,7 @@ export const DIALOGUE = {
 
   gf_after_random: [
     [{ speaker: 'girlfriend', mood: 'smug', text: 'The flowers are in water. Unlike your excuses.' }],
-    [{ speaker: 'girlfriend', mood: 'happy', text: "I'm still happy, by the way. Don't ruin it. Hihihihihi." }],
+    [{ speaker: 'girlfriend', mood: 'happy', text: "I'm still happy, by the way. Don't ruin it." }],
     [{ speaker: 'girlfriend', mood: 'love', text: 'You did good today, Kuchupuchu.' }],
     [
       { speaker: 'jash', mood: 'smug', text: 'So... about that coupon.' },
@@ -170,7 +170,7 @@ export const DIALOGUE = {
     { speaker: 'girlfriend', mood: 'smug', text: "I'll be right here. Supervising." },
   ],
   m002_nag_1: [{ speaker: 'girlfriend', mood: 'smug', text: 'I see a sock. I see a sock looking at me.' }],
-  m002_nag_2: [{ speaker: 'girlfriend', mood: 'happy', text: 'Acts of service are my love language. Keep going. Hihihihihi.' }],
+  m002_nag_2: [{ speaker: 'girlfriend', mood: 'happy', text: 'Acts of service are my love language. Keep going.' }],
   m002_nag_3: [{ speaker: 'girlfriend', mood: 'neutral', text: "Supervisor's report: still messy. Do better." }],
   m002_inspect: [
     { speaker: 'jash', mood: 'smug', text: 'Ta-da. Spotless. YANS.' },
@@ -180,12 +180,12 @@ export const DIALOGUE = {
     { speaker: 'girlfriend', mood: 'smug', text: '...Except. What is THIS?' },
     { speaker: 'thought', text: 'She holds up a single sock. From under the couch. Where nobody looks.' },
     { speaker: 'jash', mood: 'nervous', text: 'That sock has been there longer than me. It pays rent.' },
-    { speaker: 'girlfriend', mood: 'love', text: 'Okie, okie. I am impressed. Thank you, Kuchupuchu.', happy: 20 },
+    { speaker: 'girlfriend', mood: 'love', text: 'Okay. I am impressed. Thank you, Kuchupuchu.', happy: 20 },
   ],
 
   // ---------------- MISSION 003: THE GREAT FOOD HEIST ----------------
   m003_intro: [
-    { speaker: 'thought', text: "A sound. Low. Rumbling. It's coming from Ichi's stomach." },
+    { speaker: 'thought', text: "A sound. Low. Rumbling. It's coming from Ishi's stomach." },
     { speaker: 'girlfriend', mood: 'sad', text: "Jash. I'm hungry. I supervised SO hard. I am starving." },
     { speaker: 'girlfriend', mood: 'smug', text: 'AND. Tonight we are finally watching "{romcom}".' },
     { speaker: 'jash', mood: 'nervous', text: "The one that's been on our list since... forever?" },
@@ -209,7 +209,7 @@ export const DIALOGUE = {
     { speaker: 'girlfriend', mood: 'smug', text: 'And Jash? Do NOT eat it on the way. I will know. I always know.' },
   ],
   m003_nag: [
-    [{ speaker: 'girlfriend', mood: 'sad', text: "I'm hungry. I'm hungry I'm hungry I'm HUNGRY." }],
+    [{ speaker: 'girlfriend', mood: 'sad', text: 'Food. Please. I am fading.' }],
     [{ speaker: 'girlfriend', mood: 'neutral', text: "Chilly's is on Ocean Drive. The red sign. You have been there a thousand times." }],
     [{ speaker: 'girlfriend', mood: 'smug', text: "I've watched the trailer four times. Hurry." }],
   ],
@@ -234,7 +234,7 @@ export const DIALOGUE = {
       text: 'Nobody would notice if a little bit... went missing. Right?',
       choices: [
         { text: 'Eat a few bites right here', next: 'takeout_eat', flag: { m3_ate: true } },
-        { text: 'No. Ichi first. Always.', next: 'takeout_noeat', happy: 3 },
+        { text: 'No. Ishi first. Always.', next: 'takeout_noeat', happy: 3 },
       ],
     },
   ],
@@ -253,15 +253,15 @@ export const DIALOGUE = {
     { speaker: 'girlfriend', mood: 'angry', text: 'Why is this box half empty? Why are there NO crispy bits?' },
     { speaker: 'jash', mood: 'nervous', text: 'The... restaurant is going through a crispy bit shortage?' },
     { speaker: 'girlfriend', mood: 'angry', text: 'JASH. You ate it in the street. Like a raccoon.', happy: -12 },
-    { speaker: 'girlfriend', mood: 'smug', text: 'Hmph. You are not getting my leftovers tonight. ...Okay you are. But I am sulking.' },
+    { speaker: 'girlfriend', mood: 'smug', text: 'You are not getting my leftovers tonight. ...Okay you are. But I am sulking.' },
   ],
 
   // ---------------- MISSION 004: TILL 7 AM ----------------
   // Jash's own idea: Ishi does not ask for it.
   m004_intro: [
-    { speaker: 'thought', text: 'Ichi is humming again. The same old songs. Our songs.' },
+    { speaker: 'thought', text: 'Ishi is humming again. The same old songs. Our songs.' },
     { speaker: 'thought', text: 'Kiska Rasta Dekhe. The first song she ever sent me. Mere dost sutta leke aagaye room pe...' },
-    { speaker: 'jash', mood: 'happy', text: 'Wait. WOOOOOOH. Idea.' },
+    { speaker: 'jash', mood: 'happy', text: 'Wait. Idea.' },
     { speaker: 'jash', mood: 'smug', text: 'Seven songs. OUR seven songs. One playlist. Then the beach, at night, until the sun comes up.' },
     { speaker: 'jash', mood: 'nervous', text: "Don't tell her. Act normal. Act... normal." },
     { speaker: 'thought', text: 'Seven songs, hidden all over Ocean Drive. Glowing cassettes. (Press M for the big map.)' },
@@ -272,15 +272,15 @@ export const DIALOGUE = {
   ],
   m004_nag: [
     [{ speaker: 'girlfriend', mood: 'smug', text: 'Why are you smiling at your phone? Hmm? HMM?' }],
-    [{ speaker: 'girlfriend', mood: 'happy', text: 'You are being suspicious. I like it. Hihihihihi.' }],
+    [{ speaker: 'girlfriend', mood: 'happy', text: 'You are being suspicious. I like it.' }],
     [{ speaker: 'girlfriend', mood: 'neutral', text: 'Jash. You were humming Samjho Na. Badly. On purpose?' }],
   ],
   m004_invite: [
-    { speaker: 'jash', mood: 'smug', text: 'Ichi. Shoes on. I made you something.' },
+    { speaker: 'jash', mood: 'smug', text: 'Ishi. Shoes on. I made you something.' },
     { speaker: 'girlfriend', mood: 'happy', text: 'Oooooh. What is it? Is it food?' },
     { speaker: 'jash', mood: 'smug', text: 'Better. The beach. Right now.' },
     { speaker: 'girlfriend', mood: 'nervous', text: 'The BEACH? At NIGHT? Right NOW?' },
-    { speaker: 'girlfriend', mood: 'love', text: '...Give me two minutes. Okie, ten. Okie, twenty.' },
+    { speaker: 'girlfriend', mood: 'love', text: '...Give me two minutes. Okay, ten. Okay, twenty.' },
   ],
   m004_beach_arrive: [
     { speaker: 'thought', text: 'The sand is still warm. The sea is loud. The city is asleep.' },
@@ -302,13 +302,13 @@ export const DIALOGUE = {
   // ---------------- MISSION 005: TWO PLAYER MODE ----------------
   m005_intro: [
     { speaker: 'thought', text: 'An arcade. Player Two Arcade. She is literally calling herself player two.' },
-    { speaker: 'jash', mood: 'happy', text: 'LETSGOOO. I am going to destroy every high score in there.' },
+    { speaker: 'jash', mood: 'happy', text: 'I am going to destroy every high score in there.' },
   ],
   m005_arrive: [
     { speaker: 'girlfriend', mood: 'happy', text: 'You came! Okay. Five machines. We play ALL of them.' },
     { speaker: 'girlfriend', mood: 'smug', text: 'I will read the instructions. You will do the hard parts. Teamwork.' },
     { speaker: 'jash', mood: 'smug', text: 'And air hockey?' },
-    { speaker: 'girlfriend', mood: 'smug', text: 'Air hockey is where I destroy you. Hihihihihi.' },
+    { speaker: 'girlfriend', mood: 'smug', text: 'Air hockey is where I destroy you.' },
   ],
   m005_tips: [
     [{ speaker: 'girlfriend', mood: 'neutral', text: 'I read the instructions for the door game: stand on a plate, the door with the same letter opens. Easy.' }],
@@ -321,7 +321,7 @@ export const DIALOGUE = {
   m005_done: [
     { speaker: 'jash', mood: 'smug', text: 'Five games. All done. And for player two...' },
     { speaker: 'thought', text: 'He hands over the white bunny.' },
-    { speaker: 'girlfriend', mood: 'love', text: 'MY BUNNY! You actually got it! Hihihihihi.', happy: 12 },
+    { speaker: 'girlfriend', mood: 'love', text: 'MY BUNNY! You actually got it!', happy: 12 },
     { speaker: 'girlfriend', mood: 'smug', text: 'Okay. You carried. I read the instructions. And I won air hockey. Fair.' },
     { speaker: 'girlfriend', mood: 'love', text: 'It does take two, Kuchupuchu.' },
   ],
@@ -339,9 +339,9 @@ export const DIALOGUE = {
   ],
   m006_door: [
     { speaker: 'thought', text: 'A door. In the alley. With a keypad and a tiny glowing slot.' },
-    { speaker: 'sign', text: 'A voice through the slot: "Password."' },
+    { speaker: 'sign', name: 'Voice', text: '"Password."' },
     { speaker: 'jash', mood: 'nervous', text: 'Uh... please?' },
-    { speaker: 'sign', text: '"Eight digits. It is a date. The most important one."' },
+    { speaker: 'sign', name: 'Voice', text: '"Eight digits. It is a date. The most important one."' },
   ],
   m006_door_open: [{ speaker: 'thought', text: 'The door is open. I can hear the bass from here.' }],
   m006_arrive: [
@@ -357,7 +357,7 @@ export const DIALOGUE = {
   m006_teach_after: [
     { speaker: 'thought', text: 'She did the shoulder. She did the hand. She turned the wrong way and walked into the DJ booth.' },
     { speaker: 'jash', mood: 'smug', text: 'Aapse na ho paaye.' },
-    { speaker: 'ishi_club', mood: 'angry', text: 'HMPH. The floor was slippery.' },
+    { speaker: 'ishi_club', mood: 'angry', text: 'The floor was slippery. Obviously.' },
     { speaker: 'ishi_club', mood: 'smug', text: 'Forget hook steps. Freestyle. Chunnari Chunnari. Let us GO.' },
   ],
   m006_dance_before: [{ speaker: 'ishi_club', mood: 'love', text: 'Our song is next. Dance like a chhamiya, Jash.' }],
@@ -403,11 +403,11 @@ export const DIALOGUE = {
     { speaker: 'system', text: 'Reason: the fraction of brain cells these two have only combine to one, and we are short on resources.' },
     { speaker: 'officer', mood: 'smug', text: 'Congratulations. Your brain cell. Please sign here.' },
     { speaker: 'thought', text: 'Two men wheel in a HUGE box with a ribbon on it.' },
-    { speaker: 'jash', mood: 'happy', text: 'WOOOOOOH. Is the brain cell in there? It must be massive.' },
+    { speaker: 'jash', mood: 'happy', text: 'Is the brain cell in there? It must be massive.' },
     { speaker: 'thought', text: 'He opens it. Inside: packing peanuts. More packing peanuts. And one tiny key.' },
     { speaker: 'jash', mood: 'nervous', text: '...A key? For what?' },
     { speaker: 'officer', mood: 'neutral', text: 'Not my department.' },
-    { speaker: 'girlfriend', mood: 'smug', text: 'Hihihihihi. You will figure it out. One brain cell, remember.' },
+    { speaker: 'girlfriend', mood: 'smug', text: 'You will figure it out. One brain cell, remember.' },
   ],
   officer_after: [{ speaker: 'officer', mood: 'neutral', text: 'You are approved. Please leave. I have other couples.' }],
   screw_lines: [
@@ -434,7 +434,6 @@ export const DIALOGUE = {
     },
   ],
   m007_intro_yes: [
-    { speaker: 'girlfriend', mood: 'love', text: 'LETSGOOO. Wait, that is your word. I am borrowing it.' },
     { speaker: 'thought', text: 'The taxi stand is by the beach. (Press B any time to look at the scrapbook.)' },
   ],
   m007_intro_window: [
@@ -448,7 +447,7 @@ export const DIALOGUE = {
   ],
   m007_show: [
     { speaker: 'jash', mood: 'smug', text: 'Five places. Every souvenir. Every photo. One scrapbook.' },
-    { speaker: 'girlfriend', mood: 'love', text: 'Give it. GIVE IT. Okie. Okie okie okie.' },
+    { speaker: 'girlfriend', mood: 'love', text: 'Give it. GIVE IT.' },
   ],
   m007_after: [
     { speaker: 'girlfriend', mood: 'sad', text: 'I am not crying. The Kallu page just... got me.' },
@@ -461,9 +460,9 @@ export const DIALOGUE = {
     { speaker: 'girlfriend', mood: 'neutral', text: 'Jash. Panda thaani laa do na. And pass me the moteri.' },
     { speaker: 'jash', mood: 'nervous', text: 'The... what? Panda? Is that a new kind of panda?' },
     { speaker: 'girlfriend', mood: 'angry', text: 'Excuse me?! YOU made this language. YOU. Back in the fiso days.' },
-    { speaker: 'girlfriend', mood: 'smug', text: 'And now I speak it better than you. Hmph.' },
+    { speaker: 'girlfriend', mood: 'smug', text: 'And now I speak it better than you.' },
     { speaker: 'jash', mood: 'nervous', text: 'In my defence, I invent a LOT of things.' },
-    { speaker: 'girlfriend', mood: 'happy', text: 'Okie. Lesson time. Your own language. Come here.' },
+    { speaker: 'girlfriend', mood: 'happy', text: 'Lesson time. Your own language. Come here.' },
   ],
   m008_lesson: [
     { speaker: 'girlfriend', mood: 'smug', text: 'I say a word. You tell me how YOU would say it. The Jash way.' },
@@ -480,7 +479,7 @@ export const DIALOGUE = {
   ],
   m008_give: [
     { speaker: 'jash', mood: 'smug', text: 'One panda thaani, madam. And here is your moteri.' },
-    { speaker: 'girlfriend', mood: 'love', text: 'Hihihihihi. Thank you. Now order chuchi for dinner and nobody gets hurt.', happy: 10 },
+    { speaker: 'girlfriend', mood: 'love', text: 'Thank you. Now order chuchi for dinner and nobody gets hurt.', happy: 10 },
     { speaker: 'jash', mood: 'happy', text: 'Bhai saath hai.' },
   ],
 
@@ -510,14 +509,14 @@ export const DIALOGUE = {
   ],
   m010_end: [
     { speaker: 'ishi_rooftop', mood: 'love', text: 'Happy anniversary, Kuchupuchu.', happy: 100 },
-    { speaker: 'jash', mood: 'love', text: 'Happy anniversary, Ichi.' },
+    { speaker: 'jash', mood: 'love', text: 'Happy anniversary, Ishi.' },
     { speaker: 'thought', text: 'Two years. Somewhere downstairs, a screen is still playing songs with the lyrics on.' },
   ],
   m010_kiss: [
     { speaker: 'thought', text: 'He leans in and kisses her on the cheek.' },
     { speaker: 'ishi_rooftop', mood: 'love', text: 'Hihihihihi.' },
   ],
-  m010_fireworks: [{ speaker: 'jash', mood: 'happy', text: 'WOOOOOOH. Fireworks?! Did you plan this?' }, { speaker: 'ishi_rooftop', mood: 'smug', text: 'Maybe. Hihihihihi.' }],
+  m010_fireworks: [{ speaker: 'jash', mood: 'happy', text: 'WOOOOOOH. Fireworks?! Did you plan this?' }, { speaker: 'ishi_rooftop', mood: 'smug', text: 'Maybe.' }],
   m010_party: [
     { speaker: 'ishi_rooftop', mood: 'smug', text: 'One more thing. Turn around.' },
     { speaker: 'thought', text: 'Wait. Is that... everyone?' },
@@ -541,7 +540,7 @@ export const DIALOGUE = {
     { speaker: 'shopkeeper', mood: 'happy', text: 'Welcome to Petal Pushers! Let me guess...' },
     { speaker: 'shopkeeper', mood: 'smug', text: "Phone buzzed. 'URGENT: GIRLFRIEND NOT HAPPY.' Am I right?" },
     { speaker: 'jash', mood: 'nervous', text: 'How did you-' },
-    { speaker: 'shopkeeper', mood: 'neutral', text: 'Son, you come in here every time. Panicked. Slightly late. Biting your nails.' },
+    { speaker: 'shopkeeper', mood: 'neutral', text: 'Son, you come in here every time. Panicked. Out of breath.' },
     { speaker: 'shopkeeper', mood: 'smug', text: 'And every time you pick the right ones. Annoying, honestly. Bad for business.' },
     {
       speaker: 'shopkeeper',
@@ -596,7 +595,7 @@ export const DIALOGUE = {
   apt_tv: [
     { speaker: 'thought', text: 'The Notebook. Paused at 00:04. It has been paused at 00:04 for two years.' },
   ],
-  apt_fridge: [{ speaker: 'thought', text: "Hot sauce, half a lemon, and Ichi's leftovers. ...Mine now." }],
+  apt_fridge: [{ speaker: 'thought', text: "Hot sauce, half a lemon, and Ishi's leftovers. ...Mine now." }],
   apt_bed: [{ speaker: 'thought', text: 'No time for naps. Also no time to talk till 5 AM. ...Okay, maybe till 5 AM.' }],
   apt_window: [{ speaker: 'thought', text: 'The sunset is doing that thing again. It always seems to be sunset here.' }],
   apt_plant: [{ speaker: 'thought', text: 'A plant named Gerald. Gerald has heard every song we have ever sung. Badly.' }],
@@ -608,26 +607,26 @@ export const DIALOGUE = {
 
   locked_cafe: [
     { speaker: 'sign', text: 'SOCIAL CAFE - CLOSED FOR A PRIVATE EVENT.' },
-    { speaker: 'thought', text: 'Social. Our first date. Banarasi patialas, crispy corn, and singing so loud everyone stared. (It opens in the final mission.)' },
+    { speaker: 'thought', text: 'Social. Our first date. Banarasi patialas, crispy corn, and singing so loud everyone stared.' },
   ],
   locked_restaurant: [
     { speaker: 'sign', text: "CHILLY'S - Sushi! Pizza! Biryani! Everything! Opening for dinner soon." },
-    { speaker: 'thought', text: "Smells amazing. I'll come back when I'm on a food mission." },
+    { speaker: 'thought', text: 'Smells amazing.' },
   ],
   locked_karaoke: [
     { speaker: 'sign', text: 'PLAYER TWO ARCADE - "Single players: please come back with a friend."' },
-    { speaker: 'thought', text: 'I need my player two. (Opens in a future mission.)' },
+    { speaker: 'thought', text: 'I need my player two.' },
   ],
   locked_tower: [
     { speaker: 'sign', text: 'SKYLINE TOWER - ROOFTOP ACCESS: RESERVED.' },
-    { speaker: 'thought', text: 'Reserved? For who? (Coming in a future mission.)' },
+    { speaker: 'thought', text: 'Reserved? For who?' },
   ],
   road_closed: [{ speaker: 'sign', text: 'ROAD CLOSED. The rest of the city is still being built.' }],
-  sandcastle: [{ speaker: 'thought', text: "Someone wrote 'JASH + ICHI' on this sandcastle. And drew a screw next to it. ...Who did this?" }],
+  sandcastle: [{ speaker: 'thought', text: "Someone wrote 'JASH + ISHI' on this sandcastle. And drew a screw next to it. ...Who did this?" }],
   mailbox: [{ speaker: 'thought', text: 'A mailbox. Somebody left a love letter half-sticking out. Not yours to read. Yet.' }],
   hyryder: [
     { speaker: 'thought', text: 'The Hyryder. Black. Shiny. Parked slightly crooked, as always.' },
-    { speaker: 'thought', text: 'The aux cable has belonged to Ichi since day one. I do not make the rules.' },
+    { speaker: 'thought', text: 'The aux cable has belonged to Ishi since day one. I do not make the rules.' },
   ],
   messi_jersey: [
     { speaker: 'thought', text: 'Wait. Sky blue and white. Number 10.' },
@@ -657,14 +656,13 @@ export const BARKS = {
     'Excuse me, which way to the beach? ...Oh. Right. The giant ocean.',
     'I came for one week. That was two years ago.',
   ],
-  jogger: ["Can't stop! Leg day!", 'Flower shop? East, right after the big tower! Keep running!', 'You again? Late for something again?'],
+  jogger: ["Can't stop! Leg day!", 'Flower shop? East, right after the big tower! Keep running!', 'You again? Running somewhere again?'],
   grandma: [
     'You look like a young man in trouble. Flowers. It is always flowers.',
-    'Stop biting your nails, beta. Your hands will fall off.',
-    'Make her chai. Fifty years married, chai fixes everything.',
+    'Fifty years married, beta. Just listen to her. Then do the opposite of what you planned.',
   ],
   skater: ['Yo, nice linen shirt.', 'Girlfriend mad? Classic. Mine too. Probably.', 'Watch out for the cars, man. They never stop.'],
-  vendor: ['Golgappe! Fresh golgappe! ...Okay, coconuts. But imagine golgappe.', 'Ocean Drive, my friend. Where love goes to get sunburnt.'],
+  vendor: ['Coconuts! Fresh coconuts!', 'Ocean Drive, my friend. Where love goes to get sunburnt.'],
   sunbather: ["Shh. I'm working on my tan.", 'Somebody wrote names on that sandcastle. Cute.'],
   cat: ['Meow.', 'Mrrrow?', '...meow.'],
 };

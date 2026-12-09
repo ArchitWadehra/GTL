@@ -251,7 +251,7 @@ export const LOCATIONS = {
           y: 94,
           label: 'Talk to the DJ',
           talk: [
-            { speaker: 'sign', text: 'DJ: You two again? Keep it down this time. ...Kidding. Request something.' },
+            { speaker: 'sign', name: 'DJ', text: 'You two again? Keep it down this time. ...Kidding. Request something.' },
             { speaker: 'thought', text: 'He is playing Tu Meri. Of course he is.' },
           ],
         },
@@ -387,7 +387,7 @@ export const LOCATIONS = {
           x: 160,
           y: 84,
           label: 'Talk to the DJ',
-          talk: [{ speaker: 'sign', text: 'DJ: Password people! Respect. Any requests?' }, { speaker: 'jash', mood: 'smug', text: 'Chunnari Chunnari. Obviously.' }],
+          talk: [{ speaker: 'sign', name: 'DJ', text: 'Password people! Respect. Any requests?' }, { speaker: 'jash', mood: 'smug', text: 'Chunnari Chunnari. Obviously.' }],
         },
       ],
     },

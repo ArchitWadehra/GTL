@@ -313,7 +313,17 @@ export default class UIScene extends Phaser.Scene {
       if (when.mood === 'high' && mood < 70) return false;
       return true;
     }).flatMap((g) => g.texts);
-    if (pool.length) this.textToast(pool[Math.floor(Math.random() * pool.length)]);
+    // never repeat a text until every possible one has been sent
+    let sent = GameState.getFlag('texts_sent') || [];
+    let fresh = pool.filter((t) => !sent.includes(t));
+    if (!fresh.length) {
+      sent = [];
+      fresh = pool;
+    }
+    if (!fresh.length) return;
+    const msg = fresh[Math.floor(Math.random() * fresh.length)];
+    GameState.setFlag('texts_sent', [...sent, msg]);
+    this.textToast(msg);
   }
 
   toast(msg, icon) {
