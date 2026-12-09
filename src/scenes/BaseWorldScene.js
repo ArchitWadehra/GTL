@@ -57,7 +57,7 @@ export default class BaseWorldScene extends Phaser.Scene {
     cam.setRoundPixels(true);
     cam.fadeIn(350, 18, 11, 28);
 
-    this.physics.add.collider(this.player, this.blockers);
+    this.blockCollider = this.physics.add.collider(this.player, this.blockers);
     this.npcs.forEach((n) => this.physics.add.collider(this.player, n));
 
     // objective marker (pink bouncing arrow)
@@ -264,7 +264,13 @@ export default class BaseWorldScene extends Phaser.Scene {
     });
   }
 
+  // where to put Jash if the game is loaded from here (CityScene changes it on the jetski)
+  savedPosition() {
+    return { x: this.player.x, y: this.player.y, facing: this.player.facing };
+  }
+
   refreshCarry() {
+    if (this.riding) return;
     const carry = GameState.state.carrying;
     this.player.setCarry(carry ? carry.texture : null);
   }
@@ -349,7 +355,8 @@ export default class BaseWorldScene extends Phaser.Scene {
   openOverlay(key) {
     if (this.transitioning || !this.ui || this.ui.isBusy()) return;
     if (this.scene.isPaused()) return;
-    GameState.setLocation(this.scene.key, this.player.x, this.player.y, this.player.facing);
+    const sp = this.savedPosition();
+    GameState.setLocation(this.scene.key, sp.x, sp.y, sp.facing);
     GameState.save();
     this.ui.hidePrompt();
     AudioManager.sfx('select');

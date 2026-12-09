@@ -361,12 +361,12 @@ export const DIALOGUE = {
     { speaker: 'ishi_club', mood: 'smug', text: 'Forget hook steps. Freestyle. Chunnari Chunnari. Let us GO.' },
   ],
   m006_dance_before: [{ speaker: 'ishi_club', mood: 'love', text: 'Our song is next. Dance like a chhamiya, Jash.' }],
-  m006_dip: [
-    { speaker: 'thought', text: 'The last beat drops. He spins her out, pulls her back in... and dips her.' },
+  m006_spin: [
+    { speaker: 'thought', text: 'The last beat drops. He lifts her hand and she spins. Once. Twice.' },
     { speaker: 'ishi_club', mood: 'love', text: '...okay. That was smooth.' },
     { speaker: 'jash', mood: 'love', text: 'I know.' },
   ],
-  m006_after: [{ speaker: 'ishi_club', mood: 'love', text: 'Same time next week? Same club. Same dip.' }],
+  m006_after: [{ speaker: 'ishi_club', mood: 'love', text: 'Same time next week? Same club. Same spin.' }],
 
   // ---------------- MISSION 009: THE DEPARTMENT OF TELEPATHY ----------------
   m009_intro: [
@@ -526,10 +526,10 @@ export const DIALOGUE = {
   friend_mehek: [{ speaker: 'mehek', mood: 'happy', text: "Congratulations! I can't believe you finally cleaned your room." }],
   friend_archit: [{ speaker: 'archit', mood: 'smug', text: "This was all Claude's Plan." }],
   friend_adarsh: [{ speaker: 'adarsh', mood: 'happy', text: 'YAYYYYYYYYYYYYYY' }],
-  friend_mardav: [{ speaker: 'mardav', mood: 'sad', text: 'FULL yaar. Lost again.' }, { speaker: 'mardav', mood: 'happy', text: '2 years! Happy for you man.' }],
-  friend_karni: [{ speaker: 'karni', mood: 'smug', text: 'So when is the party?' }, { speaker: 'thought', text: 'He is wearing sunglasses. At night.' }],
-  friend_ayush: [{ speaker: 'thought', text: 'Ayush is staring at his cards. He did not hear a single word.' }, { speaker: 'ayush', mood: 'nervous', text: 'Not now bro. Big hand.' }],
-  friend_ankur: [{ speaker: 'ankur', mood: 'smug', text: 'Shh. He is bluffing.' }, { speaker: 'thought', text: 'Ankur does not look up from the table either.' }],
+  friend_mardav: [{ speaker: 'mardav', mood: 'sad', text: 'Lost again. These cards hate me.' }, { speaker: 'mardav', mood: 'happy', text: 'FULL YAAR! 2 years! Happy for you man.' }],
+  friend_karni: [{ speaker: 'karni', mood: 'smug', text: 'So when is the party?' }],
+  friend_ayush: [{ speaker: 'ayush', mood: 'neutral', text: 'Oh. Congrats bro.' }, { speaker: 'thought', text: 'He did not look up from his cards once.' }],
+  friend_ankur: [{ speaker: 'ankur', mood: 'neutral', text: 'Ya ya, congrats. Happy anniversary.' }, { speaker: 'ankur', mood: 'smug', text: 'Raise.' }],
   friend_nikhil: [{ speaker: 'nikhil', mood: 'happy', text: 'Congratulations, you two! Two years!' }, { speaker: 'thought', text: '*clap clap clap*' }],
   friend_suvarchala: [{ speaker: 'suvarchala', mood: 'happy', text: 'Congratulations! So so happy for you guys.' }, { speaker: 'thought', text: '*clap clap clap*' }],
   friend_aish: [{ speaker: 'aish', mood: 'happy', text: 'A toast! To Jash and Ishi. Happy anniversary!' }, { speaker: 'thought', text: 'Clink.' }],
@@ -624,6 +624,10 @@ export const DIALOGUE = {
   road_closed: [{ speaker: 'sign', text: 'ROAD CLOSED. The rest of the city is still being built.' }],
   sandcastle: [{ speaker: 'thought', text: "Someone wrote 'JASH + ISHI' on this sandcastle. And drew a screw next to it. ...Who did this?" }],
   mailbox: [{ speaker: 'thought', text: 'A mailbox. Somebody left a love letter half-sticking out. Not yours to read. Yet.' }],
+  jetski_ride: [
+    { speaker: 'jash', mood: 'happy', text: 'Okay. This is officially the best thing on this beach.' },
+    { speaker: 'thought', text: 'Ride around the water. Press E to go back to the beach.' },
+  ],
   hyryder: [
     { speaker: 'thought', text: 'The Hyryder. Black. Shiny. Parked slightly crooked, as always.' },
     { speaker: 'thought', text: 'The aux cable has belonged to Ishi since day one. I do not make the rules.' },

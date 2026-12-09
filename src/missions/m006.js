@@ -3,7 +3,7 @@
 //  City: a hidden door in the alley behind the Hyryder block
 //  (keypad mini-game 'club_keypad', the code is their date).
 //  Club: teach Ishi the hook step ('saree_lesson'), then dance
-//  to Chunnari Chunnari ('chunnari_dance') and end with a dip.
+//  to Chunnari Chunnari ('chunnari_dance') and end with a spin.
 // ============================================================
 import MissionManager from '../systems/MissionManager.js';
 import GameState from '../systems/GameState.js';
@@ -94,7 +94,7 @@ function setupClub(scene) {
           onEnd: () =>
             scene.startMinigame('chunnari_dance', (ok) => {
               AudioManager.playFile('songs/chunnari.mp3', 'chunnari');
-              if (ok) scene.time.delayedCall(300, () => dip(scene, npc));
+              if (ok) scene.time.delayedCall(300, () => spin(scene, npc));
             }),
         });
       }
@@ -108,8 +108,8 @@ function setupClub(scene) {
   }
 }
 
-// the big finish: spin, pull in, dip
-function dip(scene, ishi) {
+// the big finish: he holds her hand up and she twirls (two full turns)
+function spin(scene, ishi) {
   const p = scene.player;
   runCutscene(scene, [
     { fadeOut: 300 },
@@ -124,21 +124,27 @@ function dip(scene, ishi) {
     { fadeIn: 300 },
     {
       call: (sc, next) => {
-        sc.tweens.add({ targets: ishi, angle: 360, duration: 600, ease: 'Sine.inOut' });
-        sc.time.delayedCall(700, () => {
-          ishi.setAngle(0);
-          sc.tweens.add({ targets: ishi, angle: -55, x: ishi.x - 2, y: ishi.y + 4, duration: 500, ease: 'Back.out' });
-          AudioManager.sfx('heart');
-          hearts(sc, ishi.x - 6, ishi.y - 20, 20);
-          sc.time.delayedCall(700, next);
+        const order = ['down', 'right', 'up', 'left'];
+        let i = 0;
+        const y0 = ishi.y;
+        sc.time.addEvent({
+          delay: 110,
+          repeat: 8,
+          callback: () => {
+            ishi.face(order[i % 4]);
+            ishi.y = y0 - (i % 2 ? 1 : 0);
+            i++;
+            if (i > 8) {
+              ishi.y = y0;
+              ishi.face('left');
+              AudioManager.sfx('heart');
+              hearts(sc, ishi.x, ishi.y - 20, 20);
+              sc.time.delayedCall(600, next);
+            }
+          },
         });
       },
     },
-    { say: 'm006_dip' },
-    {
-      call: (sc, next) => {
-        sc.tweens.add({ targets: ishi, angle: 0, x: ishi.x + 2, y: ishi.y - 4, duration: 400, onComplete: () => next() });
-      },
-    },
+    { say: 'm006_spin' },
   ], () => EventBus.emit('story:event', 'm006:dip'));
 }

@@ -44,6 +44,25 @@ export function generateExtras(scene) {
     P(25, 7, '#5a5a6a');
   });
 
+  // the jetski at the beach (faces right; flipped in code to face left)
+  sprite(scene, 'jetski', 34, 16, ({ R, P }) => {
+    R(3, 9, 26, 4, '#f4f1ea'); // hull
+    R(5, 13, 22, 1, '#c9c4d6');
+    R(29, 9, 2, 3, '#f4f1ea'); R(31, 9, 2, 2, '#f4f1ea'); // pointy nose
+    R(2, 8, 4, 3, '#f4f1ea');
+    R(3, 11, 28, 1, '#ff3d8b'); // pink racing stripe
+    R(20, 10, 9, 1, '#ff7eb6');
+    R(5, 6, 22, 3, '#ffffff'); // deck
+    R(18, 5, 9, 2, '#ff3d8b'); // front cowl
+    R(19, 5, 4, 1, '#ffa0c8');
+    R(8, 4, 9, 3, '#2a2236'); // seat
+    R(9, 4, 6, 1, '#4a3d5c');
+    R(22, 1, 1, 5, '#3a3448'); // handlebar post
+    R(20, 1, 5, 1, '#3a3448');
+    P(20, 1, '#16141c'); P(24, 1, '#16141c');
+    R(27, 7, 2, 1, '#9fe8ff'); // windshield glint
+  });
+
   // the Messi jersey: sky blue and white stripes, number 10
   sprite(scene, 'item_jersey', 16, 16, ({ R }) => {
     R(3, 2, 10, 13, '#ffffff');

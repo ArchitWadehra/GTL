@@ -206,6 +206,8 @@ function drawHairFront(R, P, L, b, hair, hairD, hairL) {
       P(6, 1 + b, hair); P(8, 1 + b, hair); P(9, 1 + b, hair); P(12, 1 + b, hair);
       R(5, 5 + b, 2, 3, hair); R(13, 5 + b, 2, 3, hair); // sideburns
       R(6, 5 + b, 8, 1, hair); // hairline sits low on the forehead
+      R(6, 1 + b, 8, 1, hair); R(4, 3 + b, 1, 3, hair); R(15, 3 + b, 1, 3, hair); // fuller, rounder top
+      P(9, 6 + b, hair); P(10, 6 + b, hairD); P(12, 6 + b, hair); // fringe falls onto the forehead (not a flat line)
       P(8, 5 + b, hairD); P(11, 5 + b, hairD);
       P(8, 2 + b, hairL); P(9, 3 + b, hairL); P(11, 2 + b, hairL); P(12, 3 + b, hairL);
       R(5, 4 + b, 1, 2, hairD); R(14, 4 + b, 1, 3, hairD);
@@ -217,6 +219,8 @@ function drawHairFront(R, P, L, b, hair, hairD, hairL) {
       R(7, 1 + b, 6, 1, hair); // smooth crown
       R(5, 5 + b, 2, 6, hair); R(13, 5 + b, 2, 6, hair); // frame the face
       R(6, 5 + b, 3, 1, hair); R(11, 5 + b, 3, 1, hair); // hairline, parted in the middle
+      R(7, 0 + b, 6, 1, hair); R(4, 3 + b, 1, 3, hair); R(15, 3 + b, 1, 3, hair); // more volume on top
+      P(7, 6 + b, hair); P(12, 6 + b, hair); P(8, 6 + b, hairD); P(11, 6 + b, hairD); // curtain bangs sweep out from the part
       P(6, 6 + b, hair); P(13, 6 + b, hair); P(6, 11 + b, hair); P(13, 11 + b, hair);
       P(9, 2 + b, hairD); P(10, 3 + b, hairD); P(9, 4 + b, hairD); // middle part
       P(7, 2 + b, hairL); P(8, 3 + b, hairL); P(12, 2 + b, hairL); P(6, 6 + b, hairL); P(13, 8 + b, hairL);
@@ -232,6 +236,7 @@ function drawHairFront(R, P, L, b, hair, hairD, hairL) {
       R(6, 2 + b, 8, 3, hair); R(5, 3 + b, 10, 2, hair);
       R(5, 5 + b, 1, 2, hair); R(14, 5 + b, 1, 2, hair);
       R(6, 5 + b, 8, 1, hair); P(9, 5 + b, hairD);
+      R(7, 1 + b, 6, 1, hair); P(10, 6 + b, hair); P(11, 6 + b, hairD); // little fringe
       P(8, 2 + b, hairL); P(9, 2 + b, hairL);
       break;
     case 'balding':
@@ -388,7 +393,9 @@ function drawSide(ctx, ox, oy, L, frame) {
       R(6, 3 + b, 7, 2, hair);
       R(5, 4 + b, 4, 7, hair);
       R(9, 5 + b, 4, 1, hair); // hairline down to the brow
-      P(13, 5 + b, L.lashes ? hair : L.skin);
+      R(7, 1 + b, 6, 1, hair); R(13, 3 + b, 1, 3, hair); P(14, 4 + b, hair); // fringe juts forward: a less egg-shaped head
+      R(4, 4 + b, 1, 6, hair); // fuller at the back
+      P(12, 6 + b, hairD);
       P(8, 2 + b, hairL); P(10, 3 + b, hairL); P(6, 6 + b, hairL);
       R(5, 9 + b, 1, 2, hairD);
       if (L.hairStyle === 'wavy') { P(7, 1 + b, hair); P(10, 1 + b, hair); }

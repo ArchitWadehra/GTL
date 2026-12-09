@@ -21,6 +21,9 @@ export const CITY_BUILDINGS = [
   { id: 'office', style: 'office', x: 88, w: 9, h: 10, name: 'The Office', locked: 'locked_office' },
 ];
 
+// the jetski Jash can ride, waiting at the water's edge (feet position in tiles)
+export const CITY_JETSKI = { x: 10.5, y: 30.4 };
+
 export const CROSS_STREET = { x: 26, w: 4 };
 export const CROSSWALK_X = 31;
 

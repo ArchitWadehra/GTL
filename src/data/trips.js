@@ -268,8 +268,9 @@ export const TRIPS = {
         y: 112,
         label: 'Look at the flower pendant',
         lines: [
-          { speaker: 'thought', text: 'Shopping day. A single dark pink flower on a little necklace. She picked it in one second.' },
-          { speaker: 'girlfriend', mood: 'love', text: 'I still wear it. You know I still wear it.' },
+          { speaker: 'thought', text: 'Shopping day. Jash got her a little necklace with a single dark pink flower.' },
+          { speaker: 'girlfriend', mood: 'sad', text: 'And I lost it before I could even wear it once. I was SO upset.' },
+          { speaker: 'girlfriend', mood: 'love', text: 'But look. Here it is. At least in here, I get to keep it forever.' },
         ],
       },
       {

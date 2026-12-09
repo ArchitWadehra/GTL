@@ -11,7 +11,7 @@ import GameState from '../systems/GameState.js';
 import EventBus from '../systems/EventBus.js';
 import { TILE } from '../config.js';
 import {
-  CITY_W, CITY_H, CITY_BUILDINGS, CITY_PROPS, CITY_NPCS, CITY_CARS, CITY_SPAWNS, CITY_ZONES, CITY_JERSEY,
+  CITY_W, CITY_H, CITY_BUILDINGS, CITY_PROPS, CITY_NPCS, CITY_CARS, CITY_SPAWNS, CITY_ZONES, CITY_JERSEY, CITY_JETSKI,
   CROSS_STREET, buildCityGrid, alleyFences,
 } from '../data/maps/city.js';
 
@@ -112,6 +112,8 @@ export default class CityScene extends BaseWorldScene {
       this.addInteractable({ x: spr.x, y: spr.y, label: a.kind ? `Pet ${a.name} (${a.kind})` : `Pet the ${a.name.toLowerCase()}`, action: () => this.petAnimal(a, spr) });
       return spr;
     });
+
+    this.buildJetski();
 
     // the Messi jersey, hidden in an alley
     if (!GameState.hasItem('messi_jersey')) {
@@ -225,7 +227,116 @@ export default class CityScene extends BaseWorldScene {
     this.tweens.add({ targets: t, y: t.y - 12, alpha: 0, duration: 900, onComplete: () => t.destroy() });
   }
 
+  // ------------------------------------------------ the jetski
+  buildJetski() {
+    const dock = { x: CITY_JETSKI.x * TILE, y: CITY_JETSKI.y * TILE };
+    this.jetDock = dock;
+    this.riding = false;
+    this.jetski = this.add.image(dock.x, dock.y, 'jetski').setOrigin(0.5, 1).setDepth(dock.y);
+    this.jetRider = this.add.image(0, 0, 'char_jash', 6).setOrigin(0.5, 0).setCrop(0, 0, 20, 21).setVisible(false);
+    this.tweens.add({ targets: this.jetski, angle: { from: -2, to: 2 }, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+    this.wakeAt = 0;
+    this.addInteractable({
+      x: () => (this.riding ? this.player.x : dock.x),
+      y: () => (this.riding ? this.player.y : dock.y - 10),
+      range: 24,
+      priority: 5,
+      promptY: () => (this.riding ? this.player.y - 34 : dock.y - 30),
+      label: () => (this.riding ? 'Back to the beach' : 'Ride the jetski'),
+      action: () => (this.riding ? this.leaveJetski() : this.rideJetski()),
+    });
+  }
+
+  savedPosition() {
+    if (this.riding) return { x: this.jetDock.x, y: 29.2 * TILE, facing: 'up' };
+    return super.savedPosition();
+  }
+
+  rideJetski() {
+    const p = this.player;
+    this.jetBusy = true;
+    this.ui.cutscene++;
+    this.cameras.main.fadeOut(250, 18, 11, 28);
+    this.cameras.main.once('camerafadeoutcomplete', () => {
+      this.riding = true;
+      p.riding = true;
+      p.setCarry(null);
+      p.setVisible(false);
+      p.shadow.setVisible(false);
+      this.blockCollider.active = false;
+      p.setPosition(this.jetDock.x, this.jetDock.y + 20);
+      p.facing = 'right';
+      this.jetRider.setVisible(true);
+      AudioManager.sfx('confirm');
+      this.cameras.main.fadeIn(250, 18, 11, 28);
+      this.ui.cutscene--;
+      this.jetBusy = false;
+      if (!GameState.getFlag('jetski_tip')) {
+        GameState.setFlag('jetski_tip', true);
+        this.say('jetski_ride');
+      }
+    });
+  }
+
+  leaveJetski() {
+    this.jetBusy = true;
+    this.ui.cutscene++;
+    this.cameras.main.fadeOut(250, 18, 11, 28);
+    this.cameras.main.once('camerafadeoutcomplete', () => {
+      this.parkJetski();
+      this.cameras.main.fadeIn(250, 18, 11, 28);
+      this.ui.cutscene--;
+      this.jetBusy = false;
+    });
+  }
+
+  // put Jash back on the sand and the jetski back at its spot
+  parkJetski() {
+    const p = this.player;
+    this.riding = false;
+    p.riding = false;
+    p.setVisible(true);
+    p.shadow.setVisible(true);
+    this.blockCollider.active = true;
+    p.setVelocity(0, 0);
+    p.setPosition(this.jetDock.x, 29.2 * TILE);
+    p.face('up');
+    this.jetRider.setVisible(false);
+    this.jetski.setPosition(this.jetDock.x, this.jetDock.y).setFlipX(false).setDepth(this.jetDock.y);
+    this.refreshCarry();
+  }
+
+  updateJetski(time) {
+    if (!this.riding) return;
+    // a story moment started (a mission cutscene): hop off straight away
+    if (this.ui && this.ui.cutscene > 0 && !this.jetBusy) {
+      this.parkJetski();
+      return;
+    }
+    const p = this.player;
+    // keep him on the water
+    const top = 30.7 * TILE;
+    const bottom = this.worldH - 2;
+    p.x = Phaser.Math.Clamp(p.x, 18, this.worldW - 18);
+    p.y = Phaser.Math.Clamp(p.y, top, bottom);
+    const left = p.facing === 'left';
+    const moving = Math.abs(p.body.velocity.x) + Math.abs(p.body.velocity.y) > 1;
+    const bob = Math.sin(time / 160) * (moving ? 1 : 0.6);
+    this.jetski.setPosition(Math.round(p.x), Math.round(p.y + bob)).setFlipX(left).setDepth(p.y + 1);
+    this.jetRider
+      .setFrame(left ? 3 : 6)
+      .setCrop(0, 0, 20, 21)
+      .setPosition(Math.round(p.x + (left ? 3 : -3)), Math.round(p.y + bob - 31))
+      .setDepth(p.y);
+    if (moving && time > this.wakeAt) {
+      this.wakeAt = time + 70;
+      const w = this.add.ellipse(p.x + (left ? 15 : -15), p.y - 2, 6, 3, 0xffffff, 0.8).setDepth(p.y - 1);
+      this.tweens.add({ targets: w, scaleX: 3, scaleY: 2, alpha: 0, duration: 700, onComplete: () => w.destroy() });
+    }
+  }
+
   updateWorld(time, delta) {
+    this.updateJetski(time);
     const obstacles = [this.player, ...this.cars];
     this.cars.forEach((c) => c.update(time, delta, obstacles));
     this.water.tilePositionX += delta * 0.006;

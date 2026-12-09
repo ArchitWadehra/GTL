@@ -55,7 +55,7 @@ bunny) and a dance pad. Win all five, then give Ishi the bunny.
 A hidden door in the alley next to Social Cafe. The keypad wants a date:
 **18122024**. Inside the secret club, teach Ishi the *saree ke fall sa* hook
 step (she fails, "aapse na ho paaye"), then dance to *Chunnari Chunnari* and
-finish with a dip. Put `public/songs/chunnari.mp3` in for the real song.
+finish with a spin. Put `public/songs/chunnari.mp3` in for the real song.
 
 ## Act 3: The Language Nobody Else Understands
 
@@ -106,5 +106,8 @@ champagne). Free roam after that; talk to everyone.
 | Apartment | 008 |
 | Skyline Tower lobby → Department of Telepathy | 009 |
 | Post box on Ocean Drive | 010 |
+
+Just for fun (no mission): the **jetski** at the water's edge on the west
+beach. Press E to ride it around the sea, E again to go back to the beach.
 
 The "ROAD CLOSED" side street can open in a later act to reveal a new district.

@@ -93,11 +93,41 @@ export default class UIScene extends Phaser.Scene {
     this.tickTexts(delta);
     const busy = this.dialogue.active || this.phone.active || this.cutscene > 0 || this.story.active;
     this.hints.setAlpha(busy ? 0 : 0.75);
-    this.tracker.c.setAlpha(this.story.active || this.trackerHidden ? 0 : 1);
     const world = this.worldKey ? this.scene.get(this.worldKey) : null;
     this.minimap.update(world, MissionManager.currentObjective);
-    this.minimap.c.setAlpha(this.story.active || this.dialogue.active ? 0 : 1);
-    this.happyC.setAlpha(this.story.active ? 0 : 1);
+    // HUD panels turn see-through while Jash is walking underneath them
+    const under = this.hudUnderPlayer(world, time);
+    const a = (k) => (under[k] ? 0.25 : 1);
+    this.tracker.c.setAlpha(this.story.active || this.trackerHidden ? 0 : a('tracker'));
+    this.minimap.c.setAlpha(this.story.active || this.dialogue.active ? 0 : a('minimap'));
+    this.happyC.setAlpha(this.story.active ? 0 : a('stats'));
+    this.xpC.setAlpha(a('stats'));
+  }
+
+  // which HUD panels Jash is standing behind (screen rectangles refreshed twice a second)
+  hudUnderPlayer(world, time) {
+    const out = {};
+    const p = world && world.player;
+    const cam = world && world.cameras && world.cameras.main;
+    if (!p || !cam || !p.active) return out;
+    if (!this.hudRects || time - this.hudRectsAt > 500) {
+      this.hudRectsAt = time;
+      const xb = this.xpC.getBounds();
+      const hb = this.happyC.getBounds();
+      this.hudRects = {
+        stats: new Phaser.Geom.Rectangle(Math.min(xb.x, hb.x), xb.y, Math.max(xb.width, hb.width), hb.bottom - xb.y),
+        tracker: this.tracker.c.getBounds(),
+        minimap: this.minimap.c.getBounds(),
+      };
+    }
+    const sx = (p.x - cam.worldView.x) * cam.zoom;
+    const top = (p.y - 24 - cam.worldView.y) * cam.zoom;
+    const bottom = (p.y - cam.worldView.y) * cam.zoom;
+    const body = new Phaser.Geom.Rectangle(sx - 20, top, 40, bottom - top);
+    for (const [k, r] of Object.entries(this.hudRects)) {
+      if (Phaser.Geom.Intersects.RectangleToRectangle(body, r)) out[k] = true;
+    }
+    return out;
   }
 
   // ------------------------------------------------ dialogue / phone
@@ -172,33 +202,34 @@ export default class UIScene extends Phaser.Scene {
 
   // ------------------------------------------------ XP + hints
   buildXP() {
-    this.xpC = this.add.container(GAME_WIDTH - 16, 16).setDepth(50);
+    this.xpC = this.add.container(GAME_WIDTH - 12, 12).setDepth(50);
     this.xpBg = this.add.graphics();
-    this.xpHeart = this.add.image(-266, 26, 'heart_big').setScale(3);
-    this.xpText = text(this, -244, 12, '', 16, '#fff4ea');
-    this.rankText = text(this, -244, 34, '', 8, '#ff7eb6');
+    this.xpHeart = this.add.image(-200, 19, 'heart_big').setScale(2);
+    this.xpText = text(this, -182, 7, '', 12, '#fff4ea');
+    this.rankText = text(this, -182, 25, '', 8, '#ff7eb6');
     this.xpC.add([this.xpBg, this.xpHeart, this.xpText, this.rankText]);
-    drawPanel(this.xpBg, -290, 0, 290, 54, { alpha: 0.85 });
-    this.tweens.add({ targets: this.xpHeart, scale: 3.4, duration: 400, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+    drawPanel(this.xpBg, -220, 0, 220, 40, { alpha: 0.85 });
+    this.tweens.add({ targets: this.xpHeart, scale: 2.3, duration: 400, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
     this.refreshXP();
   }
 
   refreshXP() {
     const xp = GameState.state.xp;
     this.xpText.setText(`XP ${xp}`);
-    this.rankText.setText(rankFor(xp).title.toUpperCase());
+    this.rankText.setFontSize(8).setText(rankFor(xp).title.toUpperCase());
+    fitText(this.rankText, 172, [8, 7, 6]);
   }
 
   // Ishi's happiness: a heart bar under the XP panel
   buildHappiness() {
-    this.happyC = this.add.container(GAME_WIDTH - 16, 76).setDepth(50);
+    this.happyC = this.add.container(GAME_WIDTH - 12, 56).setDepth(50);
     const g = this.add.graphics();
-    drawPanel(g, -290, 0, 290, 40, { alpha: 0.85, border: 0xff7eb6 });
-    this.happyIcon = this.add.image(-268, 20, 'portrait_girlfriend', 1).setScale(0.6);
-    this.happyLabel = text(this, -246, 8, 'ISHI', 8, '#ff7eb6');
-    this.happyMood = text(this, -16, 8, '', 8, '#fff4ea').setOrigin(1, 0);
-    this.happyBarBg = this.add.rectangle(-246, 24, 230, 8, 0x2a1840).setOrigin(0, 0.5);
-    this.happyBar = this.add.rectangle(-246, 24, 0, 8, 0xff3d8b).setOrigin(0, 0.5);
+    drawPanel(g, -220, 0, 220, 30, { alpha: 0.85, border: 0xff7eb6 });
+    this.happyIcon = this.add.image(-203, 15, 'portrait_girlfriend', 1).setScale(0.42);
+    this.happyLabel = text(this, -186, 5, 'ISHI', 8, '#ff7eb6');
+    this.happyMood = text(this, -10, 5, '', 8, '#fff4ea').setOrigin(1, 0);
+    this.happyBarBg = this.add.rectangle(-186, 20, 174, 6, 0x2a1840).setOrigin(0, 0.5);
+    this.happyBar = this.add.rectangle(-186, 20, 0, 6, 0xff3d8b).setOrigin(0, 0.5);
     this.happyC.add([g, this.happyIcon, this.happyLabel, this.happyMood, this.happyBarBg, this.happyBar]);
     this.refreshHappiness(0, true);
   }
@@ -216,15 +247,15 @@ export default class UIScene extends Phaser.Scene {
     this.happyMood.setText(label);
     this.happyIcon.setFrame(face);
     this.happyBar.setFillStyle(color);
-    const w = (230 * v) / 100;
+    const w = (174 * v) / 100;
     if (instant) this.happyBar.width = w;
     else this.tweens.add({ targets: this.happyBar, width: w, duration: 500, ease: 'Quad.out' });
     if (!delta) return;
     AudioManager.sfx(delta > 0 ? 'heart' : 'locked');
-    const t = text(this, GAME_WIDTH - 60, 124, `${delta > 0 ? '+' : ''}${delta} HAPPINESS`, 8, delta > 0 ? '#ff7eb6' : '#ff8a5c').setOrigin(1, 0);
+    const t = text(this, GAME_WIDTH - 40, 94, `${delta > 0 ? '+' : ''}${delta} HAPPINESS`, 8, delta > 0 ? '#ff7eb6' : '#ff8a5c').setOrigin(1, 0);
     t.setStroke('#1a1020', 4).setDepth(60);
-    this.tweens.add({ targets: t, y: 104, alpha: 0, delay: 700, duration: 700, onComplete: () => t.destroy() });
-    this.tweens.add({ targets: this.happyIcon, scale: 0.8, duration: 150, yoyo: true });
+    this.tweens.add({ targets: t, y: 76, alpha: 0, delay: 700, duration: 700, onComplete: () => t.destroy() });
+    this.tweens.add({ targets: this.happyIcon, scale: 0.55, duration: 150, yoyo: true });
   }
 
   buildHints() {

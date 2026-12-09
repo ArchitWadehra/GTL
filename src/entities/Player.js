@@ -62,6 +62,14 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
 
   update(time, delta) {
     let { x, y } = this.frozen ? { x: 0, y: 0 } : this.readInput();
+    if (this.riding) {
+      // on the jetski: faster, no walking animation (CityScene draws the jetski)
+      const len = Math.hypot(x, y) || 1;
+      this.setVelocity((x / len) * PLAYER_SPEED * 2.2, (y / len) * PLAYER_SPEED * 2.2);
+      if (x) this.facing = x < 0 ? 'left' : 'right';
+      this.setDepth(this.y);
+      return;
+    }
     if (x !== 0 || y !== 0) {
       const len = Math.hypot(x, y);
       this.setVelocity((x / len) * PLAYER_SPEED, (y / len) * PLAYER_SPEED);

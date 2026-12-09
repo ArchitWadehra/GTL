@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import AudioManager from '../systems/AudioManager.js';
 import GameState from '../systems/GameState.js';
 import { SONGS, PLAYLIST_NAME } from '../data/playlist.js';
-import { text, drawPanel } from '../ui/widgets.js';
+import { text, drawPanel, fitText } from '../ui/widgets.js';
 import { GAME_WIDTH as W } from '../config.js';
 
 // The playlist player at the beach: LEFT/RIGHT switch songs, Ishi
@@ -33,7 +33,7 @@ export default class SongPlayerScene extends Phaser.Scene {
     text(this, x0 + 20, 30, `PLAYLIST: "${PLAYLIST_NAME}"`, 8, '#5ce1e6');
     this.trackNo = text(this, x0 + 480, 30, '', 8, '#9c86b8').setOrigin(1, 0);
     this.tape = this.add.image(x0 + 56, 92, 'cassette').setScale(4);
-    this.title = text(this, x0 + 110, 62, '', 16, '#ffe07a');
+    this.title = text(this, x0 + 110, 70, '', 16, '#ffe07a').setOrigin(0, 0.5);
     this.artist = text(this, x0 + 110, 90, '', 8, '#c8b4f0');
     this.dots = this.songs.map((_, i) => this.add.circle(x0 + 116 + i * 22, 118, 5, 0x4a3a60).setStrokeStyle(1, 0x1a1020));
     this.hint = text(this, W / 2, 144, '', 8, '#fff4ea').setOrigin(0.5);
@@ -67,7 +67,8 @@ export default class SongPlayerScene extends Phaser.Scene {
     const s = this.songs[i];
     if (s.file) AudioManager.playFile(s.file, s.tune);
     else AudioManager.playMusic(s.tune);
-    this.title.setText(s.title.toUpperCase());
+    this.title.setFontSize(16).setText(s.title.toUpperCase());
+    fitText(this.title, 370);
     this.artist.setText(s.artist);
     this.trackNo.setText(`TRACK ${i + 1} / ${this.songs.length}`);
     this.tweens.add({ targets: this.tape, scale: 4.6, duration: 120, yoyo: true });
