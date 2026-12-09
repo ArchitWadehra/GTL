@@ -21,25 +21,28 @@ export const TRIP_ORDER = ['lucknow', 'ahmedabad', 'rishikesh', 'sikkim', 'thail
 export const TRIPS = {
   lucknow: {
     name: 'Lucknow',
-    tagline: 'The wedding',
+    tagline: 'The wedding  -  28 Nov 2024',
     music: 'party',
     ishiAt: { x: 214, y: 150 },
     arrive: [
-      { speaker: 'girlfriend', mood: 'love', text: 'The wedding! Marigolds everywhere. The music. The FOOD.' },
-      { speaker: 'girlfriend', mood: 'smug', text: 'Okay. You go find everything. I will be here. Near the snacks.' },
+      { speaker: 'girlfriend', mood: 'love', text: 'Lucknow! The office wedding. We were not even dating yet. Just two frenemies.' },
+      { speaker: 'jash', mood: 'smug', text: 'Two frenemies who sang the ENTIRE bus ride. I sang better, by the way.' },
+      { speaker: 'girlfriend', mood: 'smug', text: 'Hmph. And then you danced in the baraat like a maniac.' },
+      { speaker: 'jash', mood: 'happy', text: 'WE danced. You were there. You were the main character.' },
+      { speaker: 'girlfriend', mood: 'nervous', text: "I... don't remember that. Which means it didn't happen. Go find everything. I'll be near the snacks." },
     ],
     finds: [
       {
         id: 'puppy',
-        name: 'Little Black Puppy',
+        name: 'Kallu the Puppy',
         icon: 'stk_puppy',
         x: 74,
         y: 186,
         world: 'puppy_world',
-        label: 'Say hi to the puppy',
+        label: 'Say hi to Kallu',
         lines: [
-          { speaker: 'thought', text: 'The cutest little black puppy in the whole world. Tiny. Wiggly. Absolutely in charge.' },
-          { speaker: 'girlfriend', mood: 'love', text: 'BABY! Can we keep him? Please? I will name him. I already named him.' },
+          { speaker: 'thought', text: 'Kallu. The tiniest black puppy in all of Lucknow. Wiggly. Absolutely in charge.' },
+          { speaker: 'girlfriend', mood: 'love', text: 'KALLUUU! My baby! Can we keep him? Please? He already loves me more than you.' },
         ],
       },
       {
@@ -51,7 +54,7 @@ export const TRIPS = {
         label: 'Try a fried stuffed mushroom',
         lines: [
           { speaker: 'thought', text: 'Fried. Stuffed. A mushroom. Somehow the best thing at the whole wedding.' },
-          { speaker: 'girlfriend', mood: 'happy', text: 'Save me one! ...Save me three.' },
+          { speaker: 'girlfriend', mood: 'happy', text: "Save me one! ...Save me three. I'm hungry." },
         ],
       },
     ],
@@ -60,11 +63,12 @@ export const TRIPS = {
 
   ahmedabad: {
     name: 'Ahmedabad',
-    tagline: 'The concert',
+    tagline: 'The concert  -  26 Jan 2025',
     music: 'song3',
     ishiAt: { x: 100, y: 160 },
     arrive: [
-      { speaker: 'girlfriend', mood: 'love', text: 'THE CONCERT! Can you hear that? My heart is doing the bass part.' },
+      { speaker: 'girlfriend', mood: 'love', text: 'My first stadium concert. EVER. Can you hear that? My heart is doing the bass part.' },
+      { speaker: 'jash', mood: 'happy', text: 'WOOOOOOH! Coldplay, Ichi! COLDPLAY!' },
       { speaker: 'girlfriend', mood: 'happy', text: 'Grab the wristbands! And the glasses! And food! GO!' },
     ],
     finds: [
@@ -76,8 +80,8 @@ export const TRIPS = {
         y: 126,
         label: 'Grab a light-up wristband',
         lines: [
-          { speaker: 'thought', text: 'A wristband that lights up with the music. Thousands of them, blinking together.' },
-          { speaker: 'girlfriend', mood: 'happy', text: 'Mine is pink, yours is pink. We match. Shut up, we match.' },
+          { speaker: 'thought', text: 'A wristband that lights up with the music. A whole stadium of them, blinking together.' },
+          { speaker: 'girlfriend', mood: 'love', text: 'When they played Yellow and the whole stadium went yellow... and we sang it together. Okay. I need a minute.' },
         ],
       },
       {
@@ -100,8 +104,8 @@ export const TRIPS = {
         y: 134,
         label: 'Get food from the truck',
         lines: [
-          { speaker: 'thought', text: 'Concert fuel: Mexican food from the truck. Extra cheese. Extra everything.' },
-          { speaker: 'girlfriend', mood: 'smug', text: 'Best food of the trip and it came from a truck. Iconic.' },
+          { speaker: 'thought', text: 'Mexican food. Extra cheese. Extra everything. Then a long walk by the river.' },
+          { speaker: 'girlfriend', mood: 'happy', text: 'Full stomach, riverside walk, full heart. Hihihihihi. Best night.' },
         ],
       },
     ],
@@ -110,12 +114,12 @@ export const TRIPS = {
 
   rishikesh: {
     name: 'Rishikesh',
-    tagline: 'The river',
+    tagline: 'The river  -  30 Mar 2025',
     music: 'title',
     ishiAt: { x: 180, y: 164 },
     arrive: [
-      { speaker: 'girlfriend', mood: 'love', text: 'The mountains. The river. That sound. I could live here.' },
-      { speaker: 'girlfriend', mood: 'smug', text: 'You were SO scared on the raft. Do not deny it.' },
+      { speaker: 'girlfriend', mood: 'love', text: 'Our first road trip! The mountains. The river. That sound. I could live here.' },
+      { speaker: 'girlfriend', mood: 'smug', text: 'I was SO scared on the raft. And you were just screaming LETSGOOO at the waves.' },
     ],
     finds: [
       {
@@ -127,7 +131,7 @@ export const TRIPS = {
         label: 'Pick up the rafting paddle',
         lines: [
           { speaker: 'thought', text: 'The paddle. Forward! Back! FORWARD! Everybody screaming. Best day.' },
-          { speaker: 'girlfriend', mood: 'happy', text: 'Remember when the wave hit us? Your FACE.' },
+          { speaker: 'girlfriend', mood: 'happy', text: 'And then we just jumped in the river and SWAM. In that cold water. Who does that? Us.' },
         ],
       },
       {
@@ -160,13 +164,13 @@ export const TRIPS = {
 
   sikkim: {
     name: 'Sikkim',
-    tagline: 'The mountains',
+    tagline: 'The mountains  -  28 Dec 2025',
     music: 'home',
     ishiAt: { x: 160, y: 176 },
     snow: true,
     arrive: [
       { speaker: 'girlfriend', mood: 'nervous', text: 'It is SO cold. My nose is a popsicle. Look at that lake though.' },
-      { speaker: 'girlfriend', mood: 'happy', text: 'There is so much to find here. Birthday trip, babe!' },
+      { speaker: 'girlfriend', mood: 'happy', text: 'Mountains AND a whole little city to explore. Birthday trip, Jash!' },
     ],
     finds: [
       {
@@ -247,12 +251,13 @@ export const TRIPS = {
 
   thailand: {
     name: 'Thailand',
-    tagline: 'The ferry',
+    tagline: 'The islands  -  28 Nov 2026',
     music: 'song6',
     ishiAt: { x: 180, y: 150 },
     arrive: [
-      { speaker: 'girlfriend', mood: 'love', text: 'Look at the WATER. It is green and blue at the same time. How?!' },
-      { speaker: 'girlfriend', mood: 'happy', text: 'Big boat, island hopping, no phones. Okay, some phones.' },
+      { speaker: 'girlfriend', mood: 'love', text: 'Your first trip abroad. OUR first one together. Look at the WATER. Green and blue at the same time!' },
+      { speaker: 'jash', mood: 'happy', text: 'WOOOOOOH! THAILAND!' },
+      { speaker: 'girlfriend', mood: 'happy', text: 'Snorkelling, drinks, shopping, dancing. In that order. Or all at once.' },
     ],
     finds: [
       {
@@ -263,7 +268,7 @@ export const TRIPS = {
         y: 112,
         label: 'Look at the flower pendant',
         lines: [
-          { speaker: 'thought', text: 'A single dark pink flower on a little necklace. She picked it in one second.' },
+          { speaker: 'thought', text: 'Shopping day. A single dark pink flower on a little necklace. She picked it in one second.' },
           { speaker: 'girlfriend', mood: 'love', text: 'I still wear it. You know I still wear it.' },
         ],
       },
@@ -293,14 +298,14 @@ export const TRIPS = {
       },
       {
         id: 'mic',
-        name: 'Karaoke Mic',
+        name: 'Club Night Mic',
         icon: 'stk_mic',
         x: 172,
         y: 112,
-        label: 'Pick up the karaoke mic',
+        label: 'Pick up the mic',
         lines: [
-          { speaker: 'thought', text: 'Karaoke on a boat. In the middle of the sea. Nobody could escape us.' },
-          { speaker: 'girlfriend', mood: 'love', text: 'We were AMAZING. The other passengers were... also there.' },
+          { speaker: 'thought', text: 'The clubs. Dancing till late. Somehow Jash came home knowing Russian club songs by heart.' },
+          { speaker: 'girlfriend', mood: 'smug', text: 'You still sing them. In Russian. You do not know a single word of Russian, Jash.' },
         ],
       },
     ],

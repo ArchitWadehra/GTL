@@ -54,7 +54,7 @@ export function generateFinale(scene) {
   });
 
   // ---- Social Cafe ----
-  neonSign(scene, 'sign_cafe', 'SOCIAL CAFE', '#7cf2a5', '#2ac080');
+  neonSign(scene, 'sign_cafe', 'SOCIAL', '#ffb86b', '#ff6a1a', '#2a1018');
   sprite(scene, 'cafe_counter', 96, 30, ({ R, E }) => {
     R(1, 4, 94, 25, '#7a5238');
     R(1, 1, 94, 5, '#f2e6d0');
@@ -89,6 +89,74 @@ export function generateFinale(scene) {
     R(10, 9, 3, 2, '#ff7eb6'); // rose petals
     R(23, 10, 3, 2, '#ff7eb6');
   });
+
+  // the screen that plays songs with the lyrics on (they sat right in front of it)
+  sprite(scene, 'lyrics_screen', 72, 40, ({ R, P }) => {
+    R(0, 0, 72, 36, '#0e0a14');
+    R(2, 2, 68, 32, '#1c1430');
+    for (let y = 2; y < 34; y++) R(2, y, 68, 1, `rgba(255,140,60,${0.04 + 0.1 * (y / 34)})`);
+    // a singer silhouette + lyric lines
+    R(8, 12, 8, 16, '#2c2244');
+    R(10, 8, 4, 4, '#2c2244');
+    R(22, 10, 40, 2, '#fff4ea');
+    R(22, 15, 32, 2, '#ffb86b');
+    R(26, 20, 36, 2, '#fff4ea');
+    R(22, 25, 24, 2, '#8a7aa8');
+    P(64, 4, '#ff3d3d');
+    R(32, 36, 8, 4, '#2a2030');
+  });
+  // the DJ booth
+  sprite(scene, 'dj_booth', 52, 30, ({ R, E, P }) => {
+    R(1, 10, 50, 19, '#22161e');
+    R(1, 10, 50, 2, '#ff9a3d');
+    R(4, 14, 44, 12, '#2e1e28');
+    R(10, 16, 32, 6, '#ff6a1a');
+    R(12, 17, 28, 4, '#ffb86b');
+    E(10, 6, 6, 3, '#3a3448'); // turntables
+    E(10, 6, 4, 2, '#1a1020');
+    E(42, 6, 6, 3, '#3a3448');
+    E(42, 6, 4, 2, '#1a1020');
+    R(20, 2, 12, 7, '#2a2a36'); // laptop
+    R(21, 3, 10, 4, '#5ce1e6');
+    P(10, 5, '#ffb86b');
+    P(42, 5, '#ffb86b');
+  });
+  sprite(scene, 'dj', 16, 26, ({ R, E }) => {
+    E(8, 5, 4, 4, '#a8724e');
+    R(4, 1, 8, 3, '#1a1020'); // beanie
+    R(3, 4, 2, 3, '#ff9a3d'); // headphones
+    R(11, 4, 2, 3, '#ff9a3d');
+    R(3, 10, 10, 12, '#2e2a3c');
+    R(5, 10, 6, 2, '#ff9a3d');
+    R(1, 12, 3, 7, '#2e2a3c');
+    R(12, 12, 3, 7, '#2e2a3c');
+  });
+  // indie posters + string lights on the wall
+  sprite(scene, 'indie_posters', 56, 26, ({ R, E, P }) => {
+    R(0, 2, 16, 22, '#ffb86b');
+    E(8, 10, 5, 5, '#ff3d8b');
+    R(3, 18, 10, 2, '#1a1020');
+    R(20, 0, 14, 18, '#5ce1e6');
+    R(23, 4, 8, 8, '#1a1020');
+    P(27, 8, '#ffe07a');
+    R(38, 4, 18, 20, '#7a3a8a');
+    R(41, 8, 12, 2, '#ffe07a');
+    R(41, 12, 8, 2, '#fff4ea');
+    R(41, 16, 10, 2, '#fff4ea');
+  }, { outline: true });
+  sprite(scene, 'string_lights', 96, 10, ({ R, P }) => {
+    for (let x = 0; x < 96; x++) P(x, 2 + Math.round(3 * Math.sin((x / 96) * Math.PI * 3) ** 2), '#3a2a30');
+    for (let x = 4; x < 96; x += 8) {
+      const y = 4 + Math.round(3 * Math.sin((x / 96) * Math.PI * 3) ** 2);
+      R(x, y, 2, 3, x % 16 ? '#ffd27a' : '#ff9a3d');
+    }
+  }, { outline: false });
+  sprite(scene, 'neon_mic', 18, 22, ({ R, E }) => {
+    E(9, 6, 5, 5, '#ff9a3d');
+    E(9, 6, 3, 3, '#ffd27a');
+    R(8, 11, 2, 8, '#ff9a3d');
+    R(4, 19, 10, 2, '#ff9a3d');
+  }, { outline: false });
 
   // ---- the rooftop: the Skyline Bar ----
   neonSign(scene, 'sign_skyline', 'SKYLINE BAR', '#ff7eb6', '#ff3d8b');

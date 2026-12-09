@@ -77,7 +77,9 @@ export default class SongPlayerScene extends Phaser.Scene {
     if (first) {
       this.quietUntil = this.time.now + 700;
       this.time.delayedCall(600, () => {
-        this.ui.startDialogue([{ speaker: 'girlfriend', mood: i === this.songs.length - 1 ? 'love' : 'happy', text: s.ishi, happy: 2 }], {
+        const lines = [{ speaker: 'girlfriend', mood: i === this.songs.length - 1 ? 'love' : 'happy', text: s.ishi, happy: 2 }];
+        if (s.jash) lines.push({ speaker: 'jash', mood: 'love', text: s.jash });
+        this.ui.startDialogue(lines, {
           onEnd: () => {
             this.quietUntil = this.time.now + 250;
             this.redraw();

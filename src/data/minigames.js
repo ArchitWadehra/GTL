@@ -66,14 +66,12 @@ export const MINIGAMES = {
   },
 
   // ---- Mission 008: THE GREAT REVERSAL ----
-  // Ishi says things backwards. Pick the "Ishi version" of each word.
-  // The first two are real. The rest are SAMPLES: replace them with
-  // your own reversed words (prompt = normal word, answer = index of
-  // the right choice, counting from 0).
+  // Jash invented this language. Ishi tests him on his own words.
+  // prompt = the normal word, answer = index of the right choice (from 0).
   great_reversal: {
     type: 'quiz',
     title: 'THE GREAT REVERSAL',
-    subtitle: 'How would Ishi say it?',
+    subtitle: 'You made this language. How do YOU say it?',
     lives: 3,
     questions: [
       {
@@ -93,36 +91,44 @@ export const MINIGAMES = {
         hint: 'Start from the middle. Mo...',
       },
       {
-        prompt: 'GOOD NIGHT',
-        ask: '(sample) Bedtime. She says...',
+        prompt: 'CHOLE KULCHE',
+        ask: 'Breakfast of champions. You call it...',
         type: 'choice',
-        choices: ['Nood gight', 'Doog thgin', 'Night good', 'Good nite'],
-        answer: 0,
-        hint: 'Swap the first letters again.',
-      },
-      {
-        prompt: 'HOT CHOCOLATE',
-        ask: '(sample) Winter drink. She says...',
-        type: 'choice',
-        choices: ['Chocolate hot', 'Hot chocolat', 'Chot hocolate', 'Tho cholocate'],
-        answer: 2,
-        hint: 'H and Ch trade places.',
-      },
-      {
-        prompt: 'MOVIE TIME',
-        ask: '(sample) Couch o\'clock. She says...',
-        type: 'choice',
-        choices: ['Tovie mime', 'Time movie', 'Eivom emit', 'Moovie tiime'],
-        answer: 0,
-        hint: 'M and T swap.',
-      },
-      {
-        prompt: 'BED SHEET',
-        ask: '(sample) Laundry day. She says...',
-        type: 'choice',
-        choices: ['Sheet bed', 'Shed beet', 'Deb teehs', 'Bet sheed'],
+        choices: ['Kulche chole', 'Khole chuche', 'Chule kolche', 'Elohc ehcluk'],
         answer: 1,
-        hint: 'B and Sh swap.',
+        hint: 'Ch and K swap places.',
+      },
+      {
+        prompt: 'PATA NAHI (I dunno)',
+        ask: 'No idea? In your language that is...',
+        type: 'choice',
+        choices: ['Nahi pata', 'Patani', 'Chapati', 'Tapa hina'],
+        answer: 2,
+        hint: 'Pata nahi -> patani -> something you eat with dal.',
+      },
+      {
+        prompt: 'OFFICE',
+        ask: '"I don\'t want to go to the..."',
+        type: 'choice',
+        choices: ['Fiso', 'Ecciffo', 'Soffi', 'Offis'],
+        answer: 0,
+        hint: 'Short. Two syllables. Starts with F.',
+      },
+      {
+        prompt: 'SUSHI',
+        ask: 'Your favourite dinner order is...',
+        type: 'choice',
+        choices: ['Ihsus', 'Shusi', 'Chuchi', 'Sushu'],
+        answer: 2,
+        hint: 'Not even reversed. Just... cuter.',
+      },
+      {
+        prompt: 'SAHI BAAT HAI',
+        ask: 'When you agree with her completely, you say...',
+        type: 'choice',
+        choices: ['Baat sahi hai', 'Bhai saath hai', 'Hai baat sahi', 'Sahi hai baat'],
+        answer: 1,
+        hint: 'Sahi baat -> bhai saath.',
       },
     ],
   },

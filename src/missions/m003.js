@@ -111,9 +111,10 @@ function setupHome(scene) {
 // What Ishi says during dinner depends on what you ordered.
 function dinnerLines(order) {
   const lines = [
-    { speaker: 'girlfriend', mood: 'happy', text: `Okay. "${ROMCOM.title}". Nine months. It's finally happening.` },
+    { speaker: 'girlfriend', mood: 'happy', text: `Okay. "${ROMCOM.title}". Two years. It's finally happening.` },
     { speaker: 'thought', text: 'She opens the bag like it is a treasure chest.' },
   ];
+  if (GameState.getFlag('m3_ate')) lines.push('m003_caught');
   order.forEach((id) => lines.push({ speaker: 'girlfriend', mood: 'happy', text: FOODS[id].ishi, happy: 3 }));
   const desserts = order.filter((id) => FOODS[id].type === 'dessert');
   if (desserts.length) {
@@ -124,6 +125,8 @@ function dinnerLines(order) {
   }
   if (order.length === 1) lines.push({ speaker: 'girlfriend', mood: 'smug', text: 'One dish. For two people. Bold strategy.' });
   if (order.length >= 5) lines.push({ speaker: 'jash', mood: 'smug', text: 'I got five things. The bag was full. I asked.' });
+  lines.push({ speaker: 'girlfriend', mood: 'sad', text: "I'm full. I can't finish this." });
+  lines.push({ speaker: 'jash', mood: 'smug', text: 'Say no more. Leftover duty. My favourite duty.' });
   return lines;
 }
 
@@ -206,8 +209,8 @@ function dinnerAndMovie(scene) {
     { call: frame(1) },
     {
       say: [
-        { speaker: 'girlfriend', mood: 'nervous', text: 'Wait wait wait. This is the part. The umbrella part.' },
-        { speaker: 'girlfriend', mood: 'sad', text: "They're sharing ONE umbrella. In the rain. I'm not crying. YOU'RE crying." },
+        { speaker: 'girlfriend', mood: 'nervous', text: 'Wait wait wait. This is the part. The rain part. With the boat.' },
+        { speaker: 'girlfriend', mood: 'sad', text: "He built her the HOUSE, Jash. The whole house. I'm not crying. YOU'RE crying." },
         { speaker: 'jash', mood: 'nervous', text: cry },
       ],
     },
@@ -218,7 +221,8 @@ function dinnerAndMovie(scene) {
       say: [
         { speaker: 'thought', text: 'Somewhere around the end credits, her head lands on my shoulder.' },
         { speaker: 'girlfriend', mood: 'love', text: "Best date. And we didn't even leave the couch.", happy: 10 },
-        { speaker: 'girlfriend', mood: 'smug', text: 'Same time next week? I have a list. A long list.' },
+        { speaker: 'jash', mood: 'nervous', text: 'Wait. Did we... actually finish it?' },
+        { speaker: 'girlfriend', mood: 'smug', text: 'In the game, yes. In real life? Two years and counting. Hmph.' },
       ],
     },
     { fadeOut: 700 },

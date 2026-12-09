@@ -1,5 +1,6 @@
 // Procedural pixel-art props, furniture, items and effects.
 import { generatePlants } from './plants.js';
+import { generateExtras } from './extras.js';
 import { makeCanvas, rect, px, ellipse, shade, outlineRegion, addTexture, seeded } from './canvas.js';
 import { drawPixelText, drawNeonText, textWidth } from './pixelFont.js';
 import { makeBouquetTexture, refreshCustomBouquet } from './bouquet.js';
@@ -952,6 +953,7 @@ export function generateProps(scene) {
   generateTrips(scene);
   generateFinale(scene);
   generatePlants(scene);
+  generateExtras(scene);
 }
 
 export { seeded };

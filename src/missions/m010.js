@@ -30,7 +30,7 @@ export default {
         GameState.removeItem('postbox_key');
         GameState.addItem('pendrive');
         AudioManager.sfx('door');
-        EventBus.emit('ui:toast', 'GOT: PEN DRIVE + NOTE', 'item_pendrive');
+        EventBus.emit('ui:toast', 'GOT: HER NOTE', 'item_pendrive');
         scene.time.delayedCall(500, () =>
           scene.say('m010_postbox', { onEnd: () => EventBus.emit('story:event', 'postbox_open') }),
         );

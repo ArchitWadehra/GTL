@@ -151,6 +151,21 @@ class AudioManagerClass {
       case 'meow':
         this.tone(700, t, 0.3, { wave: 'sine', vol: 0.08, slideTo: 450 });
         break;
+      case 'woof':
+        this.tone(220, t, 0.09, { wave: 'square', vol: 0.07, slideTo: 160 });
+        this.tone(240, t + 0.16, 0.09, { wave: 'square', vol: 0.07, slideTo: 170 });
+        break;
+      case 'yip':
+        this.tone(900, t, 0.06, { wave: 'square', vol: 0.05, slideTo: 1200 });
+        this.tone(950, t + 0.12, 0.06, { wave: 'square', vol: 0.05, slideTo: 1250 });
+        break;
+      case 'coo':
+        this.tone(380, t, 0.22, { wave: 'sine', vol: 0.07, slideTo: 330 });
+        this.tone(400, t + 0.26, 0.2, { wave: 'sine', vol: 0.06, slideTo: 340 });
+        break;
+      case 'quack':
+        this.tone(300, t, 0.12, { wave: 'sawtooth', vol: 0.05, filter: 900, slideTo: 240 });
+        break;
       case 'locked':
         this.tone(160, t, 0.08, { wave: 'square', vol: 0.06 });
         this.tone(120, t + 0.09, 0.12, { wave: 'square', vol: 0.06 });

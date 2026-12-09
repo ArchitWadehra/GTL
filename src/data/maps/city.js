@@ -4,7 +4,7 @@
 //  Props/NPCs use their "feet" position (bottom centre).
 // ============================================================
 
-export const CITY_W = 76;
+export const CITY_W = 98;
 export const CITY_H = 36;
 const STREET_ROW = 12; // first sidewalk row; buildings sit right above it
 
@@ -17,6 +17,8 @@ export const CITY_BUILDINGS = [
   { id: 'karaoke', style: 'karaoke', x: 44, w: 8, h: 8, name: 'Mic Drop Karaoke', locked: 'locked_karaoke' },
   { id: 'tower', style: 'tower', x: 54, w: 8, h: 12, name: 'Skyline Tower', locked: 'locked_tower', target: 'TowerLobby', opensWith: 'm009' },
   { id: 'flowershop', style: 'flowershop', x: 64, w: 9, h: 7, name: 'Petal Pushers', target: 'FlowerShop' },
+  { id: 'essel', style: 'essel', x: 76, w: 10, h: 11, name: 'Essel Towers', locked: 'locked_essel' },
+  { id: 'office', style: 'office', x: 88, w: 9, h: 10, name: 'The Office', locked: 'locked_office' },
 ];
 
 export const CROSS_STREET = { x: 26, w: 4 };
@@ -39,7 +41,7 @@ function cityTile(x, y) {
   if (y < 4) return 'X';
   if (y < STREET_ROW) {
     if (inCross) return crossLine ? 'E' : 'R';
-    if (x >= 73) return 'G';
+    if ((x >= 73 && x < 76) || x >= 97) return 'G';
     // under building = sky/void (hidden), alley elsewhere
     const b = CITY_BUILDINGS.find((bb) => x >= bb.x && x < bb.x + bb.w);
     if (b) return y < STREET_ROW - b.h ? 'X' : 'A';
@@ -87,7 +89,6 @@ export const CITY_PROPS = [
   { type: 'planter', x: 4.4, y: 12.9, collide: [24, 8] },
   { type: 'planter', x: 10.6, y: 12.9, collide: [24, 8] },
   { type: 'mailbox', x: 1.4, y: 12.8, collide: [10, 6], talk: 'mailbox' },
-  { type: 'newsbox', x: 13.6, y: 12.7, collide: [10, 6] },
   { type: 'cafe_table', x: 16.8, y: 13.1, collide: [26, 8] },
   { type: 'cafe_table', x: 22.3, y: 13.1, collide: [26, 8] },
   { type: 'trashcan', x: 24.6, y: 12.7, collide: [10, 6] },
@@ -104,7 +105,7 @@ export const CITY_PROPS = [
   { type: 'bucket_purple', x: 71.8, y: 12.8, collide: [12, 6] },
   // streetlights
   { type: 'streetlight', x: 2.0, y: 13.7, collide: [6, 4], light: true },
-  { type: 'streetlight', x: 14.0, y: 13.7, collide: [6, 4], light: true },
+  { type: 'streetlight', x: 12.4, y: 13.7, collide: [6, 4], light: true },
   { type: 'streetlight', x: 25.2, y: 13.7, collide: [6, 4], light: true },
   { type: 'streetlight', x: 31.0, y: 13.7, collide: [6, 4], light: true },
   { type: 'streetlight', x: 43.5, y: 13.7, collide: [6, 4], light: true },
@@ -169,13 +170,36 @@ export const CITY_PROPS = [
   { type: 'towel', x: 58.5, y: 27.3, depth: -5 },
   { type: 'beach_umbrella', x: 70, y: 26.6, collide: [4, 3] },
   // alleys + back
-  { type: 'crate', x: 13.5, y: 8, collide: [16, 8] },
-  { type: 'crate', x: 14.2, y: 10.5, collide: [16, 8] },
+  { type: 'crate', x: 13.5, y: 6.6, collide: [16, 8] },
+  // Jash's black Hyryder, parked next to the apartment
+  { type: 'hyryder', x: 14, y: 11.6, collide: [28, 10], talk: 'hyryder' },
   { type: 'dumpster', x: 42.9, y: 8, collide: [28, 8] },
   { type: 'trashcan', x: 31, y: 9, collide: [10, 6] },
-  { type: 'crate', x: 52.8, y: 9.5, collide: [16, 8] },
+  { type: 'crate', x: 52.4, y: 9.5, collide: [16, 8] },
   { type: 'bush', x: 74.4, y: 9, collide: [20, 6] },
   { type: 'potted_palm', x: 74.2, y: 12, collide: [10, 6] },
+  // the east end: Essel Towers and the office
+  { type: 'leafy_tree', x: 74.6, y: 11.2, collide: [8, 5] },
+  { type: 'planter', x: 78.2, y: 12.9, collide: [24, 8] },
+  { type: 'planter', x: 83.8, y: 12.9, collide: [24, 8] },
+  { type: 'bike_rack', x: 86.9, y: 12.8, collide: [26, 6] },
+  { type: 'potted_palm', x: 89.0, y: 12.8, collide: [10, 6] },
+  { type: 'potted_palm', x: 95.0, y: 12.8, collide: [10, 6] },
+  { type: 'blossom_tree', x: 97.2, y: 11.4, collide: [8, 5] },
+  { type: 'hedge', x: 86.9, y: 9.0, collide: [30, 6] },
+  { type: 'vines', x: 76.8, y: 8.6, depth: 60 },
+  { type: 'streetlight', x: 86.0, y: 13.7, collide: [6, 4], light: true },
+  { type: 'streetlight', x: 96.5, y: 13.7, collide: [6, 4], light: true },
+  { type: 'streetlight', x: 86.0, y: 19.4, collide: [6, 4], light: true },
+  { type: 'palm', x: 78, y: 19.9, collide: [8, 5] },
+  { type: 'palm', x: 92, y: 19.9, collide: [8, 5] },
+  { type: 'bench', x: 82, y: 21.6, collide: [30, 6] },
+  { type: 'bench', x: 90, y: 21.6, collide: [30, 6] },
+  { type: 'blossom_tree', x: 85.8, y: 22.6, collide: [8, 5] },
+  { type: 'flower_bed', x: 94.5, y: 22.8, collide: [36, 6] },
+  { type: 'beach_umbrella', x: 84, y: 26.6, collide: [4, 3] },
+  { type: 'towel', x: 85.5, y: 27.3, depth: -5 },
+  { type: 'surfboard', x: 93.5, y: 25.3, collide: [8, 4] },
   // road works on the side street
   { type: 'barrier', x: 26.9, y: 7.0, collide: [34, 6], talk: 'road_closed' },
   { type: 'barrier', x: 29.1, y: 7.0, collide: [34, 6], talk: 'road_closed' },
@@ -198,13 +222,14 @@ export function alleyFences() {
 export const CITY_NPCS = [
   { id: 'tourist', x: 20, y: 13.5, wander: { x: 15, y: 12.6, w: 10, h: 1.2 } },
   { id: 'skater', x: 38, y: 13.4, wander: { x: 33, y: 12.6, w: 10, h: 1.2 }, speed: 45 },
-  { id: 'jogger', x: 30, y: 19.6, path: [[3, 19.6], [73, 19.6]], speed: 52 },
+  { id: 'jogger', x: 30, y: 19.6, path: [[3, 19.6], [95, 19.6]], speed: 52 },
   { id: 'grandma', x: 18, y: 22.6, wander: { x: 15, y: 22.2, w: 6, h: 0.8 }, speed: 18 },
   { id: 'vendor', x: 60, y: 24.0, facing: 'down' },
   { id: 'sunbather', x: 13, y: 26.9, facing: 'down' },
 ];
 
-export const CITY_CAT = { x: 63, y: 10.8 };
+// the Messi jersey, hidden behind a crate in an alley
+export const CITY_JERSEY = { x: 52.9, y: 7.4 };
 
 // Cars: lane y in tiles; dir 1 = east, -1 = west.
 export const CITY_CARS = [

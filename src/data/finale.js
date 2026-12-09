@@ -10,7 +10,7 @@ export const FINALE_VIDEO = 'finale/message.mp4';
 
 // What Ishi and Jash watch together on the rooftop, in this order.
 // Keep both, or only one: ['video'] or ['letter'].
-export const FINALE_WATCH = ['video', 'letter'];
+export const FINALE_WATCH = ['letter']; // the video is skipped for now: add 'video' back to show it
 
 // The words on the very last screen
 export const THE_END = { title: 'HAPPY ANNIVERSARY', subtitle: 'to be continued... forever' };

@@ -36,7 +36,7 @@ export const MISSIONS = {
         phone: [
           { from: 'RELATIONSHIP HQ', text: 'URGENT: GIRLFRIEND NOT HAPPY.', urgent: true },
           { from: 'RELATIONSHIP HQ', text: 'You have 24 hours to fix this. Good luck, champ.' },
-          { from: '{gf} <3', text: 'k.' },
+          { from: '{gf} <3', text: 'hmph.' },
         ],
       },
       { say: 'intro_thoughts' },
@@ -45,7 +45,7 @@ export const MISSIONS = {
       {
         id: 'find_shop',
         text: 'Find the flower shop',
-        hint: 'Head east along Ocean Drive',
+        hint: 'Head east along Ocean Drive, past Skyline Tower',
         trigger: { type: 'zone', id: 'flowershop_front' },
         marker: null, // no arrow: you have to FIND it!
       },
@@ -283,14 +283,14 @@ export const MISSIONS = {
     number: '008',
     title: 'THE GREAT REVERSAL',
     status: 'ready',
-    summary: 'Learn the language only Ishi speaks. Panda thaani, anyone?',
+    summary: 'You invented a secret language. She is fluent now. You... forgot it. Panda thaani, anyone?',
     location: 'Home',
     introScene: 'Apartment',
     intro: [{ wait: 600 }, { say: 'm008_intro' }],
     objectives: [
       {
         id: 'decode',
-        text: "Learn {gf}'s secret language",
+        text: 'Remember your own secret language',
         hint: 'Talk to her',
         trigger: { type: 'minigame', id: 'great_reversal' },
         marker: { scene: 'Apartment', x: 13, y: 5.9 },

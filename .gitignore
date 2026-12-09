@@ -2,3 +2,9 @@ node_modules
 dist
 *.zip
 .DS_Store
+# personal files: photos, songs, video stay on your computer, not on GitHub
+public/songs/*.mp3
+public/memories/*.jpg
+public/memories/*.jpeg
+public/memories/*.png
+public/finale/*.mp4

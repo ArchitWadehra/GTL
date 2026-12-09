@@ -13,8 +13,8 @@ export const BUILDING_STYLES = {
     balconies: true, seed: 11,
   },
   cafe: {
-    w: 9, h: 7, base: '#a6efd6', trim: '#fff4ea', accent: '#ff7eb6', door: '#ff7eb6',
-    awning: ['#ff7eb6', '#fff4ea'], sign: { text: 'SOCIAL CAFE', color: '#ffffff', glow: '#5ce1e6' },
+    w: 9, h: 7, base: '#4a2a36', trim: '#ffb86b', accent: '#ff9a3d', door: '#ff9a3d',
+    awning: ['#ff9a3d', '#2a1620'], sign: { text: 'SOCIAL', color: '#fff0e0', glow: '#ff6a1a' },
     storefront: 'cafe', seed: 22,
   },
   restaurant: {
@@ -31,6 +31,18 @@ export const BUILDING_STYLES = {
     w: 8, h: 12, base: '#fff0d6', trim: '#5ce1e6', accent: '#ffa45c', door: '#9fe6f0',
     sign: { text: 'SKYLINE', color: '#ffffff', glow: '#5ce1e6' },
     tower: true, seed: 55,
+  },
+  // where Jash used to live
+  essel: {
+    w: 10, h: 11, base: '#e6d6bc', trim: '#fff4ea', accent: '#4a7ac8', door: '#4a7ac8',
+    sign: { text: 'ESSEL TOWERS', color: '#eef4ff', glow: '#4a7ac8' },
+    balconies: true, seed: 77,
+  },
+  // the office where they met
+  office: {
+    w: 9, h: 10, base: '#aebdd0', trim: '#4a5a7a', accent: '#5ce1e6', door: '#9fe6f0',
+    sign: { text: 'THE OFFICE', color: '#ffffff', glow: '#5ce1e6' },
+    tower: true, seed: 88,
   },
   flowershop: {
     w: 9, h: 7, base: '#d6c2ff', trim: '#fff4ea', accent: '#ffd23f', door: '#3c8f4f',

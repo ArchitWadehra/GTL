@@ -19,7 +19,7 @@ export default class MapScene extends Phaser.Scene {
   }
 
   create() {
-    const k = 11;
+    const k = Math.min(11, Math.floor((W - 60) / CITY_W));
     const mw = CITY_W * k;
     const mh = CITY_H * k;
     const x0 = Math.round((W - mw) / 2);

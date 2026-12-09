@@ -15,12 +15,17 @@ export const ITEMS = {
   postbox_key: {
     name: 'Little Brass Key',
     icon: 'item_key',
-    description: 'From the Department of Telepathy. It says: POST BOX.',
+    description: 'A tiny key from a giant box. What does it even open?',
   },
   pendrive: {
-    name: 'Pen Drive + Note',
+    name: 'Her Note',
     icon: 'item_pendrive',
-    description: "A heart-shaped pen drive. The note says: 'Social Cafe. Rooftop. Tonight. -I'",
+    description: "In her handwriting: 'Meet me at Social. Wear something black ;)'",
+  },
+  messi_jersey: {
+    name: 'Messi Jersey',
+    icon: 'item_jersey',
+    description: 'Sky blue and white. Number 10. Found behind a crate. Lost for months. Never again.',
   },
   phone: {
     name: 'Phone',

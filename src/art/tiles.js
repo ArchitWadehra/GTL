@@ -279,6 +279,38 @@ const PAINTERS = {
     if (r() < 0.6) rect(ctx, x + Math.floor(r() * 10), y + Math.floor(r() * T), 4, 1, '#7fe6d0');
     if (r() < 0.3) px(ctx, x + Math.floor(r() * T), y + Math.floor(r() * T), '#2a8fd0');
   },
+  // ----- Social Cafe: dark, neon orange, indie -----
+  // dark stained floorboards with a warm orange sheen
+  o(ctx, x, y, r) {
+    rect(ctx, x, y, T, T, '#2a1a22');
+    rect(ctx, x, y + 7, T, 1, '#1c1018');
+    rect(ctx, x, y + 15, T, 1, '#1c1018');
+    rect(ctx, x + ((y / T) % 2 ? 5 : 11), y, 1, 7, '#1c1018');
+    rect(ctx, x + ((y / T) % 2 ? 11 : 3), y + 8, 1, 7, '#1c1018');
+    if (r() < 0.35) rect(ctx, x + 2 + Math.floor(r() * 9), y + 2 + 8 * Math.floor(r() * 2), 4, 1, '#3e2630');
+    if (r() < 0.08) px(ctx, x + Math.floor(r() * T), y + Math.floor(r() * T), '#ff9a3d');
+  },
+  // wall top: exposed dark brick
+  u(ctx, x, y, r) {
+    rect(ctx, x, y, T, T, '#2e1a26');
+    for (let row = 0; row < 4; row++) {
+      const off = row % 2 ? 4 : 0;
+      for (let bx = -off; bx < T; bx += 8) rect(ctx, x + Math.max(0, bx) + 1, y + row * 4 + 1, Math.min(6, T - Math.max(0, bx) - 1), 2, r() < 0.5 ? '#3c2230' : '#46283a');
+    }
+  },
+  // wall middle: brick with a warm orange wash
+  q(ctx, x, y, r) {
+    PAINTERS.u(ctx, x, y, r);
+    rect(ctx, x, y + 12, T, 4, 'rgba(255,120,40,0.18)');
+  },
+  // wall bottom: wood panelling with an orange neon strip
+  Q(ctx, x, y) {
+    rect(ctx, x, y, T, T, '#3a2228');
+    rect(ctx, x, y + 2, T, 1, '#ff9a3d');
+    rect(ctx, x, y + 3, T, 1, '#b8541f');
+    for (let i = 2; i < T; i += 5) rect(ctx, x + i, y + 5, 1, 10, '#2a161c');
+    rect(ctx, x, y + 15, T, 1, '#160c12');
+  },
   // dark void
   '.'(ctx, x, y) {
     rect(ctx, x, y, T, T, '#120b1c');

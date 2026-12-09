@@ -14,13 +14,13 @@ export const FOODS = {
     name: 'Sushi',
     type: 'main',
     chef: 'Sushi. Rolled so tight it has abs.',
-    ishi: 'Sushi! You know I steal the last piece. Every time.',
+    ishi: 'CHUCHI! You know I steal the last piece. Every time.',
   },
   pizza: {
     name: 'Pizza',
     type: 'main',
     chef: 'Pizza, extra cheese. Is there any other way?',
-    ishi: 'Pizza and a rom-com. This is a crime scene of happiness.',
+    ishi: 'Pizza and a rom-com. Okie, this is a crime scene of happiness.',
   },
   biryani: {
     name: 'Biryani',
@@ -32,7 +32,7 @@ export const FOODS = {
     name: 'Tacos',
     type: 'main',
     chef: 'Tacos. Hold them flat or they WILL betray you.',
-    ishi: 'Tacos! Okay, nobody watches me eat these. They fall apart.',
+    ishi: 'Tacos! Like the Mexican place in Ahmedabad. Nobody watch me eat these.',
   },
   chole_bhature: {
     name: 'Chole Bhature',
@@ -44,7 +44,7 @@ export const FOODS = {
     name: 'Dal Paranthe',
     type: 'main',
     chef: 'Dal and paranthe. Extra butter. Like grandma, but faster.',
-    ishi: 'Dal paranthe. Okay. Now it actually feels like home.',
+    ishi: 'Dal paranthe. Okay. Now it actually feels like home. Hihihihihi.',
   },
   donuts: {
     name: 'Donuts',
@@ -71,7 +71,7 @@ export const MENU_ORDER = ['sushi', 'pizza', 'biryani', 'tacos', 'chole_bhature'
 // how many dishes fit in one takeout bag
 export const MAX_ORDER = 5;
 
-// The rom-com you've been "about to watch" for months (made-up title, change it!)
+// The rom-com you've been "about to watch" for two years (still not watched in real life!)
 export const ROMCOM = {
-  title: 'Two Hearts, One Umbrella',
+  title: 'The Notebook',
 };

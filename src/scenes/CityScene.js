@@ -5,10 +5,13 @@ import AudioManager from '../systems/AudioManager.js';
 import MissionManager from '../systems/MissionManager.js';
 import { paintGround } from '../art/tiles.js';
 import { BUILDING_STYLES } from '../art/buildings.js';
-import { BARKS, CAT_REPLY } from '../data/dialogue.js';
+import { BARKS } from '../data/dialogue.js';
+import { CITY_ANIMALS } from '../data/animals.js';
+import GameState from '../systems/GameState.js';
+import EventBus from '../systems/EventBus.js';
 import { TILE } from '../config.js';
 import {
-  CITY_W, CITY_H, CITY_BUILDINGS, CITY_PROPS, CITY_NPCS, CITY_CARS, CITY_SPAWNS, CITY_ZONES, CITY_CAT,
+  CITY_W, CITY_H, CITY_BUILDINGS, CITY_PROPS, CITY_NPCS, CITY_CARS, CITY_SPAWNS, CITY_ZONES, CITY_JERSEY,
   CROSS_STREET, buildCityGrid, alleyFences,
 } from '../data/maps/city.js';
 
@@ -72,7 +75,10 @@ export default class CityScene extends BaseWorldScene {
     const props = [...CITY_PROPS, ...alleyFences()];
     props.forEach((p) => {
       const conf = { ...p, x: p.x * TILE, y: p.y * TILE };
-      if (p.talk) conf.label = p.type === 'sandcastle' ? 'Look at the sandcastle' : p.type === 'mailbox' ? 'Peek in the mailbox' : 'Read the sign';
+      if (p.talk) {
+        const labels = { sandcastle: 'Look at the sandcastle', mailbox: 'Peek in the mailbox', hyryder: 'Look at the Hyryder' };
+        conf.label = labels[p.type] || 'Read the sign';
+      }
       this.addProp(conf);
       if (p.light) this.addGlow(p.x * TILE, p.y * TILE - 40, 0xffd98a, 0.9, 0.45);
     });
@@ -98,24 +104,33 @@ export default class CityScene extends BaseWorldScene {
       });
     });
 
-    // the alley cat
-    this.cat = this.add.sprite(CITY_CAT.x * TILE, CITY_CAT.y * TILE, 'cat', 0).setOrigin(0.5, 1).setDepth(CITY_CAT.y * TILE);
-    this.time.addEvent({ delay: 900, loop: true, callback: () => this.cat.setFrame(this.cat.frame.name === 0 ? 1 : 0) });
-    this.addBlocker(this.cat.x - 5, this.cat.y - 4, 10, 4);
-    this.catLine = 0;
-    this.addInteractable({
-      x: this.cat.x,
-      y: this.cat.y,
-      label: 'Pet the cat',
-      action: () => {
-        AudioManager.sfx('meow');
-        const line = BARKS.cat[this.catLine++ % BARKS.cat.length];
-        this.say([
-          { speaker: 'sign', text: line },
-          { speaker: 'jash', mood: 'nervous', text: CAT_REPLY },
-        ]);
-      },
+    // animals to pet (data/animals.js)
+    this.animals = CITY_ANIMALS.map((a) => {
+      const spr = this.add.sprite(a.x * TILE, a.y * TILE, a.sprite, 0).setOrigin(0.5, 1).setDepth(a.y * TILE);
+      this.time.addEvent({ delay: 700 + Math.random() * 600, loop: true, callback: () => spr.setFrame(spr.frame.name === 0 ? 1 : 0) });
+      this.addBlocker(spr.x - 5, spr.y - 4, 10, 4);
+      this.addInteractable({ x: spr.x, y: spr.y, label: `Pet ${a.name}`, action: () => this.petAnimal(a, spr) });
+      return spr;
     });
+
+    // the Messi jersey, hidden in an alley
+    if (!GameState.hasItem('messi_jersey')) {
+      const box = this.add.image(CITY_JERSEY.x * TILE, CITY_JERSEY.y * TILE, 'jersey_box').setOrigin(0.5, 1).setDepth(CITY_JERSEY.y * TILE);
+      const it = this.addInteractable({
+        x: box.x,
+        y: box.y + 2,
+        label: 'What is that?',
+        enabled: () => box.visible,
+        action: () => {
+          box.setVisible(false);
+          GameState.addItem('messi_jersey');
+          AudioManager.sfx('pickup');
+          EventBus.emit('ui:toast', 'FOUND: THE MESSI JERSEY', 'item_jersey');
+          this.say('messi_jersey');
+        },
+      });
+      it.priority = 1;
+    }
 
     // traffic
     this.cars = CITY_CARS.map(
@@ -166,6 +181,27 @@ export default class CityScene extends BaseWorldScene {
     }
     AudioManager.sfx('locked');
     this.say(b.locked);
+  }
+
+  petAnimal(a, spr) {
+    AudioManager.sfx(a.sound);
+    this.tweens.add({ targets: spr, y: spr.y - 3, duration: 90, yoyo: true, repeat: 1 });
+    const h = this.add.image(spr.x, spr.y - 14, 'heart').setDepth(7000);
+    this.tweens.add({ targets: h, y: h.y - 16, alpha: 0, duration: 900, onComplete: () => h.destroy() });
+    const mood = GameState.state.happiness;
+    const active = MissionManager.current && MissionManager.current.id;
+    const group = a.lines.find(({ when }) => {
+      if (when.mission && when.mission !== active) return false;
+      if (when.done && !MissionManager.isCompleted(when.done)) return false;
+      if (when.mood === 'low' && mood >= 40) return false;
+      if (when.mood === 'high' && mood < 70) return false;
+      return true;
+    });
+    const key = `pet_${a.id}`;
+    this.petCount = this.petCount || {};
+    const n = this.petCount[key] || 0;
+    this.petCount[key] = n + 1;
+    this.say(group.say[n % group.say.length]);
   }
 
   bark(npc) {

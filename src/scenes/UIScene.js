@@ -10,7 +10,8 @@ import MissionTracker from '../ui/MissionTracker.js';
 import StoryOverlays from '../ui/StoryOverlays.js';
 import Minimap from '../ui/Minimap.js';
 import MissionManager from '../systems/MissionManager.js';
-import { drawPanel, text, fitText } from '../ui/widgets.js';
+import { drawPanel, text, fitText, fillNames } from '../ui/widgets.js';
+import { ISHI_TEXTS, TEXT_EVERY } from '../data/texts.js';
 import { GAME_WIDTH, GAME_HEIGHT } from '../config.js';
 
 // Heads-up display that sits on top of whichever world scene is running.
@@ -89,6 +90,7 @@ export default class UIScene extends Phaser.Scene {
 
   update(time, delta) {
     this.dialogue.update(delta);
+    this.tickTexts(delta);
     const busy = this.dialogue.active || this.phone.active || this.cutscene > 0 || this.story.active;
     this.hints.setAlpha(busy ? 0 : 0.75);
     this.tracker.c.setAlpha(this.story.active || this.trackerHidden ? 0 : 1);
@@ -277,6 +279,41 @@ export default class UIScene extends Phaser.Scene {
     t.setStroke('#1a1020', 6).setAlpha(0);
     this.tweens.add({ targets: t, alpha: 1, x: 24, duration: 200 });
     this.tweens.add({ targets: t, alpha: 0, delay: 1600, duration: 500, onComplete: () => t.destroy() });
+  }
+
+  // A text from Ishi that slides in and goes away by itself
+  textToast(msg) {
+    AudioManager.sfx('notify');
+    const c = this.add.container(GAME_WIDTH + 10, 150).setDepth(71);
+    const head = text(this, 0, 0, `${fillNames('{gf}').toUpperCase()} <3`, 8, '#ff7eb6');
+    const label = text(this, 0, 0, msg, 8, '#fff4ea', { wordWrap: { width: 300, useAdvancedWrap: true } });
+    const w = Math.max(200, Math.min(380, label.width + 76));
+    const h = 40 + label.height;
+    const g = this.add.graphics();
+    drawPanel(g, -w, 0, w, h, { border: 0xff7eb6 });
+    head.setPosition(-w + 60, 12);
+    label.setPosition(-w + 60, 28);
+    c.add([g, head, label, this.add.image(-w + 30, h / 2, 'icon_phone').setScale(2)]);
+    this.tweens.add({ targets: c, x: GAME_WIDTH - 16, duration: 300, ease: 'Back.out' });
+    this.tweens.add({ targets: c, x: GAME_WIDTH + w + 20, delay: 4500, duration: 300, onComplete: () => c.destroy() });
+  }
+
+  // every TEXT_EVERY seconds of free walking around, Ishi texts you
+  tickTexts(delta) {
+    if (!this.worldKey || this.isBusy() || this.scene.isActive('MissionComplete')) return;
+    this.textClock = (this.textClock || 0) + delta;
+    if (this.textClock < TEXT_EVERY * 1000) return;
+    this.textClock = 0;
+    const mood = GameState.state.happiness;
+    const active = MissionManager.current && MissionManager.current.id;
+    const pool = ISHI_TEXTS.filter(({ when }) => {
+      if (when.mission && when.mission !== active) return false;
+      if (when.done && !MissionManager.isCompleted(when.done)) return false;
+      if (when.mood === 'low' && mood >= 40) return false;
+      if (when.mood === 'high' && mood < 70) return false;
+      return true;
+    }).flatMap((g) => g.texts);
+    if (pool.length) this.textToast(pool[Math.floor(Math.random() * pool.length)]);
   }
 
   toast(msg, icon) {
