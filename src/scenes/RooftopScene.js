@@ -6,7 +6,7 @@ import EventBus from '../systems/EventBus.js';
 import AudioManager from '../systems/AudioManager.js';
 import { runCutscene } from '../systems/Cutscene.js';
 import { paintGround } from '../art/tiles.js';
-import { FINALE_VIDEO, FINALE_WATCH, THE_END } from '../data/finale.js';
+import { THE_END } from '../data/finale.js';
 import { text } from '../ui/widgets.js';
 import { GAME_WIDTH as W, GAME_HEIGHT as H } from '../config.js';
 import { FRIENDS, PARTY_PROPS, startFireworks } from './rooftopParty.js';
@@ -160,7 +160,7 @@ export default class RooftopScene extends InteriorScene {
   finale() {
     const gf = this.gf;
     const p = this.player;
-    const watch = FINALE_WATCH.flatMap((w) => (w === 'video' ? [{ video: FINALE_VIDEO }] : w === 'letter' ? [{ letter: 'anniversary' }] : []));
+    const watch = [{ letter: 'anniversary' }];
     const standTogether = (sc, done) => {
       p.body.enable = false;
       p.setPosition(gf.x - 18, gf.y);

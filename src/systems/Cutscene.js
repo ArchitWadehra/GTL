@@ -14,7 +14,6 @@ import { ITEMS } from '../data/items.js';
 //  { memory: 'mem_m001' }              polaroid reveal
 //  { montage: ['mem_a', ...] | 'all' } photo slideshow
 //  { letter: 'anniversary' }           letter overlay (data/finale.js)
-//  { video: 'finale/message.mp4' }     video message
 //  { fadeOut: 500 } / { fadeIn: 500 }  camera fades
 //  { pan: { x, y, ms } }               camera glides to a point (pixels)
 //  { follow: true }                    camera follows the player again
@@ -59,7 +58,6 @@ function runStep(scene, s, done) {
   if (s.memory) return ui.story.memoryCard(s.memory, done);
   if (s.montage) return ui.story.montage(s.montage, done);
   if (s.letter) return ui.story.letter(s.letter, done);
-  if (s.video) return ui.story.video(s.video, done);
   if (s.fadeOut) {
     cam.fadeOut(s.fadeOut, 18, 11, 28);
     cam.once('camerafadeoutcomplete', () => done());

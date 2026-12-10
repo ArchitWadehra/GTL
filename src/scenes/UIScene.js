@@ -1,3 +1,4 @@
+import { buttonIcon } from '../ui/buttonIcons.js';
 import Gamepad from '../systems/Gamepad.js';
 import Phaser from 'phaser';
 import EventBus from '../systems/EventBus.js';
@@ -259,16 +260,48 @@ export default class UIScene extends Phaser.Scene {
   }
 
   buildHints() {
-    this.hints = text(this, 262, GAME_HEIGHT - 22, '', 8, '#c8b4f0');
-    this.hints.setDepth(20).setShadow(1, 1, '#1a1020', 0, false, true);
+    this.hints = this.add.container(262, GAME_HEIGHT - 22).setDepth(20);
     this.refreshHints();
   }
 
+  // The controls bar. With a controller connected every action shows its key and its
+  // PS button side by side, e.g.  E/(cross) TALK   B/(create) BOOK.
   refreshHints() {
-    this.hints.setText(Gamepad.connected
-      ? 'CROSS TALK  TRIANGLE ITEMS  SQUARE MAP  CREATE BOOK  L1 LIST  OPTIONS PAUSE'
-      : 'WASD MOVE  E TALK  I ITEMS  M MAP  B BOOK  H LIST  ESC PAUSE');
-    fitText(this.hints, GAME_WIDTH - 262 - 12, [8, 7, 6]);
+    const bar = this.hints;
+    bar.removeAll(true);
+    bar.setScale(1);
+    // start just right of the minimap so nothing hides underneath it
+    const left = this.minimap ? Math.round(this.minimap.c.getBounds().right) + 12 : 262;
+    bar.x = left;
+    const pad = Gamepad.connected;
+    const items = [
+      ['WASD', 'stick', 'MOVE'],
+      ['E', 'cross', 'TALK'],
+      ['I', 'triangle', 'ITEMS'],
+      ['M', 'square', 'MAP'],
+      ['B', 'create', 'BOOK'],
+      ['H', 'L1', 'LIST'],
+      ['ESC', 'options', 'PAUSE'],
+    ];
+    let x = 0;
+    const put = (obj, gap = 0) => {
+      obj.setPosition(x, obj.type === 'Image' ? 4 : 0);
+      if (obj.type === 'Text') obj.setShadow(1, 1, '#1a1020', 0, false, true);
+      bar.add(obj);
+      x += obj.displayWidth + gap;
+    };
+    items.forEach(([key, btn, label]) => {
+      put(text(this, 0, 0, key, 8, '#fff4ea'));
+      if (pad) {
+        put(text(this, 0, 0, '/', 8, '#9c86b8'), 2);
+        if (btn === 'L1') put(text(this, 0, 0, 'L1', 8, '#ffe07a'));
+        else put(this.add.image(0, 0, buttonIcon(this, btn)).setOrigin(0, 0.5));
+      }
+      put(text(this, 0, 0, ` ${label}`, 8, '#c8b4f0'), 12);
+    });
+    // squeeze to fit if needed
+    const room = GAME_WIDTH - left - 12;
+    if (x - 12 > room) bar.setScale(room / (x - 12));
   }
 
   // ------------------------------------------------ banners & toasts

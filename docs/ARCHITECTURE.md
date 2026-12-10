@@ -115,7 +115,7 @@ option is explained at the top of that file). Start it with
 | --- | --- |
 | Photos | put files in `public/memories/`, then set `image:` in `src/data/memories.js` (`MEMORIES` and `TRIP_PHOTOS`) |
 | Songs | put files in `public/songs/`, then set `file:` in `src/data/playlist.js` |
-| Video message | `public/finale/message.mp4` (name set in `src/data/finale.js`) |
+| Credits clips | `public/credits/`, listed in `src/data/credits.js` |
 | Anniversary letter | `src/data/finale.js` |
 
 ## Developer menu (F2)

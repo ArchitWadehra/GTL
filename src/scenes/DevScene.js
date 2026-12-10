@@ -7,7 +7,6 @@ import { runCutscene } from '../systems/Cutscene.js';
 import { MEMORIES } from '../data/memories.js';
 import { MINIGAMES } from '../data/minigames.js';
 import { LOCATIONS } from '../data/locations.js';
-import { FINALE_VIDEO } from '../data/finale.js';
 import { text, drawPanel } from '../ui/widgets.js';
 import { GAME_WIDTH as W, GAME_HEIGHT as H } from '../config.js';
 
@@ -49,7 +48,7 @@ export default class DevScene extends Phaser.Scene {
           { label: 'Jump to mission  >', run: () => this.page('missions') },
           { label: 'Visit location  >', run: () => this.page('places') },
           { label: 'Play a mini-game  >', run: () => this.page('games') },
-          { label: 'Story moments demo (act card, memory, montage, letter, video)', run: () => this.storyDemo() },
+          { label: 'Story moments demo (act card, memory, montage, letter)', run: () => this.storyDemo() },
           { label: 'Carry demo (laundry + hamper next to you)', run: () => this.carryDemo() },
           { label: 'Unlock all memories', run: () => this.unlockMemories() },
           { label: 'Reset save (new game)', run: () => this.resetSave() },
@@ -139,7 +138,6 @@ export default class DevScene extends Phaser.Scene {
         { memory: 'mem_m001' },
         { montage: 'all' },
         { letter: 'anniversary' },
-        { video: FINALE_VIDEO },
       ]),
     );
   }

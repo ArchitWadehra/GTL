@@ -62,7 +62,7 @@ reloads on its own.
 | The storyline: acts and their title cards | `src/data/story.js` (full plan in `docs/STORY.md`) |
 | **Memories**: polaroid titles, captions, **your own photos** | `src/data/memories.js` + photos in `public/memories/` |
 | **Trip photos** (Lucknow, Ahmedabad, Rishikesh, Sikkim, Thailand) | `TRIP_PHOTOS` in `src/data/memories.js` + photos in `public/memories/` |
-| The **letter** from Ishi and the **video message** | `src/data/finale.js` + video in `public/finale/message.mp4` |
+| The **letter** from Ishi | `src/data/finale.js` |
 | The **7 songs** (names, Ishi's comments, optional real audio) | `src/data/playlist.js` + audio in `public/songs/` |
 | The trips: souvenirs, what you both say | `src/data/trips.js` |
 | The restaurant menu and **the rom-com's title** | `src/data/food.js` |
@@ -126,7 +126,7 @@ src/
   scenes/             the places (City, Apartment, FlowerShop, data-made locations)
                       and menus (Title, Pause, Inventory, Story, Dev menu, Mission Complete)
 docs/                 STORY.md, ARCHITECTURE.md, QUESTIONS.md
-public/               your own photos (memories/) and video (finale/)
+public/               your own photos (memories/), songs (songs/) and credits clips (credits/)
 ```
 
 ### Mission status

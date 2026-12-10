@@ -56,6 +56,11 @@ const Gamepad = {
   },
   poll() {
     const pads = [...navigator.getGamepads()].filter(Boolean);
+    // a controller that was plugged in before the game started shows up here
+    if (pads.length && !this.connected) {
+      this.connected = true;
+      EventBus.emit('gamepad:changed', true);
+    }
     const want = {};
     pads.forEach((p) => {
       p.buttons.forEach((b, i) => { if (BUTTONS[i] && (b.pressed || b.value > 0.5)) want[BUTTONS[i]] = true; });
