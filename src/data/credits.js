@@ -4,6 +4,7 @@
 //  CREDITS: the text that scrolls up on the right third of the screen,
 //  top to bottom, all centred. Each entry is one of:
 //    { title: 'BIG YELLOW TEXT' }
+//    { title: 'THE END', becomes: 'THE START' }   last line only: changes at the very end
 //    { sub: 'smaller line under a title' }
 //    { heading: 'PINK SECTION NAME' }        e.g. STARRING
 //    { role: 'DIRECTED BY', name: 'Ishita Gupta' }
@@ -122,10 +123,11 @@ export const CREDITS = [
   { gap: 4 },
   { line: 'Thank you for playing.' },
   { line: 'Thank you for the best two years.' },
-  { gap: 5 },
+  { gap: 16 },
   { title: 'HAPPY ANNIVERSARY' },
-  { gap: 2 },
-  { title: 'THE END' },
+  { gap: 13 },
+  // stays a moment, then "END" fades into "START"
+  { title: 'THE END', becomes: 'THE START' },
 ];
 
 // left side: the 10 missions, the 5 trips, and the last mission once more at the very end

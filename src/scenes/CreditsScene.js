@@ -10,7 +10,7 @@ import { GAME_WIDTH as W, GAME_HEIGHT as H } from '../config.js';
 // the credits scrolling up (centred) on the right third.
 // Hold E / SPACE / ENTER to speed up. ESC goes back to the title.
 
-const PIC = { x: 16, y: 12, w: 608, h: 500, px: 4 }; // picture area; px = size of one "pixel"
+const PIC = { x: 0, y: 0, w: 640, h: 540, px: 4 }; // picture area; px = size of one "pixel"
 const PANEL_X = 640;
 const COL_X = PANEL_X + (W - PANEL_X) / 2; // centre of the credits column
 const COL_W = W - PANEL_X - 28;
@@ -32,10 +32,8 @@ export default class CreditsScene extends Phaser.Scene {
     AudioManager.playFile(CREDITS_MUSIC, 'title');
 
     // ---- left: the pictures
-    const frame = this.add.graphics();
-    frame.lineStyle(2, 0xff7eb6, 0.6).strokeRect(PIC.x - 3, PIC.y - 3, PIC.w + 6, PIC.h + 6);
     this.pics = CREDITS_PICTURES.map((p, i) => this.makePicture(p, i)).filter(Boolean);
-    // the slow zoom must not spill out of the frame
+    // the slow zoom must not spill into the credits column
     const maskShape = this.make.graphics({ add: false }).fillRect(PIC.x, PIC.y, PIC.w, PIC.h);
     const mask = maskShape.createGeometryMask();
     this.pics.forEach((pic) => pic.setMask(mask));
@@ -55,7 +53,10 @@ export default class CreditsScene extends Phaser.Scene {
     const wrap = { align: 'center', wordWrap: { width: COL_W } };
     CREDITS.forEach((c) => {
       if (c.gap) y += 16 * c.gap;
-      else if (c.title) add(text(this, 0, 0, c.title, 16, '#ffe07a', wrap).setStroke('#ff3d8b', 5), 10);
+      else if (c.title) {
+        const t = add(text(this, 0, 0, c.title, 16, '#ffe07a', wrap).setStroke('#ff3d8b', 5), 10);
+        if (c.becomes) this.becomes = { t, to: c.becomes };
+      }
       else if (c.sub) add(text(this, 0, 0, c.sub, 8, '#c8b4f0', wrap));
       else if (c.heading) add(text(this, 0, 0, c.heading, 8, '#ff7eb6', wrap), 14);
       else if (c.role) {
@@ -77,7 +78,7 @@ export default class CreditsScene extends Phaser.Scene {
     const curtain = this.add.rectangle(0, 0, W, H, 0x000000).setOrigin(0).setDepth(100);
     this.tweens.add({ targets: curtain, alpha: 0, duration: 1500, onComplete: () => curtain.destroy() });
 
-    this.hint = text(this, PIC.x + PIC.w / 2, PIC.y + PIC.h + 16, '', 8, '#9c86b8').setOrigin(0.5).setDepth(50);
+    this.hint = text(this, PIC.x + PIC.w / 2, PIC.h - 14, '', 8, '#fff4ea').setOrigin(0.5).setDepth(50).setStroke('#120b1c', 4).setAlpha(0.8);
     const kb = this.input.keyboard;
     this.fastKeys = ['E', 'SPACE', 'ENTER'].map((k) => kb.addKey(k));
     kb.on('keydown-ESC', () => this.leave());
@@ -89,7 +90,7 @@ export default class CreditsScene extends Phaser.Scene {
   makePicture(p, i) {
     if (p.image && this.textures.exists(`credits_${i}`)) {
       const img = this.add.image(PIC.x + PIC.w / 2, PIC.y + PIC.h / 2, `credits_${i}`);
-      img.setScale(Math.min(PIC.w / img.width, PIC.h / img.height));
+      img.setScale(Math.max(PIC.w / img.width, PIC.h / img.height)); // fill the whole area
       return img.setAlpha(0);
     }
     const mem = p.memory && memoryById(p.memory);
@@ -151,11 +152,43 @@ export default class CreditsScene extends Phaser.Scene {
     if (this.roll.y <= this.endY) {
       this.finished = true;
       this.hint.setText('');
-      this.time.delayedCall(2000, () => {
+      const wait = this.becomes ? 1800 + 2600 : 2000;
+      if (this.becomes) this.time.delayedCall(1800, () => this.changeLastWord());
+      this.time.delayedCall(wait, () => {
         this.hint.setText('[E] back to the title').setColor('#fff4ea');
         this.tweens.add({ targets: this.hint, alpha: 0.4, duration: 700, yoyo: true, repeat: -1 });
       });
     }
+  }
+
+  // "THE END" -> "THE START": the first words stay, the last word fades into the new one
+  changeLastWord() {
+    const { t, to } = this.becomes;
+    const from = t.text;
+    const cut = from.lastIndexOf(' ') + 1;
+    const keep = from.slice(0, cut); // "THE "
+    if (!cut || !to.startsWith(keep)) {
+      this.tweens.add({ targets: t, alpha: 0, duration: 1200, yoyo: true, onYoyo: () => t.setText(to) });
+      return;
+    }
+    const style = (str, a = 1) => text(this, 0, 0, str, 16, '#ffe07a').setStroke('#ff3d8b', 5).setOrigin(0, 0).setAlpha(a);
+    const y = this.roll.y + t.y;
+    const head = style(keep);
+    const oldWord = style(from.slice(cut));
+    const newWord = style(to.slice(cut), 0);
+    // lay them out exactly where the original line was
+    const x0 = COL_X - t.width / 2;
+    head.setPosition(x0, y);
+    oldWord.setPosition(x0 + head.width, y);
+    newWord.setPosition(x0 + head.width, y);
+    t.setVisible(false);
+    // the line gets longer: slide it so it stays centred while the word changes
+    const shift = -(newWord.width - oldWord.width) / 2;
+    const ease = 'Sine.inOut';
+    this.tweens.add({ targets: [head, oldWord, newWord], x: `+=${shift}`, duration: 2200, ease });
+    this.tweens.add({ targets: oldWord, alpha: 0, duration: 1600, ease });
+    this.tweens.add({ targets: newWord, alpha: 1, duration: 1600, delay: 600, ease });
+    AudioManager.sfx('heart');
   }
 
   leave() {
