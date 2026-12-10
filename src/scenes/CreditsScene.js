@@ -162,7 +162,9 @@ export default class CreditsScene extends Phaser.Scene {
     const base = pic.scale;
     pic.setScale(base);
     this.tweens.add({ targets: pic, alpha: 1, duration: 1400 });
-    // a slow drift so the picture never sits completely still
+    // a slow drift so a still picture never sits completely still (the clips move already,
+    // and zooming them would soften their pixels)
+    if (pic.isClip) return;
     this.tweens.add({ targets: pic, scale: base * 1.04, duration: SECONDS_PER_PICTURE * 1000 + 1400, ease: 'Sine.inOut' });
     this.time.delayedCall(SECONDS_PER_PICTURE * 1000 + 1500, () => pic.setScale(base));
   }
