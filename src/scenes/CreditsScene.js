@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import AudioManager from '../systems/AudioManager.js';
+import ClipPlayer from '../systems/ClipPlayer.js';
 import { CREDITS, CREDITS_PICTURES, CREDITS_MUSIC } from '../data/credits.js';
 import { memoryById } from '../data/memories.js';
 import { memoryTexture } from '../art/memories.js';
@@ -23,10 +24,10 @@ export default class CreditsScene extends Phaser.Scene {
 
   preload() {
     // a missing clip or picture is fine: that slot falls back to a pixelated memory photo
+    // (the clips are not loaded here: they stream through ClipPlayer, one at a time)
     this.load.on('loaderror', () => {});
     CREDITS_PICTURES.forEach((p, i) => {
-      if (p.video && !this.cache.video.exists(`credits_v${i}`)) this.load.video(`credits_v${i}`, p.video, true);
-      else if (p.image && !this.textures.exists(`credits_${i}`)) this.load.image(`credits_${i}`, p.image);
+      if (!p.video && p.image && !this.textures.exists(`credits_${i}`)) this.load.image(`credits_${i}`, p.image);
     });
   }
 
@@ -51,11 +52,24 @@ export default class CreditsScene extends Phaser.Scene {
     else AudioManager.playMusic('credits', { restart: true });
 
     // ---- left: the pictures
+    // clips are drawn into two canvases taking turns, so one can fade out (frozen on its
+    // last frame) while the next fades in
+    this.clipBufs = [0, 1].map((k) => {
+      const key = `credits_clipbuf${k}`;
+      if (!this.textures.exists(key)) this.textures.createCanvas(key, PIC.w, PIC.h);
+      const img = this.add.image(PIC.x + PIC.w / 2, PIC.y + PIC.h / 2, key).setAlpha(0);
+      return { key, img, tex: this.textures.get(key) };
+    });
+    this.bufTurn = 0;
+    this.liveBuf = null;
+    this.currentObj = null;
     this.pics = CREDITS_PICTURES.map((p, i) => this.makePicture(p, i)).filter(Boolean);
     // the slow zoom must not spill into the credits column
     const maskShape = this.make.graphics({ add: false }).fillRect(PIC.x, PIC.y, PIC.w, PIC.h);
-    const mask = maskShape.createGeometryMask();
-    this.pics.forEach((pic) => pic.setMask(mask));
+    this.picMask = maskShape.createGeometryMask();
+    this.pics.forEach((pic) => !pic.isClip && pic.setMask(this.picMask));
+    this.clipBufs.forEach((b) => b.img.setMask(this.picMask));
+    this.events.once('shutdown', () => ClipPlayer.stop());
     this.picIndex = -1;
 
     // ---- right: the credits column
@@ -107,18 +121,19 @@ export default class CreditsScene extends Phaser.Scene {
 
   // one picture: your own pixel art if given, otherwise the memory photo pixelated here
   makePicture(p, i) {
-    if (p.video && this.cache.video.exists(`credits_v${i}`)) {
-      // the clips are already cut to the picture area (560x540); each loops while it is on screen
-      const v = this.add.video(PIC.x + PIC.w / 2, PIC.y + PIC.h / 2, `credits_v${i}`);
-      v.isClip = true;
-      return v.setAlpha(0);
-    }
+    // a clip (already cut to the picture area, 560x540): it loops while it is on screen
+    if (p.video) return { isClip: true, src: p.video, fallback: p.memory };
     if (p.image && this.textures.exists(`credits_${i}`)) {
       const img = this.add.image(PIC.x + PIC.w / 2, PIC.y + PIC.h / 2, `credits_${i}`);
       img.setScale(Math.max(PIC.w / img.width, PIC.h / img.height)); // fill the whole area
       return img.setAlpha(0);
     }
-    const mem = p.memory && memoryById(p.memory);
+    return this.makeMemoryPicture(p.memory);
+  }
+
+  // a memory photo, pixelated here (used when a slot has no clip or picture, or its clip is missing)
+  makeMemoryPicture(id) {
+    const mem = id && memoryById(id);
     if (!mem) return null;
     const key = `credits_px_${mem.id}`;
     if (!this.textures.exists(key)) {
@@ -154,23 +169,82 @@ export default class CreditsScene extends Phaser.Scene {
 
   showPicture(i) {
     if (!this.pics.length || i === this.picIndex || i >= this.pics.length) return;
-    const old = this.pics[this.picIndex];
-    const pic = this.pics[i];
+    const slot = this.pics[i];
     this.picIndex = i;
-    if (old) this.tweens.add({ targets: old, alpha: 0, duration: 1400, onComplete: () => old.isClip && old.stop() });
-    if (pic.isClip) pic.play(true);
-    const base = pic.scale;
-    pic.setScale(base);
+    // the old picture fades out (a clip stays frozen on its last frame while it does)
+    const old = this.currentObj;
+    if (old) {
+      this.tweens.killTweensOf(old);
+      this.tweens.add({ targets: old, alpha: 0, duration: 1400 });
+    }
+    this.liveBuf = null;
+    if (slot.isClip) {
+      this.startClip(i, slot);
+      return;
+    }
+    ClipPlayer.stop();
+    this.fadeInStill(slot);
+  }
+
+  startClip(i, slot) {
+    const buf = this.clipBufs[this.bufTurn];
+    this.bufTurn ^= 1;
+    this.tweens.killTweensOf(buf.img);
+    buf.img.setAlpha(0).setDepth(1);
+    this.clipBufs[this.bufTurn].img.setDepth(0);
+    buf.tex.getContext().clearRect(0, 0, PIC.w, PIC.h);
+    buf.tex.refresh();
+    this.liveBuf = buf;
+    this.liveShown = false;
+    this.lastFrameTime = -1;
+    this.currentObj = buf.img;
+    ClipPlayer.play(slot.src, () => this.clipFailed(i, slot));
+    // warm up the next clip so it starts at once
+    const next = this.pics[i + 1];
+    if (next && next.isClip && window.fetch) fetch(next.src).catch(() => {});
+  }
+
+  // the clip file is missing or broken: show the pixelated memory photo instead
+  clipFailed(i, slot) {
+    if (this.picIndex !== i || !this.liveBuf) return;
+    this.liveBuf = null;
+    ClipPlayer.stop();
+    if (!slot.still) {
+      slot.still = this.makeMemoryPicture(slot.fallback);
+      if (slot.still) slot.still.setMask(this.picMask);
+    }
+    if (slot.still) this.fadeInStill(slot.still);
+  }
+
+  fadeInStill(pic) {
+    this.currentObj = pic;
+    const base = pic.baseScale || (pic.baseScale = pic.scale);
+    pic.setScale(base).setDepth(1);
     this.tweens.add({ targets: pic, alpha: 1, duration: 1400 });
-    // a slow drift so a still picture never sits completely still (the clips move already,
-    // and zooming them would soften their pixels)
-    if (pic.isClip) return;
+    // a slow drift so a still picture never sits completely still
     this.tweens.add({ targets: pic, scale: base * 1.04, duration: SECONDS_PER_PICTURE * 1000 + 1400, ease: 'Sine.inOut' });
     this.time.delayedCall(SECONDS_PER_PICTURE * 1000 + 1500, () => pic.setScale(base));
   }
 
+  // copy the playing clip's newest frame into its canvas; fade it in once the first frame is there
+  drawClip() {
+    const buf = this.liveBuf;
+    if (!buf || !ClipPlayer.ready) return;
+    const el = ClipPlayer.element;
+    if (el.currentTime === this.lastFrameTime) return;
+    this.lastFrameTime = el.currentTime;
+    buf.tex.getContext().drawImage(el, 0, 0, PIC.w, PIC.h);
+    buf.tex.refresh();
+    if (!this.liveShown) {
+      this.liveShown = true;
+      this.tweens.add({ targets: buf.img, alpha: 1, duration: 1400 });
+    }
+  }
+
   update(time, delta) {
-    if (this.finished || !this.fastKeys) return;
+    if (!this.fastKeys) return;
+    this.drawClip();
+    if (this.finished) return;
     const fast = this.fastKeys.some((k) => k.isDown);
     this.elapsed += delta * (fast ? 5 : 1);
     this.roll.y = Math.max(this.endY, this.startY - this.speed * this.elapsed);
@@ -224,6 +298,7 @@ export default class CreditsScene extends Phaser.Scene {
     this.leaving = true;
     this.cameras.main.fadeOut(900, 0, 0, 0);
     this.cameras.main.once('camerafadeoutcomplete', () => {
+      ClipPlayer.stop();
       AudioManager.stopMusic();
       this.scene.start('Title');
     });

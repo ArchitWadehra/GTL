@@ -1,4 +1,6 @@
 import Phaser from 'phaser';
+import ClipPlayer from './systems/ClipPlayer.js';
+import { CREDITS_PICTURES } from './data/credits.js';
 import '@fontsource/press-start-2p';
 import '@fontsource/caveat/700.css';
 import { GAME_WIDTH, GAME_HEIGHT } from './config.js';
@@ -96,7 +98,9 @@ async function start() {
   document.getElementById('loading')?.remove();
   const game = new Phaser.Game(config);
   Gamepad.start();
+  // unlock the credits video player on the first click / key (see ClipPlayer.js)
+  ClipPlayer.install((CREDITS_PICTURES.find((p) => p.video) || {}).video || '');
   // handy for debugging in the browser console (and for automated tests)
-  window.__GTL = { game, GameState, MissionManager, EventBus };
+  window.__GTL = { game, GameState, MissionManager, EventBus, ClipPlayer };
 }
 start();
