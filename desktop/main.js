@@ -9,7 +9,16 @@ const { startServer } = require('./server.js');
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 
 app.whenReady().then(async () => {
-  Menu.setApplicationMenu(null);
+  if (process.platform === 'darwin') {
+    // Mac: a small menu so Cmd+Q, Cmd+H and full screen (Ctrl+Cmd+F) work as usual
+    Menu.setApplicationMenu(Menu.buildFromTemplate([
+      { label: 'Grand Theft Love', submenu: [{ role: 'hide' }, { role: 'hideOthers' }, { type: 'separator' }, { role: 'quit', label: 'Quit Grand Theft Love' }] },
+      { label: 'View', submenu: [{ role: 'togglefullscreen' }] },
+      { role: 'windowMenu' },
+    ]));
+  } else {
+    Menu.setApplicationMenu(null);
+  }
   const port = await startServer(path.join(__dirname, 'game'));
   const win = new BrowserWindow({
     width: 1280,

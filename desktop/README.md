@@ -11,3 +11,11 @@ To build the Windows folder by hand:
 4. Make `resources/app/` with `main.js`, `server.js`, `package.json` from this folder,
    and copy `dist/` into it as `resources/app/game/`
 5. Zip the whole folder
+
+## Mac (Apple chip)
+
+Same idea with `electron-vX.Y.Z-darwin-arm64.zip`: rename `Electron.app` to `Grand Theft Love.app`,
+delete `Contents/Resources/default_app.asar`, put the app files and `game/` in
+`Contents/Resources/app/`, and zip with `zip -ry` (the frameworks need their symlinks).
+The app is not signed, so on the Mac run once:
+`xattr -cr "/Applications/Grand Theft Love.app"`
