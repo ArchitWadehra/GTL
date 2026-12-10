@@ -13,3 +13,4 @@ public/credits/*.jpeg
 public/credits/*.webp
 public/credits/*.mp4
 dist-preview/
+release/
