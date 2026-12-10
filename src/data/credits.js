@@ -123,9 +123,10 @@ export const CREDITS = [
   { gap: 4 },
   { line: 'Thank you for playing.' },
   { line: 'Thank you for the best two years.' },
-  { gap: 16 },
+  // gaps of 36 lines (taller than the screen): each of the last two lines is alone on screen
+  { gap: 36 },
   { title: 'HAPPY ANNIVERSARY' },
-  { gap: 13 },
+  { gap: 36 },
   // stays a moment, then "END" fades into "START"
   { title: 'THE END', becomes: 'THE START' },
 ];
