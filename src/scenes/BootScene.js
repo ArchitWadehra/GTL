@@ -36,7 +36,8 @@ export default class BootScene extends Phaser.Scene {
       MissionManager.init();
       StoryDirector.init();
       t.destroy();
-      this.scene.start('Title');
+      // a preview build (VITE_START_SCENE=Credits) opens straight into one scene
+      this.scene.start(import.meta.env.VITE_START_SCENE || 'Title');
     });
   }
 }

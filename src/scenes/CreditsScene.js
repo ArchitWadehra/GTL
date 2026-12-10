@@ -6,12 +6,12 @@ import { memoryTexture } from '../art/memories.js';
 import { text } from '../ui/widgets.js';
 import { GAME_WIDTH as W, GAME_HEIGHT as H } from '../config.js';
 
-// The end credits: pixel-art pictures on the left two-thirds,
-// the credits scrolling up (centred) on the right third.
+// The end credits: Ishi's pixel-art clips on the left (a bit more than half the screen),
+// the credits scrolling up (centred) on the right.
 // Hold E / SPACE / ENTER to speed up. ESC goes back to the title.
 
-const PIC = { x: 0, y: 0, w: 640, h: 540, px: 4 }; // picture area; px = size of one "pixel"
-const PANEL_X = 640;
+const PIC = { x: 0, y: 0, w: 560, h: 540, px: 4 }; // picture area; px = size of one "pixel"
+const PANEL_X = PIC.w;
 const COL_X = PANEL_X + (W - PANEL_X) / 2; // centre of the credits column
 const COL_W = W - PANEL_X - 28;
 const SECONDS_PER_PICTURE = 9;
@@ -22,13 +22,31 @@ export default class CreditsScene extends Phaser.Scene {
   }
 
   preload() {
+    // a missing clip or picture is fine: that slot falls back to a pixelated memory photo
+    this.load.on('loaderror', () => {});
     CREDITS_PICTURES.forEach((p, i) => {
-      if (p.image && !this.textures.exists(`credits_${i}`)) this.load.image(`credits_${i}`, p.image);
+      if (p.video && !this.cache.video.exists(`credits_v${i}`)) this.load.video(`credits_v${i}`, p.video, true);
+      else if (p.image && !this.textures.exists(`credits_${i}`)) this.load.image(`credits_${i}`, p.image);
     });
   }
 
   create() {
     this.cameras.main.setBackgroundColor('#0b0712');
+    // the scene object is reused when the credits are watched again: start clean
+    this.leaving = false;
+    this.fastKeys = null;
+    this.becomes = null;
+    // opened directly (the preview link): browsers only allow sound after a click, so wait for one
+    if (!AudioManager.ctx) {
+      text(this, W / 2, H / 2, 'CLICK OR PRESS ANY KEY TO ROLL THE CREDITS', 8, '#ffe07a').setOrigin(0.5);
+      const go = () => {
+        AudioManager.init();
+        this.scene.restart();
+      };
+      this.input.once('pointerdown', go);
+      this.input.keyboard.once('keydown', go);
+      return;
+    }
     if (CREDITS_MUSIC) AudioManager.playFile(CREDITS_MUSIC, 'credits');
     else AudioManager.playMusic('credits', { restart: true });
 
@@ -89,6 +107,12 @@ export default class CreditsScene extends Phaser.Scene {
 
   // one picture: your own pixel art if given, otherwise the memory photo pixelated here
   makePicture(p, i) {
+    if (p.video && this.cache.video.exists(`credits_v${i}`)) {
+      // the clips are already cut to the picture area (560x540); each loops while it is on screen
+      const v = this.add.video(PIC.x + PIC.w / 2, PIC.y + PIC.h / 2, `credits_v${i}`);
+      v.isClip = true;
+      return v.setAlpha(0);
+    }
     if (p.image && this.textures.exists(`credits_${i}`)) {
       const img = this.add.image(PIC.x + PIC.w / 2, PIC.y + PIC.h / 2, `credits_${i}`);
       img.setScale(Math.max(PIC.w / img.width, PIC.h / img.height)); // fill the whole area
@@ -133,7 +157,8 @@ export default class CreditsScene extends Phaser.Scene {
     const old = this.pics[this.picIndex];
     const pic = this.pics[i];
     this.picIndex = i;
-    if (old) this.tweens.add({ targets: old, alpha: 0, duration: 1400 });
+    if (old) this.tweens.add({ targets: old, alpha: 0, duration: 1400, onComplete: () => old.isClip && old.stop() });
+    if (pic.isClip) pic.play(true);
     const base = pic.scale;
     pic.setScale(base);
     this.tweens.add({ targets: pic, alpha: 1, duration: 1400 });
@@ -143,7 +168,7 @@ export default class CreditsScene extends Phaser.Scene {
   }
 
   update(time, delta) {
-    if (this.finished) return;
+    if (this.finished || !this.fastKeys) return;
     const fast = this.fastKeys.some((k) => k.isDown);
     this.elapsed += delta * (fast ? 5 : 1);
     this.roll.y = Math.max(this.endY, this.startY - this.speed * this.elapsed);

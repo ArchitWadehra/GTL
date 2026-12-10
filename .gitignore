@@ -12,3 +12,5 @@ public/credits/*.png
 public/credits/*.jpg
 public/credits/*.jpeg
 public/credits/*.webp
+public/credits/*.mp4
+dist-preview/

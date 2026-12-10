@@ -11,9 +11,10 @@
 //    { line: 'a normal white line' }
 //    { gap: 1 }                              empty space (1 = one line)
 //
-//  CREDITS_PICTURES: the pictures on the left two-thirds, in order.
+//  CREDITS_PICTURES: the pictures on the left, in order.
+//    video:  (optional) a short looping clip in public/credits/, e.g. video: 'credits/01.mp4'
 //    image:  (optional) a picture in public/credits/, e.g. image: 'credits/01.png'
-//    memory: without an image, the game pixelates this memory's photo instead
+//    memory: if the clip or picture is missing, the game pixelates this memory's photo instead
 //  They are spread evenly over the length of the credits.
 //
 //  CREDITS_MUSIC: '' plays the soft, romantic version of the game's title tune
@@ -131,23 +132,24 @@ export const CREDITS = [
   { title: 'THE END', becomes: 'THE START' },
 ];
 
-// left side: the 10 missions, the 5 trips, and the last mission once more at the very end
+// left side: Ishi's 15 pixel-art clips (public/credits/01.mp4 ... 15.mp4, kept out of git).
+// 12 is the close selfie, already framed inside a pixel-art phone.
 export const CREDITS_PICTURES = [
-  { memory: 'mem_m001' },
-  { memory: 'mem_m002' },
-  { memory: 'mem_m003' },
-  { memory: 'mem_m004' },
-  { memory: 'mem_m005' },
-  { memory: 'mem_m006' },
-  { memory: 'mem_m007' },
-  { memory: 'mem_trip_lucknow' },
-  { memory: 'mem_trip_ahmedabad' },
-  { memory: 'mem_trip_rishikesh' },
-  { memory: 'mem_trip_sikkim' },
-  { memory: 'mem_trip_thailand' },
-  { memory: 'mem_m008' },
-  { memory: 'mem_m009' },
-  { memory: 'mem_m010' },
+  { video: 'credits/01.mp4', memory: 'mem_m001' },
+  { video: 'credits/02.mp4', memory: 'mem_m002' },
+  { video: 'credits/03.mp4', memory: 'mem_m003' },
+  { video: 'credits/04.mp4', memory: 'mem_m004' },
+  { video: 'credits/05.mp4', memory: 'mem_m005' },
+  { video: 'credits/06.mp4', memory: 'mem_m006' },
+  { video: 'credits/07.mp4', memory: 'mem_m007' },
+  { video: 'credits/08.mp4', memory: 'mem_trip_lucknow' },
+  { video: 'credits/09.mp4', memory: 'mem_trip_ahmedabad' },
+  { video: 'credits/10.mp4', memory: 'mem_trip_rishikesh' },
+  { video: 'credits/11.mp4', memory: 'mem_trip_sikkim' },
+  { video: 'credits/12.mp4', memory: 'mem_trip_thailand' },
+  { video: 'credits/13.mp4', memory: 'mem_m008' },
+  { video: 'credits/14.mp4', memory: 'mem_m009' },
+  { video: 'credits/15.mp4', memory: 'mem_m010' },
 ];
 
 export const CREDITS_MUSIC = '';
