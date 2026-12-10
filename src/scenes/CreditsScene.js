@@ -29,7 +29,8 @@ export default class CreditsScene extends Phaser.Scene {
 
   create() {
     this.cameras.main.setBackgroundColor('#0b0712');
-    AudioManager.playFile(CREDITS_MUSIC, 'title');
+    if (CREDITS_MUSIC) AudioManager.playFile(CREDITS_MUSIC, 'credits');
+    else AudioManager.playMusic('credits', { restart: true });
 
     // ---- left: the pictures
     this.pics = CREDITS_PICTURES.map((p, i) => this.makePicture(p, i)).filter(Boolean);

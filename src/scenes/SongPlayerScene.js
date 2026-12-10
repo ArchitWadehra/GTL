@@ -35,8 +35,30 @@ export default class SongPlayerScene extends Phaser.Scene {
     this.tape = this.add.image(x0 + 56, 92, 'cassette').setScale(4);
     this.title = text(this, x0 + 110, 70, '', 16, '#ffe07a').setOrigin(0, 0.5);
     this.artist = text(this, x0 + 110, 90, '', 8, '#c8b4f0');
-    this.dots = this.songs.map((_, i) => this.add.circle(x0 + 116 + i * 22, 118, 5, 0x4a3a60).setStrokeStyle(1, 0x1a1020));
-    this.hint = text(this, W / 2, 144, '', 8, '#fff4ea').setOrigin(0.5);
+    this.dots = this.songs.map((_, i) => this.add.circle(x0 + 116 + i * 22, 108, 5, 0x4a3a60).setStrokeStyle(1, 0x1a1020));
+    this.hint = text(this, W / 2, 150, '', 8, '#fff4ea').setOrigin(0.5);
+
+    // the seek bar: click or drag to jump around the song (J / L = 10 seconds back / forward)
+    this.bar = { x: x0 + 110, y: 128, w: 270 };
+    this.barBg = this.add.rectangle(this.bar.x, this.bar.y, this.bar.w, 6, 0x3a2a50).setOrigin(0, 0.5);
+    this.barFill = this.add.rectangle(this.bar.x, this.bar.y, 0, 6, 0xff7eb6).setOrigin(0, 0.5);
+    this.barKnob = this.add.circle(this.bar.x, this.bar.y, 6, 0xffe07a).setStrokeStyle(2, 0x1a1020);
+    this.timeText = text(this, this.bar.x + this.bar.w + 12, this.bar.y, '', 8, '#c8b4f0').setOrigin(0, 0.5);
+    const hit = this.add.zone(this.bar.x - 6, this.bar.y - 12, this.bar.w + 12, 24).setOrigin(0).setInteractive({ useHandCursor: true });
+    const seekTo = (pointer) => {
+      const el = AudioManager.fileEl;
+      if (!el || !isFinite(el.duration)) return;
+      const f = Phaser.Math.Clamp((pointer.x - this.bar.x) / this.bar.w, 0, 1);
+      AudioManager.seekFile(f * el.duration);
+    };
+    hit.on('pointerdown', (pointer) => {
+      this.dragging = true;
+      seekTo(pointer);
+    });
+    this.input.on('pointermove', (pointer) => this.dragging && pointer.isDown && seekTo(pointer));
+    this.input.on('pointerup', () => {
+      this.dragging = false;
+    });
 
     const prev = text(this, x0 - 10, 90, '<', 24, '#ff7eb6').setOrigin(1, 0.5).setInteractive({ useHandCursor: true });
     const next = text(this, x0 + 510, 90, '>', 24, '#ff7eb6').setOrigin(0, 0.5).setInteractive({ useHandCursor: true });
@@ -48,7 +70,24 @@ export default class SongPlayerScene extends Phaser.Scene {
     ['LEFT', 'A'].forEach((k) => kb.on(`keydown-${k}`, () => this.step(-1)));
     ['RIGHT', 'D'].forEach((k) => kb.on(`keydown-${k}`, () => this.step(1)));
     kb.on('keydown-ENTER', () => this.finish());
+    kb.on('keydown-J', () => this.skip(-10));
+    kb.on('keydown-L', () => this.skip(10));
     this.play(0);
+  }
+
+  skip(seconds) {
+    const el = AudioManager.fileEl;
+    if (el) AudioManager.seekFile(el.currentTime + seconds);
+  }
+
+  update() {
+    const el = AudioManager.fileEl;
+    const ok = el && isFinite(el.duration) && el.duration > 0;
+    const f = ok ? el.currentTime / el.duration : 0;
+    this.barFill.width = f * this.bar.w;
+    this.barKnob.setPosition(this.bar.x + f * this.bar.w, this.bar.y).setVisible(!!ok);
+    const mmss = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+    this.timeText.setText(ok ? `${mmss(el.currentTime)} / ${mmss(el.duration)}` : '--:-- / --:--');
   }
 
   busy() {
@@ -97,7 +136,7 @@ export default class SongPlayerScene extends Phaser.Scene {
       d.setRadius(i === this.index ? 7 : 5);
     });
     const all = this.heard.size === this.songs.length;
-    this.hint.setText(all ? 'ALL 7 HEARD!   ENTER  watch the sunrise   (or keep listening)' : '<  LEFT / RIGHT  switch songs  >');
+    this.hint.setText(all ? 'ALL 7 HEARD!   ENTER  watch the sunrise   (or keep listening)' : '<  LEFT / RIGHT  switch songs  >    J / L  skip 10s');
     this.hint.setColor(all ? '#7cf2a5' : '#fff4ea');
   }
 

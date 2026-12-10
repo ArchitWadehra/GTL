@@ -15,6 +15,7 @@ const ROWS = [
   ['Hide mission list', 'H', 'L1'],
   ['Save / order / done', 'ENTER', 'R1 / R2'],
   ['Undo (playlist)', 'X', 'L2'],
+  ['Skip 10s (beach songs)', 'J / L  (or drag)', '-'],
   ['Sound on / off', 'N', '-'],
 ];
 

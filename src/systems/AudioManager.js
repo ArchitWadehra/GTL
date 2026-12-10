@@ -207,14 +207,14 @@ class AudioManagerClass {
     this.timer = setInterval(() => this.schedule(), 40);
   }
 
-  // Plays your own audio file (e.g. public/songs/song1.mp3) on a loop.
+  // Plays your own audio file (e.g. public/songs/song1.mp3), on a loop unless loop: false.
   // If the file is missing, plays the built-in track `fallback` instead.
-  playFile(src, fallback) {
+  playFile(src, fallback, { loop = true, restart = false } = {}) {
     if (!this.ctx) return;
-    if (this.trackId === `file:${src}`) return;
+    if (this.trackId === `file:${src}` && !restart) return;
     this.stopMusic();
     const el = new Audio(src);
-    el.loop = true;
+    el.loop = loop;
     const node = this.ctx.createMediaElementSource(el);
     node.connect(this.musicBus);
     this.file = { el, node };
@@ -226,6 +226,23 @@ class AudioManagerClass {
     };
     el.addEventListener('error', fail);
     el.play().catch(fail);
+  }
+
+  // The song file that is playing right now (or null): for the seek bar and rhythm games
+  get fileEl() {
+    return this.file ? this.file.el : null;
+  }
+
+  // Seconds into the playing song file, or null if no file is actually playing
+  fileTime() {
+    const el = this.fileEl;
+    return el && !el.paused && el.readyState >= 2 ? el.currentTime : null;
+  }
+
+  seekFile(seconds) {
+    const el = this.fileEl;
+    if (!el || !isFinite(el.duration)) return;
+    el.currentTime = Math.max(0, Math.min(el.duration - 0.25, seconds));
   }
 
   // Seconds since the current track's first beat (used by rhythm games).
@@ -275,7 +292,7 @@ class AudioManagerClass {
 
     if (inBar === 0 && tr.pad) {
       chord.forEach((n) =>
-        this.tone(midiToHz(n), time, eighth * 8, { wave: 'sawtooth', vol: tr.pad / 2, bus, attack: 0.4, release: 0.6, filter: 900 }),
+        this.tone(midiToHz(n), time, eighth * 8, { wave: tr.padWave || 'sawtooth', vol: tr.pad / 2, bus, attack: tr.padAttack || 0.4, release: 0.6, filter: tr.padFilter || 900 }),
       );
     }
     if (tr.bass && tr.bass.pattern[inBar]) {
@@ -291,7 +308,7 @@ class AudioManagerClass {
     }
     if (tr.lead) {
       const n = tr.lead.notes[bar][inBar];
-      if (n) this.tone(midiToHz(n), time, eighth * 1.6, { wave: 'square', vol: tr.lead.volume, bus, filter: 2400, release: 0.1 });
+      if (n) this.tone(midiToHz(n), time, eighth * (tr.lead.length || 1.6), { wave: tr.lead.wave || 'square', vol: tr.lead.volume, bus, filter: tr.lead.filter || 2400, attack: tr.lead.attack, release: tr.lead.release || 0.1 });
     }
     if (tr.drums) {
       const v = tr.drums.volume;

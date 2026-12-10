@@ -15,6 +15,45 @@ export const MUSIC = {
     bass: { volume: 0.06, pattern: [1, 0, 0, 0, 0, 0, 1, 0] },
     drums: null,
   },
+  // the end credits: the title tune, slowed down and softened (romantic version)
+  credits: {
+    bpm: 58,
+    chords: [
+      [62, 66, 69, 73], // Dmaj7
+      [59, 62, 66, 69], // Bm7
+      [55, 59, 62, 66], // Gmaj7
+      [57, 61, 64, 66], // A6
+      [62, 66, 69, 73], // Dmaj7
+      [54, 57, 61, 64], // F#m7
+      [55, 59, 62, 66], // Gmaj7
+      [57, 61, 64, 67], // A7
+    ],
+    pad: 0.06,
+    padWave: 'triangle',
+    padAttack: 1.2,
+    padFilter: 700,
+    arp: { volume: 0.022, wave: 'sine', pattern: [0, 2, 1, 3, 2, 1, 3, 2], steps: 8 },
+    bass: { volume: 0.045, pattern: [1, 0, 0, 0, 0, 0, 0, 0] },
+    lead: {
+      volume: 0.032,
+      wave: 'sine',
+      length: 3.2,
+      attack: 0.12,
+      release: 0.5,
+      filter: 1800,
+      notes: [
+        [78, null, null, 76, null, 74, null, null],
+        [74, null, null, 73, null, 71, null, null],
+        [71, null, 74, null, 78, null, null, null],
+        [76, null, null, null, 73, null, null, null],
+        [78, null, null, 81, null, 78, null, null],
+        [76, null, null, 73, null, 69, null, null],
+        [71, null, 74, null, 79, null, 78, null],
+        [76, null, null, null, null, null, null, null],
+      ],
+    },
+    drums: null,
+  },
   city: {
     bpm: 98,
     chords: [

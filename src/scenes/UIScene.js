@@ -98,7 +98,7 @@ export default class UIScene extends Phaser.Scene {
     // HUD panels turn see-through while Jash is walking underneath them
     const under = this.hudUnderPlayer(world, time);
     const a = (k) => (under[k] ? 0.25 : 1);
-    this.tracker.c.setAlpha(this.story.active || this.trackerHidden ? 0 : a('tracker'));
+    this.tracker.c.setAlpha(this.story.active || this.trackerHidden || this.scene.isActive('SongPlayer') ? 0 : a('tracker'));
     this.minimap.c.setAlpha(this.story.active || this.dialogue.active ? 0 : a('minimap'));
     this.happyC.setAlpha(this.story.active ? 0 : a('stats'));
     this.xpC.setAlpha(a('stats'));

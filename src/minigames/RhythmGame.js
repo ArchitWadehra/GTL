@@ -44,6 +44,30 @@ function autoChart(def) {
   return out;
 }
 
+// A chart for a real song: arrows only on the beat (never in between), so it stays easy.
+function songChart(def) {
+  const { bpm, offset, from, to } = def.song;
+  const spb = 60 / bpm;
+  const r = rng(Math.round(bpm * 100) + def.title.length);
+  const density = def.density != null ? def.density : 0.5;
+  const out = [];
+  let last = -1;
+  let run = 0;
+  for (let k = Math.ceil((from - offset) / spb); offset + k * spb <= to; k++) {
+    // a rest after three arrows in a row, so there is always a breather
+    if (run >= 3 || r() > density + (k % 2 === 0 ? 0.15 : -0.15)) {
+      run = 0;
+      continue;
+    }
+    let lane = Math.floor(r() * LANES);
+    if (lane === last && r() < 0.7) lane = (lane + 1 + Math.floor(r() * 3)) % LANES;
+    last = lane;
+    run++;
+    out.push([(offset + k * spb) / spb, lane]);
+  }
+  return out;
+}
+
 export default class RhythmGame {
   static howTo() {
     return 'Arrows fall down four lanes.\nPress LEFT DOWN UP RIGHT (or A S W D)\nwhen they reach the line.';
@@ -54,9 +78,10 @@ export default class RhythmGame {
     this.def = def;
     this.onEnd = onEnd;
     this.running = false;
-    this.bpm = (MUSIC[def.music] && MUSIC[def.music].bpm) || 100;
+    this.bpm = def.song ? def.song.bpm : (MUSIC[def.music] && MUSIC[def.music].bpm) || 100;
     this.spb = 60 / this.bpm;
-    const chart = Array.isArray(def.chart) ? def.chart : autoChart(def);
+    this.good = def.song ? GOOD + 0.03 : GOOD; // real songs: a little more forgiving
+    const chart = Array.isArray(def.chart) ? def.chart : def.song ? songChart(def) : autoChart(def);
     this.notes = chart.map(([beat, lane]) => ({ t: beat * this.spb, lane, hit: false, missed: false, img: null }));
     this.notes.sort((a, b) => a.t - b.t);
     this.endTime = (this.notes.length ? this.notes[this.notes.length - 1].t : 4) + 1.5;
@@ -119,7 +144,8 @@ export default class RhythmGame {
     );
 
     // clock: follow the music if audio is running, otherwise the game clock
-    AudioManager.playMusic(this.def.music, { restart: true });
+    if (this.def.song) AudioManager.playFile(this.def.song.file, this.def.music, { loop: false, restart: true });
+    else AudioManager.playMusic(this.def.music, { restart: true });
     this.startMs = s.time.now + 150;
     this.update = this.update.bind(this);
     s.events.on('update', this.update);
@@ -130,7 +156,20 @@ export default class RhythmGame {
   }
 
   now() {
-    const t = AudioManager.songTime();
+    if (this.def.song) {
+      // follow the song file; between its (coarse) time updates, count on smoothly
+      const ft = AudioManager.fileTime();
+      const p = performance.now() / 1000;
+      if (ft != null) {
+        if (ft !== this.lastFt) {
+          this.lastFt = ft;
+          this.base = ft - p;
+        }
+        return p + this.base;
+      }
+      if (this.base != null) return p + this.base; // song ended: keep counting
+    }
+    const t = this.def.song ? null : AudioManager.songTime();
     return t != null ? t : (this.scene.time.now - this.startMs) / 1000;
   }
 
@@ -147,7 +186,7 @@ export default class RhythmGame {
         this.c.add(n.img);
       }
       n.img.y = HIT_Y - (dt / TRAVEL) * (HIT_Y + 20);
-      if (dt < -GOOD) {
+      if (dt < -this.good) {
         n.missed = true;
         this.judgeHit('MISS', '#ff7eb6');
         this.stats.miss += 1;
@@ -181,8 +220,8 @@ export default class RhythmGame {
     let best = null;
     for (const n of this.notes) {
       if (n.hit || n.missed || n.lane !== lane) continue;
-      if (Math.abs(n.t - t) <= GOOD && (!best || Math.abs(n.t - t) < Math.abs(best.t - t))) best = n;
-      if (n.t - t > GOOD) break;
+      if (Math.abs(n.t - t) <= this.good && (!best || Math.abs(n.t - t) < Math.abs(best.t - t))) best = n;
+      if (n.t - t > this.good) break;
     }
     if (!best) return;
     best.hit = true;
@@ -225,6 +264,7 @@ export default class RhythmGame {
     if (!this.running) return;
     this.running = false;
     this.scene.events.off('update', this.update);
+    if (this.def.song) AudioManager.stopMusic();
     this.keyHandlers.forEach(([ev, fn]) => this.scene.input.keyboard.off(ev, fn));
     this.c.destroy();
   }

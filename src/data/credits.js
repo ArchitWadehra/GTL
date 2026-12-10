@@ -16,8 +16,8 @@
 //    memory: without an image, the game pixelates this memory's photo instead
 //  They are spread evenly over the length of the credits.
 //
-//  CREDITS_MUSIC: a song file for the credits (public/songs/...).
-//  If it is missing, the game's own title tune plays.
+//  CREDITS_MUSIC: '' plays the soft, romantic version of the game's title tune
+//  (src/data/music.js, 'credits'). Or a song file, e.g. 'songs/credits.mp3'.
 // ============================================================
 
 export const CREDITS = [
@@ -150,4 +150,4 @@ export const CREDITS_PICTURES = [
   { memory: 'mem_m010' },
 ];
 
-export const CREDITS_MUSIC = 'songs/credits.mp3';
+export const CREDITS_MUSIC = '';

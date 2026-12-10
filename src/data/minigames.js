@@ -224,20 +224,23 @@ export const MINIGAMES = {
     ],
     success: 'The door swings open. Music. Lights. Green dress.',
   },
+  // The two dances play the real songs (public/songs/saree.mp3, chunnari.mp3).
+  // song: bpm + offset (time of the first beat, seconds) were measured from the
+  // files; arrows only fall on the beat, between `from` and `to` seconds.
+  // If a file is missing, `music` (the built-in tune) plays instead.
   saree_lesson: {
     type: 'rhythm',
     title: 'SAREE KE FALL SA',
     subtitle: 'Jash teaches the hook step. Ishi tries her best.',
     music: 'party',
-    beats: 32,
-    chart: 'auto',
+    song: { file: 'songs/saree.mp3', bpm: 124.0, offset: 1.19, from: 3, to: 115.5 },
     density: 0.4,
     pass: 0.5,
     dancers: ['jash', 'ishi_club'],
     lyrics: [
-      { beat: 2, text: 'jash: shoulder, shoulder, then the hand...' },
-      { beat: 12, text: 'ishi: like this?? (it was not like this)' },
-      { beat: 22, text: 'jash: aapse na ho paaye' },
+      { beat: 0, text: 'jash: shoulder, shoulder, then the hand...' },
+      { beat: 80, text: 'ishi: like this?? (it was not like this)' },
+      { beat: 160, text: 'jash: aapse na ho paaye' },
     ],
   },
   chunnari_dance: {
@@ -245,17 +248,17 @@ export const MINIGAMES = {
     title: 'CHUNNARI CHUNNARI',
     subtitle: 'Freestyle hook steps. Dance like a chhamiya.',
     music: 'chunnari',
-    beats: 96,
-    chart: 'auto',
-    density: 0.6,
-    pass: 0.65,
+    song: { file: 'songs/chunnari.mp3', bpm: 119.85, offset: 4.545, from: 10, to: 95 },
+    density: 0.5,
+    pass: 0.55,
     dancers: ['jash', 'ishi_club'],
     lyrics: [
-      { beat: 4, text: 'Chunnari chunnari!' },
-      { beat: 24, text: 'hook step! hook step!' },
-      { beat: 44, text: 'ishi: okay I GOT this one' },
-      { beat: 64, text: 'jash: WOOOOOOH' },
-      { beat: 84, text: 'one more spin...' },
+      { beat: 0, text: 'get ready...' },
+      { beat: 20, text: 'Chunnari chunnari!' },
+      { beat: 60, text: 'hook step! hook step!' },
+      { beat: 100, text: 'ishi: okay I GOT this one' },
+      { beat: 140, text: 'jash: WOOOOOOH' },
+      { beat: 175, text: 'one more spin...' },
     ],
   },
 
