@@ -132,7 +132,29 @@ export default class RooftopScene extends InteriorScene {
 
   talkIshi() {
     if (MissionManager.isObjective('meet')) return this.finale();
-    this.talkTo(this.gf, 'rooftop_after');
+    this.talkTo(this.gf, 'rooftop_after', {
+      onEnd: () => {
+        if (!GameState.getFlag('roll_credits')) return;
+        GameState.setFlag('roll_credits', false);
+        this.rollCredits();
+      },
+    });
+  }
+
+  // "End the game": fade out and roll the credits (the save stays at the party)
+  rollCredits() {
+    this.transitioning = true;
+    GameState.save();
+    this.cameras.main.fadeOut(1200, 0, 0, 0);
+    this.cameras.main.once('camerafadeoutcomplete', () => {
+      AudioManager.stopMusic();
+      this.scene.stop('UI');
+      this.scene.start('Credits');
+    });
+  }
+
+  onMissionCompleteClosed() {
+    if (GameState.getFlag('finale_seen')) EventBus.emit('ui:toast', 'TALK TO ISHI WHEN YOU ARE READY TO END THE GAME', 'heart');
   }
 
   finale() {

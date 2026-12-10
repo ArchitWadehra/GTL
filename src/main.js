@@ -24,6 +24,7 @@ import TripScene from './scenes/TripScene.js';
 import TaxiScene from './scenes/TaxiScene.js';
 import ScrapbookScene from './scenes/ScrapbookScene.js';
 import RooftopScene from './scenes/RooftopScene.js';
+import CreditsScene from './scenes/CreditsScene.js';
 import { TRIP_ORDER } from './data/trips.js';
 import LocationScene from './scenes/LocationScene.js';
 import MinigameScene from './minigames/MinigameScene.js';
@@ -73,6 +74,7 @@ const config = {
     ...TRIP_ORDER.map((id) => new TripScene(id)),
     TaxiScene,
     ScrapbookScene,
+    CreditsScene,
     RooftopScene,
   ],
 };

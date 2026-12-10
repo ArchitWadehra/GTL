@@ -107,6 +107,12 @@ champagne). Free roam after that; talk to everyone.
 | Skyline Tower lobby → Department of Telepathy | 009 |
 | Post box on Ocean Drive | 010 |
 
+**The end:** after the rooftop party, talk to Ishi and pick "End the game"
+to roll the credits (text in `src/data/credits.js`). Pictures go on the
+left: add your own pixel art as `public/credits/01.png` etc. and list it in
+`CREDITS_PICTURES`; without one, the memory photo is pixelated instead.
+Credits music: `public/songs/credits.mp3` (the title tune plays if missing).
+
 Just for fun (no mission): the **jetski** at the water's edge on the west
 beach. Press E to ride it around the sea, E again to go back to the beach.
 

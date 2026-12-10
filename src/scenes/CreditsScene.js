@@ -1,0 +1,170 @@
+import Phaser from 'phaser';
+import AudioManager from '../systems/AudioManager.js';
+import { CREDITS, CREDITS_PICTURES, CREDITS_MUSIC } from '../data/credits.js';
+import { memoryById } from '../data/memories.js';
+import { memoryTexture } from '../art/memories.js';
+import { text } from '../ui/widgets.js';
+import { GAME_WIDTH as W, GAME_HEIGHT as H } from '../config.js';
+
+// The end credits: pixel-art pictures on the left two-thirds,
+// the credits scrolling up (centred) on the right third.
+// Hold E / SPACE / ENTER to speed up. ESC goes back to the title.
+
+const PIC = { x: 16, y: 12, w: 608, h: 500, px: 4 }; // picture area; px = size of one "pixel"
+const PANEL_X = 640;
+const COL_X = PANEL_X + (W - PANEL_X) / 2; // centre of the credits column
+const COL_W = W - PANEL_X - 28;
+const SECONDS_PER_PICTURE = 9;
+
+export default class CreditsScene extends Phaser.Scene {
+  constructor() {
+    super('Credits');
+  }
+
+  preload() {
+    CREDITS_PICTURES.forEach((p, i) => {
+      if (p.image && !this.textures.exists(`credits_${i}`)) this.load.image(`credits_${i}`, p.image);
+    });
+  }
+
+  create() {
+    this.cameras.main.setBackgroundColor('#0b0712');
+    AudioManager.playFile(CREDITS_MUSIC, 'title');
+
+    // ---- left: the pictures
+    const frame = this.add.graphics();
+    frame.lineStyle(2, 0xff7eb6, 0.6).strokeRect(PIC.x - 3, PIC.y - 3, PIC.w + 6, PIC.h + 6);
+    this.pics = CREDITS_PICTURES.map((p, i) => this.makePicture(p, i)).filter(Boolean);
+    // the slow zoom must not spill out of the frame
+    const maskShape = this.make.graphics({ add: false }).fillRect(PIC.x, PIC.y, PIC.w, PIC.h);
+    const mask = maskShape.createGeometryMask();
+    this.pics.forEach((pic) => pic.setMask(mask));
+    this.picIndex = -1;
+
+    // ---- right: the credits column
+    this.add.rectangle(PANEL_X, 0, W - PANEL_X, H, 0x140c22).setOrigin(0);
+    this.add.rectangle(PANEL_X, 0, 2, H, 0xff3d8b, 0.5).setOrigin(0);
+    this.roll = this.add.container(0, 0);
+    let y = 0;
+    const add = (t, after = 8) => {
+      t.setPosition(COL_X, y).setOrigin(0.5, 0);
+      this.roll.add(t);
+      y += t.height + after;
+      return t;
+    };
+    const wrap = { align: 'center', wordWrap: { width: COL_W } };
+    CREDITS.forEach((c) => {
+      if (c.gap) y += 16 * c.gap;
+      else if (c.title) add(text(this, 0, 0, c.title, 16, '#ffe07a', wrap).setStroke('#ff3d8b', 5), 10);
+      else if (c.sub) add(text(this, 0, 0, c.sub, 8, '#c8b4f0', wrap));
+      else if (c.heading) add(text(this, 0, 0, c.heading, 8, '#ff7eb6', wrap), 14);
+      else if (c.role) {
+        add(text(this, 0, 0, c.role, 8, '#ff9ccb', wrap), 6);
+        add(text(this, 0, 0, c.name, 12, '#fff4ea', wrap), 18);
+      } else if (c.line) add(text(this, 0, 0, c.line, 8, '#fff4ea', wrap), 10);
+    });
+    this.lastItem = this.roll.list[this.roll.list.length - 1];
+    // scroll until the last line ("THE END") sits in the middle of the screen
+    this.startY = H + 10;
+    this.endY = H / 2 - (this.lastItem.y + this.lastItem.height / 2);
+    this.roll.y = this.startY;
+    this.duration = Math.max(this.pics.length * SECONDS_PER_PICTURE, 90) * 1000;
+    this.speed = (this.startY - this.endY) / this.duration; // px per ms
+    this.elapsed = 0;
+    this.finished = false;
+
+    // black curtain to fade in from
+    const curtain = this.add.rectangle(0, 0, W, H, 0x000000).setOrigin(0).setDepth(100);
+    this.tweens.add({ targets: curtain, alpha: 0, duration: 1500, onComplete: () => curtain.destroy() });
+
+    this.hint = text(this, PIC.x + PIC.w / 2, PIC.y + PIC.h + 16, '', 8, '#9c86b8').setOrigin(0.5).setDepth(50);
+    const kb = this.input.keyboard;
+    this.fastKeys = ['E', 'SPACE', 'ENTER'].map((k) => kb.addKey(k));
+    kb.on('keydown-ESC', () => this.leave());
+    ['keydown-E', 'keydown-SPACE', 'keydown-ENTER'].forEach((ev) => kb.on(ev, () => this.finished && this.leave()));
+    this.showPicture(0);
+  }
+
+  // one picture: your own pixel art if given, otherwise the memory photo pixelated here
+  makePicture(p, i) {
+    if (p.image && this.textures.exists(`credits_${i}`)) {
+      const img = this.add.image(PIC.x + PIC.w / 2, PIC.y + PIC.h / 2, `credits_${i}`);
+      img.setScale(Math.min(PIC.w / img.width, PIC.h / img.height));
+      return img.setAlpha(0);
+    }
+    const mem = p.memory && memoryById(p.memory);
+    if (!mem) return null;
+    const key = `credits_px_${mem.id}`;
+    if (!this.textures.exists(key)) {
+      const src = this.textures.get(memoryTexture(this, mem)).getSourceImage();
+      const cw = PIC.w / PIC.px;
+      const ch = PIC.h / PIC.px;
+      const tex = this.textures.createCanvas(key, cw, ch);
+      const ctx = tex.getContext();
+      // cover-crop like the polaroids, then shrink: every pixel becomes a 4x4 block on screen
+      const s = Math.max(cw / src.width, ch / src.height);
+      const sw = cw / s;
+      const sh = ch / s;
+      const f = mem.focus != null ? mem.focus : 0.35;
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.filter = 'saturate(1.35) contrast(1.15) brightness(1.06)';
+      ctx.drawImage(src, (src.width - sw) / 2, (src.height - sh) * f, sw, sh, 0, 0, cw, ch);
+      ctx.filter = 'none';
+      // fewer colours: a warm, flatter pixel-art palette
+      const d = ctx.getImageData(0, 0, cw, ch);
+      const step = 20;
+      for (let k = 0; k < d.data.length; k += 4) {
+        d.data[k] = Math.min(255, Math.round((d.data[k] * 1.04 + 6) / step) * step);
+        d.data[k + 1] = Math.round(d.data[k + 1] / step) * step;
+        d.data[k + 2] = Math.round((d.data[k + 2] * 0.93 + 10) / step) * step;
+      }
+      ctx.putImageData(d, 0, 0);
+      tex.refresh();
+      tex.setFilter(Phaser.Textures.FilterMode.NEAREST);
+    }
+    return this.add.image(PIC.x + PIC.w / 2, PIC.y + PIC.h / 2, key).setScale(PIC.px).setAlpha(0);
+  }
+
+  showPicture(i) {
+    if (!this.pics.length || i === this.picIndex || i >= this.pics.length) return;
+    const old = this.pics[this.picIndex];
+    const pic = this.pics[i];
+    this.picIndex = i;
+    if (old) this.tweens.add({ targets: old, alpha: 0, duration: 1400 });
+    const base = pic.scale;
+    pic.setScale(base);
+    this.tweens.add({ targets: pic, alpha: 1, duration: 1400 });
+    // a slow drift so the picture never sits completely still
+    this.tweens.add({ targets: pic, scale: base * 1.04, duration: SECONDS_PER_PICTURE * 1000 + 1400, ease: 'Sine.inOut' });
+    this.time.delayedCall(SECONDS_PER_PICTURE * 1000 + 1500, () => pic.setScale(base));
+  }
+
+  update(time, delta) {
+    if (this.finished) return;
+    const fast = this.fastKeys.some((k) => k.isDown);
+    this.elapsed += delta * (fast ? 5 : 1);
+    this.roll.y = Math.max(this.endY, this.startY - this.speed * this.elapsed);
+    this.hint.setText(fast ? '>> >>' : 'hold E to speed up   ESC to leave');
+    const n = this.pics.length;
+    if (n) this.showPicture(Math.min(n - 1, Math.floor((this.elapsed / this.duration) * n)));
+    if (this.roll.y <= this.endY) {
+      this.finished = true;
+      this.hint.setText('');
+      this.time.delayedCall(2000, () => {
+        this.hint.setText('[E] back to the title').setColor('#fff4ea');
+        this.tweens.add({ targets: this.hint, alpha: 0.4, duration: 700, yoyo: true, repeat: -1 });
+      });
+    }
+  }
+
+  leave() {
+    if (this.leaving) return;
+    this.leaving = true;
+    this.cameras.main.fadeOut(900, 0, 0, 0);
+    this.cameras.main.once('camerafadeoutcomplete', () => {
+      AudioManager.stopMusic();
+      this.scene.start('Title');
+    });
+  }
+}

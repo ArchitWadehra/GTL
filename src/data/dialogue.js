@@ -533,7 +533,14 @@ export const DIALOGUE = {
   friend_nikhil: [{ speaker: 'nikhil', mood: 'happy', text: 'Congratulations, you two! Two years!' }, { speaker: 'thought', text: '*clap clap clap*' }],
   friend_suvarchala: [{ speaker: 'suvarchala', mood: 'happy', text: 'Congratulations! So so happy for you guys.' }, { speaker: 'thought', text: '*clap clap clap*' }],
   friend_aish: [{ speaker: 'aish', mood: 'happy', text: 'A toast! To Jash and Ishi. Happy anniversary!' }, { speaker: 'thought', text: 'Clink.' }],
-  rooftop_after: [{ speaker: 'ishi_rooftop', mood: 'love', text: 'Stay a little longer? The view is better with you in it.' }],
+  rooftop_after: [
+    {
+      speaker: 'ishi_rooftop',
+      mood: 'love',
+      text: 'Stay a little longer? The view is better with you in it.',
+      choices: [{ text: 'Stay at the party' }, { text: 'End the game', flag: { roll_credits: true } }],
+    },
+  ],
 
   // ---------------- SHOPKEEPER ----------------
   shop_greet: [

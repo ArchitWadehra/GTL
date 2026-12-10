@@ -1,0 +1,150 @@
+// ============================================================
+//  THE END CREDITS (after the rooftop party: talk to Ishi -> "End the game")
+//
+//  CREDITS: the text that scrolls up on the right third of the screen,
+//  top to bottom, all centred. Each entry is one of:
+//    { title: 'BIG YELLOW TEXT' }
+//    { sub: 'smaller line under a title' }
+//    { heading: 'PINK SECTION NAME' }        e.g. STARRING
+//    { role: 'DIRECTED BY', name: 'Ishita Gupta' }
+//    { line: 'a normal white line' }
+//    { gap: 1 }                              empty space (1 = one line)
+//
+//  CREDITS_PICTURES: the pictures on the left two-thirds, in order.
+//    image:  (optional) a picture in public/credits/, e.g. image: 'credits/01.png'
+//    memory: without an image, the game pixelates this memory's photo instead
+//  They are spread evenly over the length of the credits.
+//
+//  CREDITS_MUSIC: a song file for the credits (public/songs/...).
+//  If it is missing, the game's own title tune plays.
+// ============================================================
+
+export const CREDITS = [
+  { gap: 6 },
+  { title: 'GRAND THEFT LOVE' },
+  { sub: 'The Girlfriend Missions' },
+  { gap: 3 },
+  { line: 'A game by Ishi' },
+  { line: 'for Jash' },
+  { gap: 1 },
+  { line: 'Happy 2nd Anniversary' },
+  { gap: 4 },
+
+  { role: 'DIRECTED BY', name: 'Ishita Gupta' },
+  { role: 'WRITTEN BY', name: 'Ishita Gupta' },
+  { role: 'STORY BY', name: 'Ishita Gupta' },
+  { role: 'EXECUTIVE PRODUCER', name: 'Ishita Gupta' },
+  { role: 'PRODUCER', name: 'Ishita Gupta' },
+  { role: 'CO-PRODUCER', name: 'Archit' },
+  { role: 'CREATIVE DIRECTOR', name: 'Ishita Gupta' },
+  { role: 'GAME DESIGN', name: 'Ishita Gupta' },
+  { role: 'PROGRAMMING', name: 'Claude' },
+  { role: 'PIXEL ART', name: 'Claude and Gemini' },
+  { role: 'TECHNOLOGY SUPPORT', name: 'Archit and Claude' },
+  { role: 'MUSIC SUPERVISOR', name: 'Ishita Gupta' },
+  { role: 'PHOTOGRAPHY', name: 'Our camera roll' },
+  { gap: 3 },
+
+  { heading: 'STARRING' },
+  { line: 'Jash Bari as Jash' },
+  { line: 'Ishita Gupta as Ishi' },
+  { gap: 3 },
+
+  { heading: 'FEATURING' },
+  { line: 'Mehek' },
+  { line: 'Archit' },
+  { line: 'Adarsh' },
+  { line: 'Mardav, lost at poker, again' },
+  { line: 'Karni' },
+  { line: 'Ayush' },
+  { line: 'Ankur' },
+  { line: 'Nikhil' },
+  { line: 'Suvarchala' },
+  { line: 'Aish' },
+  { gap: 3 },
+
+  { heading: 'ALSO APPEARING' },
+  { line: 'The Flower Shop Owner' },
+  { line: 'Officer Sharma, Department of Telepathy' },
+  { line: 'The DJ' },
+  { line: 'The Voice Behind the Door' },
+  { gap: 3 },
+
+  { heading: 'THE ANIMALS' },
+  { line: 'Mango, the orange cat' },
+  { line: 'Bruno, the dog' },
+  { line: 'Chhotu, the black puppy' },
+  { line: 'Shadow, the black cat' },
+  { line: 'Quackers, the duck' },
+  { line: 'The Pigeons, as themselves' },
+  { line: 'Kallu, the Lucknow puppy' },
+  { gap: 3 },
+
+  { heading: 'THE MISSIONS' },
+  { line: '001  The First Delivery' },
+  { line: '002  Operation: Clean Sweep' },
+  { line: '003  The Great Food Heist' },
+  { line: '004  Till 7 AM' },
+  { line: '005  Two Player Mode' },
+  { line: "006  Dance Like Nobody's Watching" },
+  { line: '007  The Great Getaway' },
+  { line: '008  The Great Reversal' },
+  { line: '009  The Department of Telepathy' },
+  { line: '010  The Reason Behind It All' },
+  { gap: 3 },
+
+  { heading: 'FILMED ON LOCATION IN' },
+  { line: 'Lucknow' },
+  { line: 'Ahmedabad' },
+  { line: 'Rishikesh' },
+  { line: 'Sikkim' },
+  { line: 'Thailand' },
+  { gap: 3 },
+
+  { heading: 'SOUNDTRACK' },
+  { line: 'Kiska Rasta Dekhe, Kishore Kumar' },
+  { line: 'Tu Jaane Na, Atif Aslam' },
+  { line: 'Samjho Na, Aditya Rikhari' },
+  { line: 'Tu Meri, Vishal Dadlani' },
+  { line: 'Subhanallah, Sreerama Chandra' },
+  { line: 'Darmiyaan, Shafqat Ali' },
+  { line: 'I Think They Call This Love, Elliot James' },
+  { line: 'Saree Ke Fall Sa, Antara Mishra' },
+  { line: 'Chunnari Chunnari, Anu Malik' },
+  { gap: 3 },
+
+  { heading: 'SPECIAL THANKS' },
+  { line: 'Jash, for being mine' },
+  { gap: 5 },
+
+  { line: 'No hearts were broken in the making of this game.' },
+  { line: 'One necklace was lost.' },
+  { gap: 4 },
+  { line: 'Thank you for playing.' },
+  { line: 'Thank you for the best two years.' },
+  { gap: 5 },
+  { title: 'HAPPY ANNIVERSARY' },
+  { gap: 2 },
+  { title: 'THE END' },
+];
+
+// left side: the 10 missions, the 5 trips, and the last mission once more at the very end
+export const CREDITS_PICTURES = [
+  { memory: 'mem_m001' },
+  { memory: 'mem_m002' },
+  { memory: 'mem_m003' },
+  { memory: 'mem_m004' },
+  { memory: 'mem_m005' },
+  { memory: 'mem_m006' },
+  { memory: 'mem_m007' },
+  { memory: 'mem_trip_lucknow' },
+  { memory: 'mem_trip_ahmedabad' },
+  { memory: 'mem_trip_rishikesh' },
+  { memory: 'mem_trip_sikkim' },
+  { memory: 'mem_trip_thailand' },
+  { memory: 'mem_m008' },
+  { memory: 'mem_m009' },
+  { memory: 'mem_m010' },
+];
+
+export const CREDITS_MUSIC = 'songs/credits.mp3';
